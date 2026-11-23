@@ -8,10 +8,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   template: `
     <div class="identity-strip">
       <div class="container identity-inner">
-        <a class="brand authority-brand" routerLink="/" aria-label="الرئيسية">
-          <img src="/images/ltra-logo.png" alt="جهاز تنظيم النقل البري الداخلي والدولي">
-          <span>جهاز تنظيم النقل البري الداخلي والدولي</span>
-        </a>
         <div class="ministry-identity">
           <div class="identity-copy">
             <strong>جمهورية مصر العربية</strong>
@@ -21,6 +17,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             <img src="/images/mot-logo.png" alt="وزارة النقل">
           </a>
         </div>
+        <a class="brand authority-brand" routerLink="/" aria-label="الرئيسية">
+          <img src="/images/ltra-logo.png" alt="جهاز تنظيم النقل البري الداخلي والدولي">
+        </a>
       </div>
     </div>
     <header class="header">

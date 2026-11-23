@@ -8,15 +8,14 @@ button,input{font:inherit}
 .container{width:min(1160px,92%);margin:auto}
 
 .identity-strip{background:#fff}
-.identity-inner{height:112px;display:grid;grid-template-columns:1fr 1fr;align-items:center;direction:ltr}
-.identity-copy{text-align:center;display:flex;flex-direction:column;line-height:1.45;direction:rtl}
+.identity-inner{height:112px;display:flex;align-items:center;justify-content:space-between;gap:24px;direction:rtl}
+.identity-copy{text-align:right;display:flex;flex-direction:column;line-height:1.45;direction:rtl}
 .identity-copy strong{font-size:25px;color:#1e2d3d}
 .identity-copy span{font-size:20px;font-weight:800;margin-top:4px}
 .brand{display:flex;align-items:center}
 .brand img{width:150px;height:92px;object-fit:contain}
-.authority-brand{justify-self:start;gap:12px;direction:rtl}
-.authority-brand span{max-width:230px;color:var(--navy);font-size:16px;font-weight:800;line-height:1.6}
-.ministry-identity{justify-self:end;display:flex;align-items:center;gap:12px;direction:ltr}
+.authority-brand{flex:0 0 auto;direction:rtl}
+.ministry-identity{flex:0 0 auto;display:flex;align-items:center;gap:12px;direction:ltr}
 .ministry-brand{border-inline-start:0;padding-inline-start:0}
 .ministry-brand img{width:82px;height:82px;object-fit:contain}
 .header{position:sticky;top:0;z-index:30;background:var(--blue);box-shadow:0 3px 12px rgba(15,45,90,.18)}
@@ -194,10 +193,10 @@ button,input{font:inherit}
 .footer-grid a{display:block;margin:6px 0}
 .footer-bottom{text-align:center;border-top:1px solid #ffffff20;padding:14px;font-size:11px;color:#bdcddd}
 
-@media(max-width:1050px){.nav a{font-size:12px;padding-inline:10px}.identity-inner{height:96px}.brand img{height:78px}}
+@media(max-width:1050px){.nav a{font-size:12px;padding-inline:10px}.identity-inner{height:96px;gap:12px}.brand img{height:78px}.authority-brand span{font-size:14px}.identity-copy strong{font-size:20px}.identity-copy span{font-size:17px}}
 @media(max-width:850px){
-  .identity-inner{height:88px}.identity-copy strong{font-size:18px}.identity-copy span{font-size:16px}.brand img{width:120px;height:68px}
-  .authority-brand img{width:100px;height:68px}.authority-brand span{max-width:180px;font-size:13px}.ministry-brand img{width:58px;height:58px}
+  .identity-inner{height:88px;gap:8px}.identity-copy strong{font-size:15px}.identity-copy span{font-size:13px}.brand img{width:72px;height:58px}
+  .authority-brand{gap:6px}.authority-brand img{width:62px;height:54px}.authority-brand span{font-size:11px}.ministry-brand img{width:48px;height:50px}
   .nav-toggle{display:block}.headrow{min-height:52px;justify-content:flex-start}.nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--navy);padding:10px 4%;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:9px 0;border-inline-end:0}
   .app-news-slider,.hero,.hero-inner,.hero-slide{height:440px;min-height:440px}.hero-inner{height:440px}.hero-copy{width:min(650px,78%);height:300px}.hero h1{height:4.32em;font-size:34px;line-height:1.08}.hero p{height:3.7em;font-size:14px}
   .history-grid,.services-grid{grid-template-columns:1fr}.history-image{height:300px}.officials-grid{grid-template-columns:repeat(2,1fr)}
@@ -207,9 +206,9 @@ button,input{font:inherit}
   .grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-  .identity-inner{height:78px;gap:8px}.identity-copy strong{font-size:12px}.identity-copy span{font-size:11px}.brand img{width:80px;height:52px}
-  .authority-brand{gap:5px}.authority-brand img{width:72px;height:50px}.authority-brand span{max-width:118px;font-size:10px;line-height:1.35}
-  .ministry-identity{gap:4px}.ministry-brand{padding-inline-start:0}.ministry-brand img{width:42px;height:46px}
+  .identity-inner{height:74px;gap:6px}.identity-copy strong{font-size:10px}.identity-copy span{font-size:9px;margin-top:1px}.brand img{width:42px;height:44px}
+  .authority-brand{gap:4px}.authority-brand img{width:38px;height:40px}.authority-brand span{font-size:8px;line-height:1.3}
+  .ministry-identity{gap:3px}.ministry-brand{padding-inline-start:0}.ministry-brand img{width:34px;height:40px}
   .app-news-slider,.hero,.hero-inner,.hero-slide{height:400px;min-height:400px}.hero-inner{height:400px}.hero-copy{width:calc(100% - 90px);height:270px;justify-content:flex-end}.hero h1{height:4.32em;font-size:28px;line-height:1.08}.hero p{height:3.7em;font-size:14px}
   .history-image{height:220px}.history-content{padding:22px}.history-content h3{font-size:21px}.officials-grid{grid-template-columns:1fr}.official-card h3,.official-card p{min-height:auto}
   .news-cards,.achievement-project-grid{grid-template-columns:1fr}.news-detail-content{padding:20px}.news-detail-content p{font-size:14px}
