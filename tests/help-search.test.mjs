@@ -108,6 +108,7 @@ for (const situation of situations) {
   assert.deepEqual(answer.links, [], situation.id);
   assert.ok(!answer.text.includes('الأساس المنشور'), situation.id);
   assert.ok(!answer.text.includes(content.lawGuidance.note), situation.id);
+  assert.equal(answer.outro ?? undefined, situation.extra ?? undefined, situation.id);
   for (const step of situation.steps ?? []) assert.ok(answer.legal.includes(record(step.service).basis), situation.id);
   assert.ok(answer.legal.includes(content.lawGuidance.note), situation.id);
   for (const id of situation.lawIds ?? []) {

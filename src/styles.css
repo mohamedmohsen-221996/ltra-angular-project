@@ -429,3 +429,4 @@ html{overflow-x:clip}
 .chat-legal-toggle{margin-top:8px;padding:0;border:0;background:none;color:var(--green-ink);font:inherit;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer}
 .chat-legal-toggle:hover{color:var(--navy)}
 .chat-legal{margin-top:6px;padding:8px 10px;border-inline-start:3px solid var(--line);background:var(--bg);border-radius:4px;font-size:11.5px;line-height:1.9;color:var(--muted);white-space:pre-line}
+.chat-msg .chat-outro{margin:8px 0 0}

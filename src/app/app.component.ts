@@ -77,6 +77,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
                   }
                 </ol>
               }
+              @if (m.outro) { <p class="chat-outro">{{m.outro}}</p> }
               @if (m.legal) {
                 <button type="button" class="chat-legal-toggle" [attr.aria-expanded]="!!m.legalOpen" (click)="m.legalOpen = !m.legalOpen">الاسترشاد</button>
                 @if (m.legalOpen) { <div class="chat-legal">{{m.legal}}</div> }
@@ -136,7 +137,7 @@ export class AppComponent {
   contactPhone = '';
   chatOpen = false;
   chatInput = '';
-  chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[]; steps?: ChatStep[]; legal?: string; legalOpen?: boolean }[] = [];
+  chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[]; steps?: ChatStep[]; outro?: string; legal?: string; legalOpen?: boolean }[] = [];
   chatLoading = true;
   voiceStatus = '';
   voiceListening = false;
@@ -326,7 +327,7 @@ export class AppComponent {
     this.chatServicesOpen = false;
     this.chatMessages.push({ from: 'user', text: question });
     this.chatContext = answer.nextService;
-    this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links, steps: answer.steps, legal: answer.legal });
+    this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links, steps: answer.steps, outro: answer.outro, legal: answer.legal });
     setTimeout(() => {
       const body = document.querySelector('.chat-body');
       const last = body?.querySelector('.chat-msg.me:nth-last-child(2)');

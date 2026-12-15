@@ -1,6 +1,6 @@
 export type ChatLink = { label: string; router?: string; fragment?: string; href?: string; ask?: string; heading?: string };
 export type ChatStep = { title: string; group?: string; why: string; router?: string; fragment?: string };
-export type ChatAnswer = { text: string; links: ChatLink[]; steps?: ChatStep[]; legal?: string; nextService?: string };
+export type ChatAnswer = { text: string; links: ChatLink[]; steps?: ChatStep[]; outro?: string; legal?: string; nextService?: string };
 type Group = 'ركاب' | 'بضائع';
 type Kind = 'card' | 'branch' | 'renewal' | 'operating' | 'approval' | 'company' | 'register';
 type Service = {
@@ -151,7 +151,6 @@ function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): 
   const lines: string[] = [];
   if (situation.text) lines.push(situation.text);
   if (steps.length) lines.push(steps.length > 1 ? 'الخدمات المنشورة لحالتك، والترتيب المقترح خطوة خطوة:' : 'الخدمة المنشورة لحالتك:');
-  if (situation.extra) lines.push(situation.extra);
 
   const legal: string[] = [];
   const bases = [...new Set(resolved.map(x => x.entry?.basis).filter((b): b is string => Boolean(b)))];
@@ -163,6 +162,7 @@ function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): 
   return {
     text: lines.join('\n\n'),
     steps,
+    outro: situation.extra,
     legal: legal.join('\n\n'),
     links: []
   };
