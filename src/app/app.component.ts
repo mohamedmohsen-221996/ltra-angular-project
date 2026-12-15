@@ -2,7 +2,7 @@ import { Component, NgZone } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { answerHelp, type ChatLink, type HelpContent, type HelpSite } from './help-search';
+import { answerHelp, listHelpServices, selectHelpService, type ChatAnswer, type ChatLink, type HelpContent, type HelpServiceGroup, type HelpSite } from './help-search';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
@@ -47,19 +47,19 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
       <div class="footer-bottom">© جهاز تنظيم النقل البري الداخلي والدولي</div>
     </footer>
     @if (!chatOpen) {
-      <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الموقع" (click)="toggleChat()">
+      <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الخدمات" (click)="toggleChat()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 1.9.8 3.7 2.1 5.1-.2 1.2-.8 2.3-1.7 3.1 1.6.1 3.1-.4 4.3-1.2 1.3.5 2.8.8 4.3.8 5 0 9-3.6 9-8s-4-7.8-9-7.8Z"/></svg>
-        <span>مساعدة</span>
+        <span>مساعد الخدمات</span>
       </button>
     }
     @if (chatOpen) {
-      <section class="chat-panel" id="helpChat" aria-label="مساعد الموقع">
+      <section class="chat-panel" id="helpChat" aria-label="مساعد الخدمات">
         <header class="chat-head">
           <div>
-            <strong>مساعد الموقع</strong>
+            <strong>مساعد الخدمات</strong>
             <small>إجابات من البيانات المنشورة على الموقع فقط</small>
           </div>
-          <button type="button" aria-label="إغلاق المساعد" (click)="toggleChat()">✕</button>
+          <button type="button" aria-label="إغلاق مساعد الخدمات" (click)="toggleChat()">✕</button>
         </header>
         <div class="chat-body" role="log" aria-live="polite">
           @for (m of chatMessages; track $index) {
@@ -76,9 +76,22 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
             </div>
           }
         </div>
-        @if (chatSuggestions.length) {
-          <div class="chat-chips">
-            @for (s of chatSuggestions; track s.q) { <button type="button" [disabled]="chatLoading" (click)="askChat(s.q)" [title]="s.q">{{s.label}}</button> }
+        @if (chatServiceGroups.length) {
+          <div class="chat-services">
+            <button type="button" class="chat-service-toggle" #serviceToggle [attr.aria-expanded]="chatServicesOpen" aria-controls="chatServiceList" (click)="chatServicesOpen = !chatServicesOpen">
+              <span>اختر خدمة <small>({{chatServiceCount}})</small></span>
+              <span aria-hidden="true">{{chatServicesOpen ? '▴' : '▾'}}</span>
+            </button>
+            <div class="chat-service-list" id="chatServiceList" [hidden]="!chatServicesOpen">
+              @for (group of chatServiceGroups; track group.label) {
+                <h3>{{group.label}}</h3>
+                <ul [attr.aria-label]="group.label">
+                  @for (service of group.services; track service.id) {
+                    <li><button type="button" [disabled]="chatLoading" (click)="chooseChatService(service.id, serviceToggle)">{{service.title}}</button></li>
+                  }
+                </ul>
+              }
+            </div>
           </div>
         }
         @if (voiceStatus) { <p class="chat-voice-status" id="chatVoiceStatus" role="status" [class.error]="voiceError">{{voiceStatus}}</p> }
@@ -119,12 +132,9 @@ export class AppComponent {
   private helpSite: HelpSite = {};
   private chatContext?: string;
   private chatDataAvailable = false;
-  chatSuggestions = [
-    { q: 'مستندات بطاقة تشغيل نقل الركاب', label: 'المستندات' },
-    { q: 'بكام بطاقة تشغيل شاحنة؟', label: 'الرسوم' },
-    { q: 'فين مقر الجهاز ومنافذ الخدمة؟', label: 'الفروع والمنافذ' },
-    { q: 'إزاي أقدّم شكوى؟', label: 'تقديم شكوى' }
-  ];
+  chatServiceGroups: HelpServiceGroup[] = [];
+  chatServiceCount = 0;
+  chatServicesOpen = true;
   nav = [
     {path:'/',label:'الرئيسية'}, {path:'/about',label:'عن الجهاز'},
     {path:'/specializations',label:'الاختصاصات'}, {path:'/services',label:'الخدمات'},
@@ -161,6 +171,8 @@ export class AppComponent {
     });
     const content = read('/data/content.json').then(c => {
       this.helpContent = c;
+      this.chatServiceGroups = listHelpServices(c);
+      this.chatServiceCount = this.chatServiceGroups.reduce((n, group) => n + group.services.length, 0);
       this.chatDataAvailable = true;
     });
     void Promise.allSettled([site, content]).then(() => { this.chatLoading = false; });
@@ -264,23 +276,31 @@ export class AppComponent {
     try { recognition?.abort(); } catch { /* already stopped */ }
   }
 
-  askChat(question: string): void {
-    this.chatInput = question;
-    this.sendChat();
+  chooseChatService(id: string, toggle: HTMLButtonElement): void {
+    if (this.chatLoading) return;
+    const selected = selectHelpService(id, this.helpContent);
+    if (!selected) return;
+    this.addChatAnswer(selected.question, selected.answer);
+    toggle.focus({ preventScroll: true });
   }
 
   sendChat(event?: Event): void {
     event?.preventDefault();
     const question = this.chatInput.trim();
     if (!question || this.chatLoading) return;
-    this.cancelVoice();
-    this.chatMessages.push({ from: 'user', text: question });
     this.chatInput = '';
-    const answer = this.chatDataAvailable ? answerHelp(question, this.helpContent, this.helpSite, this.chatContext) : {
+    const answer: ChatAnswer = this.chatDataAvailable ? answerHelp(question, this.helpContent, this.helpSite, this.chatContext) : {
       text: 'تعذّر تحميل بيانات الموقع الآن. يمكنك فتح صفحة الخدمات أو التواصل مع الجهاز.',
       links: [{ label: 'الخدمات', router: '/services' }, { label: 'تواصل مع الجهاز', router: '/contact' }]
     };
-    this.chatContext = 'nextService' in answer ? answer.nextService : undefined;
+    this.addChatAnswer(question, answer);
+  }
+
+  private addChatAnswer(question: string, answer: ChatAnswer): void {
+    this.cancelVoice();
+    this.chatServicesOpen = false;
+    this.chatMessages.push({ from: 'user', text: question });
+    this.chatContext = answer.nextService;
     this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links });
     setTimeout(() => {
       const body = document.querySelector('.chat-body');

@@ -120,6 +120,21 @@ function answerService(s: Entry, fees: boolean, papers: boolean): ChatAnswer {
   return { text: lines.join('\n\n'), links: [serviceLink(s), contactLink], nextService: entryKey(s) };
 }
 
+export type HelpServiceGroup = { label: string; services: { id: string; title: string }[] };
+export function listHelpServices(content: HelpContent): HelpServiceGroup[] {
+  const entries = index(content);
+  return (['ركاب', 'بضائع'] as const).map(group => ({
+    label: 'خدمات نقل ' + (group === 'ركاب' ? 'الركاب' : 'البضائع'),
+    services: entries.filter(s => s.group === group).map(s => ({ id: entryKey(s), title: s.title }))
+  })).filter(g => g.services.length);
+}
+
+export function selectHelpService(id: string, content: HelpContent): { question: string; answer: ChatAnswer } | undefined {
+  const entry = index(content).find(s => entryKey(s) === id);
+  if (!entry) return undefined;
+  return { question: entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')', answer: answerService(entry, false, false) };
+}
+
 export function answerHelp(question: string, content: HelpContent, site: HelpSite, prior?: string): ChatAnswer {
   const normalized = normalizeArabic(question).slice(0, 500);
   const tags = concepts(normalized);

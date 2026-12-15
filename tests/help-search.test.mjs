@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { answerHelp, normalizeArabic } from '../src/app/help-search.ts';
+import { answerHelp, listHelpServices, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
 const content = JSON.parse(readFileSync(new URL('../public/data/content.json', import.meta.url)));
 const exportData = JSON.parse(readFileSync(new URL('../public/data/site-data.json', import.meta.url)));
 const site = { contact: exportData['/api/ContactUs'].data, faq: exportData['/api/FAQ/GetAllFAQ'].data };
@@ -33,4 +33,14 @@ assert.ok(selected.text.includes('150 جنيهًا'));
 assert.ok(!selected.text.includes('المستندات والاشتراطات'));
 assert.ok(ask('طب والورق؟', selected.nextService).text.includes(content.cargo[4].requirements[0]));
 assert.ok(!ask('طب والورق؟', selected.nextService).text.includes('150 جنيهًا'));
+const picker = listHelpServices(content);
+assert.deepEqual(picker.map(g => g.services.map(s => s.title)), [content.passengers.map(s => s.title), content.cargo.map(s => s.title)]);
+const approvals = picker.flatMap(g => g.services).filter(s => s.title === 'الموافقة علي الترخيص');
+assert.deepEqual(approvals.map(s => s.id), ['/passengers#s0', '/cargo#s5']);
+for (const service of approvals) {
+  const selected = selectHelpService(service.id, content);
+  assert.equal(selected.answer.nextService, service.id);
+  assert.ok(selected.answer.text.includes('المستندات والاشتراطات'));
+  assert.ok(selected.answer.text.includes('المقابل المالي'));
+}
 console.log('Arabic help search: regression cases passed');
