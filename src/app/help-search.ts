@@ -308,7 +308,7 @@ export function answerHelp(question: string, content: HelpContent, site: HelpSit
   }
   if (has('card') && has('meaning') && !fee && !docs && !group && faq(18)) return { text: faq(18)!, links: [faqLink, servicesLink] };
 
-  if (!fee && !docs && !has('complaints', 'hours', 'contact', 'branch', 'servicePoints', 'where', 'platform', 'account')) {
+  if (!fee && !docs && !has('complaints', 'hours', 'contact', 'servicePoints', 'platform', 'account')) {
     const situation = matchGuidance(question, content);
     if (situation) return guidanceAnswerFor(situation, content);
   }
