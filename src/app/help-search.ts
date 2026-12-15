@@ -1,4 +1,4 @@
-export type ChatLink = { label: string; router?: string; fragment?: string; href?: string };
+export type ChatLink = { label: string; router?: string; fragment?: string; href?: string; ask?: string };
 export type ChatAnswer = { text: string; links: ChatLink[]; nextService?: string };
 type Group = 'ركاب' | 'بضائع';
 type Kind = 'card' | 'branch' | 'renewal' | 'operating' | 'approval' | 'company' | 'register';
@@ -8,7 +8,17 @@ type Service = {
 };
 type Contact = { address?: string; secondAddress?: string; phone?: string; email?: string };
 type Faq = { id: number; titleAr: string; descriptionAr: string };
-export type HelpContent = { passengers?: Service[]; cargo?: Service[]; suggestions?: Contact & { portalUrl?: string; portalName?: string } };
+export type LawRecord = { id: number; title: string; instrument?: string; reference?: string; file?: string; sourceUrl?: string };
+export type GuidanceStep = { service: string; because: string };
+export type GuidanceSituation = {
+  id: string; ask: string; keywords: string[]; text?: string;
+  steps?: GuidanceStep[]; extra?: string; lawIds?: number[];
+};
+export type Guidance = { intro?: string; note?: string; situations?: GuidanceSituation[] };
+export type HelpContent = {
+  passengers?: Service[]; cargo?: Service[]; laws?: LawRecord[]; lawGuidance?: Guidance;
+  suggestions?: Contact & { portalUrl?: string; portalName?: string };
+};
 export type HelpSite = { contact?: Contact; faq?: Faq[] };
 type Entry = Service & { group: Group; kind: Kind; route: string; fragment: string };
 
@@ -120,16 +130,97 @@ function answerService(s: Entry, fees: boolean, papers: boolean): ChatAnswer {
   return { text: lines.join('\n\n'), links: [serviceLink(s), contactLink], nextService: entryKey(s) };
 }
 
+export const GUIDANCE_ID = '@laws';
+export const GUIDANCE_TITLE = 'القوانين واللوائح: اعرف الخدمة المناسبة لحالتك';
+
+const guidanceSituations = (content: HelpContent): GuidanceSituation[] =>
+  (content.lawGuidance?.situations ?? []).filter(s => Boolean(s.id && s.ask));
+
+function lawLinks(content: HelpContent, ids: number[] | undefined): ChatLink[] {
+  return (ids ?? []).flatMap(id => {
+    const law = content.laws?.find(l => l.id === id);
+    return law ? [{ label: (law.instrument ?? law.title) + ' (القوانين)', router: '/laws', fragment: 'law-' + id }] : [];
+  });
+}
+
+/** Every situation answer is assembled from the published service records and the laws list. */
+function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): ChatAnswer {
+  const entries = index(content);
+  const steps = (situation.steps ?? []).map(step => ({ step, entry: entries.find(e => entryKey(e) === step.service) }));
+  const lines: string[] = [];
+  if (situation.text) lines.push(situation.text);
+  if (steps.length) {
+    lines.push('الخدمات المنشورة المرتبطة بالحالة دي:');
+    steps.forEach(({ step, entry }, i) => {
+      const label = entry ? entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')' : step.service;
+      lines.push((i + 1) + ') ' + label + '\n' + step.because);
+    });
+    const bases = [...new Set(steps.map(x => x.entry?.basis).filter((b): b is string => Boolean(b)))];
+    if (bases.length) lines.push('الأساس المنشور لكل خدمة:\n' + items(bases));
+  }
+  if (situation.extra) lines.push(situation.extra);
+  if (content.lawGuidance?.note) lines.push(content.lawGuidance.note);
+  return {
+    text: lines.join('\n\n'),
+    links: [
+      ...steps.flatMap(({ entry }) => entry ? [serviceLink(entry, (entry.group === 'ركاب' ? 'خدمة الركاب: ' : 'خدمة البضائع: ') + entry.title)] : []),
+      ...lawLinks(content, situation.lawIds),
+      { label: 'صفحة القوانين واللوائح', router: '/laws' },
+      contactLink
+    ]
+  };
+}
+
+export function guidanceOverview(content: HelpContent): ChatAnswer | undefined {
+  const situations = guidanceSituations(content);
+  if (!content.lawGuidance || !situations.length) return undefined;
+  const lines = [content.lawGuidance.intro ?? '', content.lawGuidance.note ?? ''].filter(Boolean);
+  return {
+    text: lines.join('\n\n'),
+    links: [...situations.map(s => ({ label: s.ask, ask: s.id })), { label: 'صفحة القوانين واللوائح', router: '/laws' }]
+  };
+}
+
+export function answerGuidance(id: string, content: HelpContent): { question: string; answer: ChatAnswer } | undefined {
+  const situation = guidanceSituations(content).find(s => s.id === id);
+  return situation ? { question: situation.ask, answer: guidanceAnswerFor(situation, content) } : undefined;
+}
+
+// Whole phrases only: a bare "عايز" or "مش" is not enough to treat a question as a situation.
+const situationMarkers = ['مش عارف', 'معرفش', 'مش فاهم', 'مش متاكد', 'محتار', 'عندي', 'معايا', 'عايز اشغل',
+  'عايز افتح', 'عايز اسس', 'عايز اعمل شركه', 'لسه ببدا', 'اول مره', 'ابدا منين', 'ازاي ابدا', 'انهي خدمه',
+  'انهي ترخيص', 'ايه المطلوب مني'].map(marker => normalizeArabic(marker));
+
+/** Picks the published situation that best matches a free-text description, if any. */
+export function matchGuidance(question: string, content: HelpContent): GuidanceSituation | undefined {
+  const q = normalizeArabic(question);
+  if (!q) return undefined;
+  const marked = situationMarkers.some(marker => q.includes(marker));
+  let best: { situation: GuidanceSituation; score: number } | undefined;
+  for (const situation of guidanceSituations(content)) {
+    const score = situation.keywords.reduce((n, keyword) => n + (q.includes(normalizeArabic(keyword)) ? 1 : 0), 0);
+    if (score && (!best || score > best.score)) best = { situation, score };
+  }
+  if (!best) return undefined;
+  return marked || best.score >= 2 ? best.situation : undefined;
+}
+
 export type HelpServiceGroup = { label: string; services: { id: string; title: string }[] };
 export function listHelpServices(content: HelpContent): HelpServiceGroup[] {
   const entries = index(content);
-  return (['ركاب', 'بضائع'] as const).map(group => ({
+  const groups = (['ركاب', 'بضائع'] as const).map(group => ({
     label: 'خدمات نقل ' + (group === 'ركاب' ? 'الركاب' : 'البضائع'),
     services: entries.filter(s => s.group === group).map(s => ({ id: entryKey(s), title: s.title }))
   })).filter(g => g.services.length);
+  const guidance = guidanceOverview(content);
+  return guidance ? [{ label: 'القوانين واللوائح', services: [{ id: GUIDANCE_ID, title: GUIDANCE_TITLE }] }, ...groups] : groups;
 }
 
 export function selectHelpService(id: string, content: HelpContent): { question: string; answer: ChatAnswer } | undefined {
+  if (id === GUIDANCE_ID) {
+    const overview = guidanceOverview(content);
+    return overview ? { question: GUIDANCE_TITLE, answer: overview } : undefined;
+  }
   const entry = index(content).find(s => entryKey(s) === id);
   if (!entry) return undefined;
   return { question: entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')', answer: answerService(entry, false, false) };
@@ -180,6 +271,11 @@ export function answerHelp(question: string, content: HelpContent, site: HelpSit
     return { text: faq(15)!, links: [faqLink] };
   }
   if (has('card') && has('meaning') && !fee && !docs && !group && faq(18)) return { text: faq(18)!, links: [faqLink, servicesLink] };
+
+  if (!fee && !docs && !has('complaints', 'hours', 'contact', 'branch', 'servicePoints', 'where', 'platform', 'account')) {
+    const situation = matchGuidance(question, content);
+    if (situation) return guidanceAnswerFor(situation, content);
+  }
 
   let kind: Kind | undefined;
   if (requestedBranchLicense) kind = 'branch';

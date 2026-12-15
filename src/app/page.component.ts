@@ -268,7 +268,7 @@ type AnyRecord = Record<string, any>;
             <p class="muted page-note">الملفات أدناه هي نصوص التشريعات كما نُشرت في الجريدة الرسمية أو الوقائع المصرية، ومتاحة للتحميل بصيغة PDF. لكل ملف المصدر الذي رُوجع منه.</p>
             <div class="laws-grid">
               @for (x of lawCards; track x.id) {
-                <article class="law-card">
+                <article class="law-card" [id]="'law-' + x.id">
                   <span class="law-kind">{{x.instrument}}</span>
                   <h3>{{x.title}}</h3>
                   <p class="law-ref">{{x.reference}}</p>

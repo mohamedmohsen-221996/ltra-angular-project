@@ -2,7 +2,7 @@ import { Component, NgZone } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { answerHelp, listHelpServices, selectHelpService, type ChatAnswer, type ChatLink, type HelpContent, type HelpServiceGroup, type HelpSite } from './help-search';
+import { answerGuidance, answerHelp, listHelpServices, selectHelpService, type ChatAnswer, type ChatLink, type HelpContent, type HelpServiceGroup, type HelpSite } from './help-search';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
@@ -69,6 +69,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
                 <div class="chat-links">
                   @for (l of m.links; track l.label) {
                     @if (l.router) { <a [routerLink]="l.router" [fragment]="l.fragment || undefined" (click)="closeChatLink(l)">{{l.label}}</a> }
+                    @else if (l.ask) { <button type="button" class="chat-chip" (click)="askGuidance(l.ask)">{{l.label}}</button> }
                     @else { <a [href]="l.href">{{l.label}}</a> }
                   }
                 </div>
@@ -282,6 +283,13 @@ export class AppComponent {
     if (!selected) return;
     this.addChatAnswer(selected.question, selected.answer);
     toggle.focus({ preventScroll: true });
+  }
+
+  askGuidance(id: string): void {
+    if (this.chatLoading) return;
+    const selected = answerGuidance(id, this.helpContent);
+    if (!selected) return;
+    this.addChatAnswer(selected.question, selected.answer);
   }
 
   sendChat(event?: Event): void {

@@ -41,7 +41,8 @@ button,input{font:inherit}
 .slider-dots{position:absolute;z-index:5;bottom:18px;right:0;left:0;display:flex;justify-content:center;gap:8px}
 .slider-dots button{width:9px;height:9px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff55;cursor:pointer}
 .slider-dots button.active{width:28px;border-radius:8px;background:#fff}
-@keyframes newsSlideIn{from{opacity:.25;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+/* Fade only: a sideways transform made the slide stick out past the viewport edge on narrow phones. */
+@keyframes newsSlideIn{from{opacity:.25}to{opacity:1}}
 .eyebrow{display:inline-block;border-bottom:2px solid var(--gold);padding:3px 0;font-size:16px;font-weight:700}
 .hero h1{height:4.32em;font-size:clamp(34px,3.8vw,44px);line-height:1.08;margin:14px 0 12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .hero p{height:3.7em;max-width:620px;color:#f3f6f3;font-size:16px;line-height:1.85;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -396,3 +397,23 @@ button,input{font:inherit}
 .chat-service-list button{display:block;width:100%;text-align:start;font:inherit;font-size:12px;line-height:1.5;color:var(--green-ink);background:#fff;border:0;border-bottom:1px solid var(--line);padding:7px 5px;cursor:pointer}
 .chat-service-list button:hover{background:var(--bg);text-decoration:underline}
 .chat-service-toggle:focus-visible,.chat-service-list button:focus-visible{outline:2px solid var(--green-ink);outline-offset:-2px}
+
+
+/* ===== mobile width safety ===== */
+/* Long words, emails and file names wrap instead of pushing their box past the viewport. */
+.content-text,.news-detail-content p,.news-card-content p,.gallery-caption,.list-item p,.service-summary,.req-list li,
+.service-panel li,.law-card h3,.si-text b,.si-text small,.contact-line div,.chat-msg p,.stat-card span,.official-card p,
+.footer p,.footer a,.hero p,.hero h1,.page-hero .page-title,.muted,.chat-head small,.fee-note,.service-basis{overflow-wrap:anywhere}
+/* Grid and flex children keep their own box instead of growing to their content width. */
+.identity-copy,.identity-inner>*,.news-layout>*,.news-main,.stats-grid>*,.services-grid>*,.access-grid>*,.suggest-grid>*,
+.footer-grid>*,.history-grid>*,.officials-grid>*,.split>*,.chat-msg,.si-text,.uniform-news-card .news-card-content{min-width:0}
+/* Fee rows put the amount under the label when the two cannot share one line. */
+.fee-list li{flex-wrap:wrap}
+.fee-list span{min-width:0}
+/* Last resort: stray pixels from transforms cannot turn into a sideways scrollbar. Clip does not
+   create a scroll container, so the sticky header keeps working. */
+html{overflow-x:clip}
+/* Situation chips in the assistant. */
+.chat-links .chat-chip{font:inherit;font-size:11.5px;font-weight:700;color:var(--green-ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;text-align:start}
+.chat-links .chat-chip:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.chat-links .chat-chip:focus-visible{outline:2px solid var(--green-ink);outline-offset:2px}

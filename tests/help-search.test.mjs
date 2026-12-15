@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { answerHelp, listHelpServices, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
+import { GUIDANCE_ID, answerGuidance, answerHelp, guidanceOverview, listHelpServices, matchGuidance, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
 const content = JSON.parse(readFileSync(new URL('../public/data/content.json', import.meta.url)));
 const exportData = JSON.parse(readFileSync(new URL('../public/data/site-data.json', import.meta.url)));
 const site = { contact: exportData['/api/ContactUs'].data, faq: exportData['/api/FAQ/GetAllFAQ'].data };
@@ -34,8 +34,11 @@ assert.ok(!selected.text.includes('المستندات والاشتراطات'));
 assert.ok(ask('طب والورق؟', selected.nextService).text.includes(content.cargo[4].requirements[0]));
 assert.ok(!ask('طب والورق؟', selected.nextService).text.includes('150 جنيهًا'));
 const picker = listHelpServices(content);
-assert.deepEqual(picker.map(g => g.services.map(s => s.title)), [content.passengers.map(s => s.title), content.cargo.map(s => s.title)]);
-const approvals = picker.flatMap(g => g.services).filter(s => s.title === 'الموافقة علي الترخيص');
+assert.deepEqual(picker.map(g => g.label), ['القوانين واللوائح', 'خدمات نقل الركاب', 'خدمات نقل البضائع']);
+assert.deepEqual(picker[0].services.map(s => s.id), [GUIDANCE_ID]);
+const servicePicker = picker.slice(1);
+assert.deepEqual(servicePicker.map(g => g.services.map(s => s.title)), [content.passengers.map(s => s.title), content.cargo.map(s => s.title)]);
+const approvals = servicePicker.flatMap(g => g.services).filter(s => s.title === 'الموافقة علي الترخيص');
 assert.deepEqual(approvals.map(s => s.id), ['/passengers#s0', '/cargo#s5']);
 for (const service of approvals) {
   const selected = selectHelpService(service.id, content);
@@ -43,4 +46,68 @@ for (const service of approvals) {
   assert.ok(selected.answer.text.includes('المستندات والاشتراطات'));
   assert.ok(selected.answer.text.includes('المقابل المالي'));
 }
+
+// ---- القوانين واللوائح: situation guidance ----
+const services = [...content.passengers.map((s, i) => ({ ...s, route: '/passengers', fragment: 's' + i })), ...content.cargo.map((s, i) => ({ ...s, route: '/cargo', fragment: 's' + i }))];
+const record = id => services.find(s => s.route + '#' + s.fragment === id);
+const situations = content.lawGuidance.situations;
+
+// Every situation points at real published services and real published laws.
+for (const situation of situations) {
+  assert.ok(situation.ask && situation.keywords.length, situation.id);
+  for (const step of situation.steps ?? []) {
+    const service = record(step.service);
+    assert.ok(service, `${situation.id} points at ${step.service}`);
+    const published = [service.title, service.summary, ...(service.requirements ?? [])].filter(Boolean).join(' ');
+    for (const quote of step.because.match(/«[^»]+»/g) ?? []) {
+      const text = quote.slice(1, -1).trim();
+      assert.ok(published.includes(text), `${situation.id}: quote not in published record: ${text}`);
+    }
+  }
+  for (const id of situation.lawIds ?? []) assert.ok(content.laws.some(l => l.id === id), `${situation.id}: law ${id}`);
+}
+
+// The app-transport situation must stay honest about the published service list.
+const appSituation = situations.find(s => s.id === 'app-passenger');
+assert.ok(appSituation.text.includes('لا تعرض خدمة ترخيص مخصصة'));
+for (const service of services) {
+  const published = [service.title, service.summary, ...(service.requirements ?? [])].join(' ');
+  assert.ok(!published.includes('تكنولوجيا المعلومات'), 'a published service now covers app transport: ' + service.title);
+}
+
+// Overview lists every situation as a chip and links the laws page.
+const overview = guidanceOverview(content);
+assert.equal(overview.links.filter(l => l.ask).length, situations.length);
+assert.deepEqual(overview.links.filter(l => l.ask).map(l => l.ask), situations.map(s => s.id));
+assert.ok(overview.text.includes(content.lawGuidance.intro));
+assert.equal(selectHelpService(GUIDANCE_ID, content).answer.text, overview.text);
+
+// Each situation chip answers with its steps, the published basis and the caveat.
+for (const situation of situations) {
+  const { question, answer } = answerGuidance(situation.id, content);
+  assert.equal(question, situation.ask);
+  assert.ok(answer.text.includes(content.lawGuidance.note));
+  for (const step of situation.steps ?? []) {
+    assert.equal(answer.links.some(l => l.router === step.service.split('#')[0] && l.fragment === step.service.split('#')[1]), true, situation.id);
+    assert.ok(answer.text.includes(record(step.service).basis), situation.id);
+  }
+  assert.equal(answer.links.some(l => l.router === '/laws'), true, situation.id);
+}
+assert.equal(answerGuidance('nope', content), undefined);
+
+// Free-text descriptions in the user's own words route to the right situation.
+const truck = ask('عندي عربية نقل ومش عارف أطلع ترخيص إيه');
+assert.equal(truck.links[0].router, '/cargo');
+assert.equal(truck.links[0].fragment, 's2');
+assert.ok(truck.text.includes('الموافقة علي الترخيص'));
+assert.ok(truck.text.includes(content.cargo[5].basis));
+const company = ask('عايز أشغل شركة نقل');
+assert.equal(company.links[0].router, '/cargo');
+assert.equal(company.links[0].fragment, 's0');
+const microbuss = ask('معايا ميكروباص وعايز أشغله بأجر');
+assert.equal(microbuss.links[0].router, '/passengers');
+assert.equal(microbuss.links[0].fragment, 's1');
+assert.equal(matchGuidance('شكرا', content), undefined);
+assert.equal(matchGuidance('فين الفروع', content), undefined);
+
 console.log('Arabic help search: regression cases passed');
