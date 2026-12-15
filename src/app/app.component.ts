@@ -32,8 +32,10 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
             <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="menuOpen = false">{{item.label}}</a>
+            @if (item.path === '/services') {
+              <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)">المنصة الإلكترونية</a>
+            }
           }
-          <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)">المنصة الإلكترونية</a>
         </nav>
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -14,7 +14,7 @@ type AnyRecord = Record<string, any>;
     @if (loading) { <main class="container page-container"><p class="loading">جارٍ تحميل محتوى الموقع...</p></main> }
     @else if (error) { <main class="container page-container"><p>تعذر تحميل بيانات الموقع. تحقق من وجود الملف data/site-data.json.</p></main> }
     @else if (page === 'home') {
-      <section class="hero app-news-slider">
+      <section class="hero app-news-slider" (touchstart)="onSliderTouchStart($event)" (touchmove)="onSliderTouchMove($event)" (touchend)="onSliderTouchEnd()" (touchcancel)="onSliderTouchEnd()">
         @for (x of sliderNews; track x.id ?? $index) {
           @if ($index === activeNewsIndex) {
             <div class="hero-slide" [style.backgroundImage]="newsSlideBackground(x)">
@@ -29,8 +29,8 @@ type AnyRecord = Record<string, any>;
           }
         }
         @if (sliderNews.length) {
-          <button class="slider-arrow slider-prev" type="button" aria-label="السابق" (click)="previousNews()">‹</button>
-          <button class="slider-arrow slider-next" type="button" aria-label="التالي" (click)="nextNews()">›</button>
+          <button class="slider-arrow slider-prev" type="button" aria-label="السابق" (click)="manualPrevious()">‹</button>
+          <button class="slider-arrow slider-next" type="button" aria-label="التالي" (click)="manualNext()">›</button>
           <div class="slider-dots">
             @for (x of sliderNews; track x.id ?? $index) {
               <button type="button" [class.active]="$index === activeNewsIndex" [attr.aria-label]="'شريحة ' + ($index + 1)" (click)="setNewsSlide($index)"></button>
@@ -608,6 +608,59 @@ export class PageComponent implements OnInit, OnDestroy {
   nextNews(): void {
     if (!this.sliderNews.length) return;
     this.activeNewsIndex = (this.activeNewsIndex + 1) % this.sliderNews.length;
+  }
+  manualNext(): void {
+    this.nextNews();
+    this.startNewsSlider();
+  }
+  manualPrevious(): void {
+    this.previousNews();
+    this.startNewsSlider();
+  }
+  private sliderTouch: { x: number; y: number; dx: number; dy: number; axis: 'h' | 'v' | null } | null = null;
+  onSliderTouchStart(event: TouchEvent): void {
+    const touch = event.touches[0];
+    if (!touch) return;
+    this.sliderTouch = { x: touch.clientX, y: touch.clientY, dx: 0, dy: 0, axis: null };
+  }
+  onSliderTouchMove(event: TouchEvent): void {
+    const state = this.sliderTouch;
+    const touch = event.touches[0];
+    if (!state || !touch) return;
+    state.dx = touch.clientX - state.x;
+    state.dy = touch.clientY - state.y;
+    if (!state.axis && (Math.abs(state.dx) > 8 || Math.abs(state.dy) > 8)) {
+      state.axis = Math.abs(state.dx) > Math.abs(state.dy) ? 'h' : 'v';
+    }
+    // A sideways drag belongs to the slider; a vertical one keeps scrolling the page.
+    if (state.axis === 'h' && event.cancelable) event.preventDefault();
+  }
+  onSliderTouchEnd(): void {
+    const state = this.sliderTouch;
+    this.sliderTouch = null;
+    if (!state || state.axis !== 'h') return;
+    const width = document.querySelector('.app-news-slider')?.getBoundingClientRect().width ?? 320;
+    const threshold = Math.min(120, Math.max(40, width * 0.15));
+    if (Math.abs(state.dx) < threshold) return;
+    // Right-to-left layout: dragging towards the right brings the previous slide back.
+    if (state.dx > 0) this.manualPrevious();
+    else this.manualNext();
+  }
+  @HostListener('window:keydown', ['$event'])
+  onSliderKeydown(event: KeyboardEvent): void {
+    if (this.page !== 'home') return;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const target = event.target as HTMLElement | null;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    const slider = document.querySelector('.app-news-slider');
+    if (!slider) return;
+    const rect = slider.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom <= 0 || rect.top >= viewport) return;
+    event.preventDefault();
+    if (event.key === 'ArrowLeft') this.manualNext();
+    else this.manualPrevious();
   }
   previousNews(): void {
     if (!this.sliderNews.length) return;
