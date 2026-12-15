@@ -14,9 +14,12 @@ export const routes: Routes = [
   { path: 'news/:id', component: PageComponent, data: { page: 'news-detail' } },
   { path: 'news', component: PageComponent, data: { page: 'news' } },
   { path: 'events', component: PageComponent, data: { page: 'events' } },
+  { path: 'events/:id', component: PageComponent, data: { page: 'event-detail' } },
+  { path: 'library', component: PageComponent, data: { page: 'library' } },
   { path: 'tenders', component: PageComponent, data: { page: 'tenders' } },
   { path: 'achievements/:type/:id', component: PageComponent, data: { page: 'achievement-detail' } },
   { path: 'achievements', component: PageComponent, data: { page: 'achievements' } },
   { path: 'contact', component: PageComponent, data: { page: 'contact' } },
+  { path: 'suggestions', component: PageComponent, data: { page: 'suggestions' } },
   { path: '**', redirectTo: '' }
 ];

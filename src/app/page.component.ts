@@ -47,7 +47,7 @@ type AnyRecord = Record<string, any>;
                 <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: x}"></ng-container>
                 <div class="news-card-content">
                   <h3>{{x.titleAr}}</h3>
-                  <p>{{x.descriptionAr | slice:0:180}}{{x.descriptionAr?.length > 180 ? '…' : ''}}</p>
+                  <p>{{newsExcerpt(x.descriptionAr)}}</p>
                   <a class="read-more-link" [routerLink]="['/news', x.id]">قراءة المزيد ←</a>
                 </div>
               </article>
@@ -82,14 +82,14 @@ type AnyRecord = Record<string, any>;
           <article class="service-panel">
             <div class="service-panel-head"><span class="card-icon">🚌</span><h3>خدمات النقل البري للركاب</h3></div>
             <ul>
-              @for (item of passengerServices; track item) { <li>{{item}}</li> }
+              @for (s of passengerDetails; track s.title; let i = $index) { <li><a [routerLink]="['/passengers']" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
             <a class="more" routerLink="/passengers">جميع خدمات الركاب ←</a>
           </article>
           <article class="service-panel">
             <div class="service-panel-head"><span class="card-icon">🚛</span><h3>خدمات النقل البري للبضائع</h3></div>
             <ul>
-              @for (item of cargoServices; track item) { <li>{{item}}</li> }
+              @for (s of cargoDetails; track s.title; let i = $index) { <li><a [routerLink]="['/cargo']" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
             <a class="more" routerLink="/cargo">جميع خدمات البضائع ←</a>
           </article>
@@ -120,7 +120,6 @@ type AnyRecord = Record<string, any>;
             @for (x of achievementItems; track x.kind + '-' + (x.id ?? $index)) {
               <article class="project-card">
                 @if (recordImage(x); as image) { <img [src]="image" [alt]="x.titleAr" (error)="useImageFallback($event)"> }
-                @else { <div class="project-placeholder">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</div> }
                 <div>
                   <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
                   <h3>{{x.titleAr}}</h3>
@@ -154,6 +153,32 @@ type AnyRecord = Record<string, any>;
           </div>
         </div>
       </section>
+      <section class="section stats-section">
+        <div class="container">
+          <div class="section-head"><span class="kicker">أرقام الجهاز</span><h2>أرقام وإحصائيات</h2></div>
+          <div class="stats-grid">
+            @for (s of statItems; track s.label) {
+              <article class="stat-card">
+                <strong>{{s.value}}</strong>
+                <span>{{s.label}}</span>
+                <small>{{s.source}}</small>
+              </article>
+            }
+          </div>
+          <p class="muted stats-note">{{statsNoteText}}</p>
+        </div>
+      </section>
+      <section class="section alt suggest-teaser">
+        <div class="container split">
+          <div>
+            <span class="kicker">المقترحات والشكاوى</span>
+            <h2>رأيك يهمنا</h2>
+            <p>يمكنك إرسال مقترح أو شكوى إلى الجهاز مباشرة، أو تقديم شكوى عبر منظومة الشكاوى الحكومية الموحدة.</p>
+            <a class="btn" routerLink="/suggestions">إرسال مقترح أو شكوى</a>
+          </div>
+          <div class="visual"><div><div class="visual-arrow">✉</div><strong>قناة مباشرة للتواصل</strong><p>مقترح · شكوى · استفسار</p></div></div>
+        </div>
+      </section>
     } @else if (page === 'news-detail') {
       <main class="container page-container">
         @if (selectedNews; as item) {
@@ -166,10 +191,12 @@ type AnyRecord = Record<string, any>;
               <div class="news-detail-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
             } @else if (newsImage(item); as image) {
               <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
-            } @else {
-              <div class="news-detail-media news-media-empty" aria-label="لا توجد صورة مرفقة">📰</div>
             }
-            <div class="news-detail-content"><p>{{item.descriptionAr || item.titleAr}}</p></div>
+            <div class="news-detail-content">
+              @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
+                @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
+              }
+            </div>
           </article>
           <a class="btn news-back" routerLink="/news">العودة إلى الأخبار</a>
         } @else {
@@ -186,17 +213,42 @@ type AnyRecord = Record<string, any>;
           <article class="news-detail">
             @if (recordImage(item); as image) {
               <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
-            } @else {
-              <div class="news-detail-media news-media-empty" aria-label="لا توجد صورة مرفقة">{{selectedAchievementKind === 'project' ? 'مشروع' : 'إنجاز'}}</div>
             }
             <div class="news-detail-content">
               <span class="project-type">{{selectedAchievementKind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
-              <p>{{item.descriptionAr || item.titleAr}}</p>
+              @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
+                @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
+              }
             </div>
           </article>
           <a class="btn news-back" routerLink="/achievements">العودة إلى الإنجازات والمشروعات</a>
         } @else {
           <div class="page-hero"><h1 class="page-title">العنصر غير موجود</h1><a class="more" routerLink="/achievements">العودة إلى الإنجازات والمشروعات ←</a></div>
+        }
+      </main>
+    } @else if (page === 'event-detail') {
+      <main class="container page-container">
+        @if (selectedEvent; as item) {
+          <div class="page-hero">
+            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/events">الفعاليات</a></div>
+            <h1 class="page-title">{{cleanText(item.titleAr)}}</h1>
+          </div>
+          <article class="news-detail">
+            @if (recordImage(item); as image) {
+              <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
+            }
+            <div class="news-detail-content">
+              @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
+                @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
+              }
+            </div>
+          </article>
+          @if (item.url) {
+            <a class="btn news-back event-site" [href]="item.url" target="_blank" rel="noopener noreferrer">الموقع المرتبط ↗</a>
+          }
+          <a class="btn news-back" routerLink="/events">العودة إلى الفعاليات</a>
+        } @else {
+          <div class="page-hero"><h1 class="page-title">الفعالية غير موجودة</h1><a class="more" routerLink="/events">العودة إلى الفعاليات ←</a></div>
         }
       </main>
     } @else {
@@ -209,27 +261,111 @@ type AnyRecord = Record<string, any>;
             <section class="section"><h2>كلمات المسؤولين</h2><div class="list">@for (x of ceoItems; track $index) { <article class="list-item" [id]="$index === 0 ? 'minister-speech' : 'ceo-speech'"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div></section>
           }
           @case ('specializations') { <div class="list">@for (x of specialists; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('laws') { <div class="list">@for (x of rules; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p>@if (x.rulesFile) { <p class="muted">ملف تشريعي مسجل · المسار الأصلي: {{x.rulesFile}}</p> }</article> }</div><p class="muted">روابط الملفات الأصلية لم يتم تضمينها كروابط تنزيل؛ يلزم التحقق من توفر الملفات على خادم الجهاز.</p> }
+          @case ('laws') {
+            <p class="muted page-note">الملفات أدناه هي نصوص التشريعات كما نُشرت في الجريدة الرسمية أو الوقائع المصرية، ومتاحة للتحميل بصيغة PDF. لكل ملف المصدر الذي رُوجع منه.</p>
+            <div class="laws-grid">
+              @for (x of lawCards; track x.id) {
+                <article class="law-card">
+                  <span class="law-kind">{{x.instrument}}</span>
+                  <h3>{{x.title}}</h3>
+                  <p class="law-ref">{{x.reference}}</p>
+                  @if (lawFileUrl(x); as fileUrl) {
+                    <a class="btn law-download" [href]="fileUrl" target="_blank" rel="noopener" download>تحميل الملف (PDF)</a>
+                  } @else {
+                    <span class="pending-badge">قيد التحديث</span>
+                  }
+                  @if (x.sourceUrl) {
+                    <a class="law-source" [href]="x.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر ↗</a>
+                  }
+                </article>
+              }
+            </div>
+          }
           @case ('faq') {
             <input class="search" placeholder="ابحث في الأسئلة الشائعة..." [(ngModel)]="searchText">
             <div class="list">@for (x of filteredFaqs; track $index) { <div class="faq-item"><button class="faq-q" (click)="x.open = !x.open" [attr.aria-expanded]="!!x.open">{{x.titleAr}}</button>@if (x.open) { <div class="faq-a">{{x.descriptionAr}}</div> }</div> }</div>
           }
           @case ('services') {
-            <div class="services-grid page-services-grid">
-              <article class="service-panel">
-                <div class="service-panel-head"><span class="card-icon">🚌</span><h3>خدمات النقل البري للركاب</h3></div>
-                <ul>@for (item of passengerServices; track item) { <li>{{item}}</li> }</ul>
-                <a class="more" routerLink="/passengers">تفاصيل خدمات الركاب ←</a>
-              </article>
-              <article class="service-panel">
-                <div class="service-panel-head"><span class="card-icon">🚛</span><h3>خدمات النقل البري للبضائع</h3></div>
-                <ul>@for (item of cargoServices; track item) { <li>{{item}}</li> }</ul>
-                <a class="more" routerLink="/cargo">تفاصيل خدمات البضائع ←</a>
-              </article>
+            <p class="muted page-note">اختر الخدمة لعرض وصفها ومستنداتها ومقابلها المالي.</p>
+            <h2 class="subheading">خدمات نقل الركاب</h2>
+            <div class="service-index-grid">
+              @for (s of passengerDetails; track s.title; let i = $index) {
+                <a class="service-index-card" [routerLink]="['/passengers']" [fragment]="'s' + i">
+                  <span class="si-icon">🚌</span>
+                  <span class="si-text"><b>{{s.title}}</b><small>{{s.summary}}</small></span>
+                  <span class="si-go">←</span>
+                </a>
+              }
+            </div>
+            <h2 class="subheading">خدمات نقل البضائع</h2>
+            <div class="service-index-grid">
+              @for (s of cargoDetails; track s.title; let i = $index) {
+                <a class="service-index-card" [routerLink]="['/cargo']" [fragment]="'s' + i">
+                  <span class="si-icon">🚛</span>
+                  <span class="si-text"><b>{{s.title}}</b><small>{{s.summary}}</small></span>
+                  <span class="si-go">←</span>
+                </a>
+              }
             </div>
           }
-          @case ('passengers') { <div class="service-page-list"><div class="list">@for (item of passengerServices; track item) { <article class="list-item"><h3>{{item}}</h3></article> }</div></div> }
-          @case ('cargo') { <div class="service-page-list"><div class="list">@for (item of cargoServices; track item) { <article class="list-item"><h3>{{item}}</h3></article> }</div></div> }
+          @case ('passengers') {
+            <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
+            <nav class="service-quicknav" aria-label="خدمات نقل الركاب">
+              <a class="quicknav-back" routerLink="/services">كل الخدمات</a>
+              @for (s of passengerDetails; track s.title; let i = $index) {
+                <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
+              }
+            </nav>
+            <div class="service-detail-grid">
+              @for (s of passengerDetails; track s.title; let i = $index) {
+                <article class="service-detail" [id]="'s' + i">
+                  <h3>{{s.title}}</h3>
+                  <p class="service-summary">{{s.summary}}</p>
+                  @if (s.requirements?.length) {
+                    <h4>المستندات والاشتراطات</h4>
+                    <ul class="req-list">@for (r of s.requirements; track $index) { <li>{{r}}</li> }</ul>
+                  }
+                  <h4>المقابل المالي</h4>
+                  @if (s.feePending) {
+                    <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
+                  } @else {
+                    <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
+                  }
+                  <p class="service-basis">الأساس: {{s.basis}}</p>
+                </article>
+              }
+            </div>
+            <a class="btn news-back" routerLink="/services">العودة إلى كل الخدمات</a>
+          }
+          @case ('cargo') {
+            <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
+            <nav class="service-quicknav" aria-label="خدمات نقل البضائع">
+              <a class="quicknav-back" routerLink="/services">كل الخدمات</a>
+              @for (s of cargoDetails; track s.title; let i = $index) {
+                <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
+              }
+            </nav>
+            <div class="service-detail-grid">
+              @for (s of cargoDetails; track s.title; let i = $index) {
+                <article class="service-detail" [id]="'s' + i">
+                  <h3>{{s.title}}</h3>
+                  <p class="service-summary">{{s.summary}}</p>
+                  @if (s.requirements?.length) {
+                    <h4>المستندات والاشتراطات</h4>
+                    <ul class="req-list">@for (r of s.requirements; track $index) { <li>{{r}}</li> }</ul>
+                  }
+                  <h4>المقابل المالي</h4>
+                  @if (s.feePending) {
+                    <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
+                  } @else {
+                    <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
+                  }
+                  <p class="service-basis">الأساس: {{s.basis}}</p>
+                </article>
+              }
+            </div>
+            <a class="btn news-back" routerLink="/services">العودة إلى كل الخدمات</a>
+          }
           @case ('news') {
             <div class="news-filters">
               <input class="search" type="search" placeholder="ابحث في الأخبار..." [(ngModel)]="searchText" (ngModelChange)="resetNewsPage()">
@@ -270,8 +406,6 @@ type AnyRecord = Record<string, any>;
                 <article class="news-card">
                   @if (recordImage(x); as image) {
                     <div class="news-media"><img [src]="image" [alt]="x.titleAr" (error)="useImageFallback($event)"></div>
-                  } @else {
-                    <div class="news-media news-media-empty">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</div>
                   }
                   <div class="news-card-content">
                     <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
@@ -285,10 +419,73 @@ type AnyRecord = Record<string, any>;
               }
             </div>
           }
-          @case ('events') { <div class="list">@for (x of events; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p>@if (x.url) { <a class="more" [href]="x.url" target="_blank" rel="noopener">الموقع المرتبط ←</a> }</article> }</div> }
+          @case ('events') {
+            <div class="news-cards">
+              @for (x of events; track x.id) {
+                <article class="news-card">
+                  @if (recordImage(x); as image) { <div class="news-media"><img [src]="image" [alt]="x.titleAr" (error)="useImageFallback($event)"></div> }
+                  <div class="news-card-content">
+                    <h3>{{cleanText(x.titleAr)}}</h3>
+                    <p>{{newsExcerpt(x.descriptionAr)}}</p>
+                    <a class="read-more-link" [routerLink]="['/events', x.id]">التفاصيل ←</a>
+                  </div>
+                </article>
+              } @empty {
+                <p class="news-empty">لا توجد فعاليات منشورة حالياً.</p>
+              }
+            </div>
+          }
+          @case ('library') {
+            <p class="muted page-note">إصدارات ومطبوعات الجهاز المتاحة إلكترونيًا.</p>
+            <div class="laws-grid">
+              @for (b of ebooks; track $index) {
+                <article class="law-card">
+                  <span class="law-kind">كتاب إلكتروني</span>
+                  <h3>{{b.title}}</h3>
+                  @if (b.author) { <p class="law-ref">{{b.author}}</p> }
+                  <p class="law-ref">{{b.note}}</p>
+                  @if (b.link) {
+                    <a class="btn law-download" [href]="b.link" target="_blank" rel="noopener noreferrer">فتح الكتاب (نسخة مصورة)</a>
+                    @if (b.source) { <a class="law-source" [href]="b.link" target="_blank" rel="noopener noreferrer">المصدر: {{b.source}} ↗</a> }
+                  } @else {
+                    <span class="pending-badge">لا يوجد رابط تحميل</span>
+                  }
+                </article>
+              } @empty {
+                <p class="news-empty">لا توجد إصدارات منشورة.</p>
+              }
+            </div>
+          }
           @case ('tenders') { <h2>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading">المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'بيان مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'عضو مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2>تواصل مع الجهاز</h2><p class="muted">هذه بيانات الاتصال كما وردت في ملف التصدير المرسل، يرجى مراجعتها قبل اعتماد النشر.</p></div></div> }
+          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2>تواصل مع الجهاز</h2><p class="muted">لإرسال مقترح أو شكوى يمكنك استخدام <a routerLink="/suggestions">صفحة المقترحات والشكاوى</a>.</p></div></div> }
+          @case ('suggestions') {
+            <div class="suggest-grid">
+              <div class="suggest-form">
+                <h2>إرسال مقترح أو شكوى</h2>
+                <p class="muted small">اكتب بياناتك ورسالتك، ثم اضغط زر الإرسال لفتح برنامج البريد على جهازك وإرسال الرسالة إلى البريد الرسمي للجهاز. لا يُرسل النموذج أي بيانات إلى خادم.</p>
+                <label class="field"><span>نوع الرسالة</span>
+                  <select [(ngModel)]="suggestionKind"><option value="مقترح">مقترح</option><option value="شكوى">شكوى</option><option value="استفسار">استفسار</option></select>
+                </label>
+                <label class="field"><span>الاسم</span><input type="text" [(ngModel)]="suggestionName" placeholder="الاسم بالكامل"></label>
+                <label class="field"><span>البريد الإلكتروني أو رقم الهاتف</span><input type="text" [(ngModel)]="suggestionContact" placeholder="للتواصل بشأن الرسالة"></label>
+                <label class="field"><span>الموضوع</span><input type="text" [(ngModel)]="suggestionSubject" placeholder="موضوع الرسالة"></label>
+                <label class="field"><span>نص الرسالة</span><textarea rows="7" [(ngModel)]="suggestionBody" placeholder="اكتب تفاصيل المقترح أو الشكوى"></textarea></label>
+                <a class="btn" [href]="suggestionMailto()">إرسال بالبريد</a>
+              </div>
+              <aside class="suggest-side">
+                <h3>قنوات رسمية</h3>
+                <p><b>البريد الإلكتروني:</b><br><a [href]="'mailto:' + suggestions.email">{{suggestions.email}}</a></p>
+                <p><b>الهاتف:</b><br><a [href]="'tel:' + suggestions.phone">{{suggestions.phone}}</a></p>
+                <p><b>العنوان:</b><br>{{suggestions.address}}</p>
+                <div class="portal-box">
+                  <h4>{{suggestions.portalName}}</h4>
+                  <p class="muted small">{{suggestions.portalNote}}</p>
+                  <a class="btn portal-btn" [href]="suggestions.portalUrl" target="_blank" rel="noopener noreferrer">تقديم شكوى عبر المنظومة الحكومية ↗</a>
+                </div>
+              </aside>
+            </div>
+          }
         }
       </main>
     }
@@ -300,8 +497,6 @@ type AnyRecord = Record<string, any>;
         <div class="news-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
       } @else if (newsImage(item); as image) {
         <div class="news-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
-      } @else {
-        <div class="news-media news-media-empty" aria-label="لا توجد صورة مرفقة">📰</div>
       }
     </ng-template>
     <ng-template #serviceList let-items><div class="grid">@for (x of items; track $index) { <article class="card"><div class="card-icon">{{x.titleAr?.includes('ركاب') ? '🚌' : '🚛'}}</div><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr || 'لا يوجد وصف تفصيلي في بيانات التصدير.'}}</p></article> }</div></ng-template>
@@ -318,6 +513,7 @@ export class PageComponent implements OnInit, OnDestroy {
   activeNewsIndex = 0;
   private newsTimer: ReturnType<typeof setInterval> | undefined;
   data: AnyRecord = {};
+  contentData: AnyRecord = {};
   titles: Record<string,[string,string]> = {
     about:['عن الجهاز','المقدمة والرؤية والرسالة والأهداف'],
     structure:['الهيكل التنظيمي','بيانات مجلس الإدارة والهيكل المتاحة في التصدير'],
@@ -328,18 +524,26 @@ export class PageComponent implements OnInit, OnDestroy {
     cargo:['خدمات نقل البضائع','خدمات النقل البري للبضائع'],
     faq:['الأسئلة الشائعة','إجابات الأسئلة المنشورة'],
     news:['الأخبار','آخر الأخبار المسجلة'],
-    events:['الفعاليات','الفعاليات المسجلة في نسخة الموقع'],
+    events:['الفعاليات','فعاليات وأنشطة الجهاز'],
+    'event-detail':['تفاصيل الفعالية','فعاليات وأنشطة الجهاز'],
+    library:['المكتبة','إصدارات ومطبوعات الجهاز'],
     tenders:['المناقصات','المناقصات النشطة والمنتهية حسب البيانات المتاحة'],
     achievements:['الإنجازات والمشروعات','الإنجازات والمشروعات المسجلة'],
     'achievement-detail':['تفاصيل الإنجاز أو المشروع','تفاصيل الإنجاز أو المشروع'],
-    contact:['تواصل معنا','بيانات الاتصال المنشورة']
+    contact:['تواصل معنا','بيانات الاتصال المنشورة'],
+    suggestions:['المقترحات والشكاوى','إرسال مقترح أو شكوى إلى الجهاز']
   };
   constructor() {}
   ngOnInit(): void {
     this.page = this.route.snapshot.data['page'] ?? 'home';
+    this.http.get<AnyRecord>('/data/content.json').subscribe({
+      next: c => { this.contentData = c ?? {}; },
+      error: () => { this.contentData = {}; }
+    });
     this.http.get<AnyRecord>('/data/site-data.json').subscribe({
       next: d => {
         this.data = d;
+        this.faqItems = this.arr('/api/FAQ/GetAllFAQ').map(x => ({ ...x, open: false }));
         this.loading = false;
         if (this.page === 'home') this.startNewsSlider();
         const fragment = this.route.snapshot.fragment;
@@ -368,7 +572,7 @@ export class PageComponent implements OnInit, OnDestroy {
   }
   newsSlideBackground(item: AnyRecord): string {
     const image = this.newsImage(item) ?? '/images/hero-placeholder.svg';
-    return `linear-gradient(90deg, rgba(6,40,77,.92) 0%, rgba(8,124,80,.78) 58%, rgba(18,59,43,.18) 100%), url("${image}")`;
+    return `linear-gradient(90deg, rgba(22,40,21,.92) 0%, rgba(70,137,66,.78) 58%, rgba(33,55,31,.18) 100%), url("${image}")`;
   }
   get selectedNews(): AnyRecord | undefined {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -377,14 +581,21 @@ export class PageComponent implements OnInit, OnDestroy {
   get selectedAchievementKind(): string {
     return this.route.snapshot.paramMap.get('type') ?? '';
   }
-  get selectedAchievement(): AnyRecord | undefined {
-    const records = this.selectedAchievementKind === 'project'
+  get selectedAchievement(): AnyRecord | undefined {    const records = this.selectedAchievementKind === 'project'
       ? this.projects
       : this.selectedAchievementKind === 'achievement'
         ? this.achievements
         : [];
     const id = Number(this.route.snapshot.paramMap.get('id'));
     return records.find(item => Number(item['id']) === id);
+  }
+  get selectedEvent(): AnyRecord | undefined {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    return this.events.find(item => Number(item['id']) === id);
+  }
+  scrollToService(index: number): void {
+    const target = document.getElementById('s' + index);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   newsVideoEmbedUrl(item: AnyRecord): string | null {
     const raw = item['videoUrl'];
@@ -436,10 +647,7 @@ export class PageComponent implements OnInit, OnDestroy {
   newsImage(item: AnyRecord): string | null {
     const images = Array.isArray(item['getImage']) ? item['getImage'] : [];
     const image = item['image'] || images.find((entry: AnyRecord) => entry['image'])?.['image'];
-    if (typeof image !== 'string' || !image.trim()) return null;
-    if (image.toLowerCase().includes('clzd22w4')) return '/images/news-1.jpg';
-    if (image.toLowerCase().includes('tyzuu2kr')) return '/images/news-2.jpg';
-    return this.resolveImagePath(image);
+    return typeof image === 'string' && image.trim() ? this.resolveImagePath(image) : null;
   }
   recordImage(item: AnyRecord): string | null {
     const images = Array.isArray(item['getImage']) ? item['getImage'] :
@@ -447,10 +655,16 @@ export class PageComponent implements OnInit, OnDestroy {
     const image = item['image'] || images.find((entry: AnyRecord) => entry['image'])?.['image'];
     return typeof image === 'string' && image.trim() ? this.resolveImagePath(image) : null;
   }
-  private resolveImagePath(image: string): string {
+  /** Only files that ship inside public/images/ belong in this map. Anything else returns null
+   *  so the template shows its placeholder instead of requesting the dead ltra.gov.eg:442 host. */
+  private readonly localImages: Record<string, string> = {
+    'clzd22w4.5qq285.jpg': '/images/news-1.jpg',
+    'tyzuu2kr.5tn195.jpg': '/images/news-2.jpg'
+  };
+  private resolveImagePath(image: string): string | null {
     if (/^https:\/\//i.test(image)) return image;
-    const path = image.replace(/\\/g, '/').replace(/^\/+/, '');
-    return `https://ltra.gov.eg:442/${encodeURI(path)}`;
+    const fileName = (image.replace(/\\/g, '/').split('/').pop() ?? '').trim();
+    return this.localImages[fileName] ?? null;
   }
   useImageFallback(event: Event): void {
     const image = event.target;
@@ -496,15 +710,16 @@ get cargoCategories(): AnyRecord[] {
   get ceoItems(): AnyRecord[] { return this.arr('/api/CEO'); }
   get specialists(): AnyRecord[] { return this.arr('/api/Specialist'); }
   get rules(): AnyRecord[] { return this.arr('/api/Rules/GetAllRules'); }
-  get faqs(): AnyRecord[] { return this.arr('/api/FAQ/GetAllFAQ').map(x => ({...x, open:false})); }
-get filteredFaqs(): AnyRecord[] {
-  return this.faqs.filter(x =>
-    `${x['titleAr'] ?? ''} ${x['descriptionAr'] ?? ''}`
-      .includes(this.searchText)
-  );
-}  get news(): AnyRecord[] { return this.arr('/api/News/GetAll/1'); }
+  faqItems: AnyRecord[] = [];
+  get faqs(): AnyRecord[] { return this.faqItems; }
+  get filteredFaqs(): AnyRecord[] {
+    const search = this.searchText.trim();
+    return this.faqItems.filter(x =>
+      `${x['titleAr'] ?? ''} ${x['descriptionAr'] ?? ''}`.includes(search)
+    );
+  }  get news(): AnyRecord[] { return this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x)); }
 get topNews(): AnyRecord[] {
-  const top = this.arr('/api/News/GetTopLTRANews');
+  const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
 return (top.length ? top : this.news).slice(0, 5);
 }
 get filteredNews(): AnyRecord[] {
@@ -535,11 +750,50 @@ resetNewsPage(): void {
 goToNewsPage(page: number): void {
   this.currentNewsPage = Math.max(1, Math.min(page, this.newsPageCount));
 }
-newsExcerpt(value: unknown): string {
-  if (typeof value !== 'string') return '';
-  const text = value.trim();
-  return text.length > 180 ? `${text.slice(0, 180)}…` : text;
-}
+  rulesFileUrl(item: AnyRecord): string | null {
+    const raw = item?.['rulesFile'];
+    if (typeof raw !== 'string' || !raw.trim() || raw.trim().toLowerCase() === 'none') return null;
+    const fileName = (raw.replace(/\\/g, '/').split('/').pop() ?? '').trim();
+    return fileName ? `/files/${encodeURIComponent(fileName)}` : null;
+  }
+  private bodyCache = new Map<string, { text: string; bullet: boolean }[]>();
+  formatBody(value: unknown): { text: string; bullet: boolean }[] {
+    if (typeof value !== 'string' || !value.trim()) return [];
+    const cached = this.bodyCache.get(value);
+    if (cached) return cached;
+    const blocks: { text: string; bullet: boolean }[] = [];
+    const normalized = value
+      .replace(/\r\n?/g, '\n')
+      .replace(/[=\u2013\u2014_-]{3,}/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/ ?\* ?/g, '\n* ')
+      .replace(/\n{2,}/g, '\n');
+    for (const raw of normalized.split('\n')) {
+      const line = raw.trim();
+      if (!line) continue;
+      const bullet = /^[-*\u2022]\s+/.test(line);
+      blocks.push({ text: bullet ? line.replace(/^[-*\u2022]\s+/, '') : line, bullet });
+    }
+    this.bodyCache.set(value, blocks);
+    return blocks;
+  }
+  newsExcerpt(value: unknown): string {
+    const text = this.cleanText(value);
+    return text.length > 180 ? `${text.slice(0, 180)}…` : text;
+  }
+  cleanText(value: unknown): string {
+    if (typeof value !== 'string') return '';
+    return value.replace(/={3,}/g, ' ').replace(/[\u2013\u2014_-]{3,}/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  private cleanedNews = new Map<number, AnyRecord>();
+  private cleanNewsItem(item: AnyRecord): AnyRecord {
+    const id = Number(item['id'] ?? 0);
+    const cached = this.cleanedNews.get(id);
+    if (cached) return cached;
+    const cleaned = { ...item, titleAr: this.cleanText(item['titleAr']) };
+    this.cleanedNews.set(id, cleaned);
+    return cleaned;
+  }
 get events(): AnyRecord[] { return this.arr('/api/Events/GetAll/1'); }
   get activeTenders(): AnyRecord[] { return this.arr('/api/Tenders/GetAllActiveTenders'); }
   get finishedTenders(): AnyRecord[] { return this.arr('/api/Tenders/GetAllFinishedTenders'); }
@@ -559,4 +813,36 @@ get events(): AnyRecord[] { return this.arr('/api/Events/GetAll/1'); }
     }
   get boardItems(): AnyRecord[] { return this.arr('/api/Board'); }
   get boardMembers(): AnyRecord[] { return this.arr('/api/BoardMember'); }
+
+  /* محتوى محرَّر من public/data/content.json — كل نص فيه موسوم بمصدره */
+  get lawCards(): AnyRecord[] { return Array.isArray(this.contentData['laws']) ? this.contentData['laws'] : []; }
+  get passengerDetails(): AnyRecord[] { return Array.isArray(this.contentData['passengers']) ? this.contentData['passengers'] : []; }
+  get cargoDetails(): AnyRecord[] { return Array.isArray(this.contentData['cargo']) ? this.contentData['cargo'] : []; }
+  get ebooks(): AnyRecord[] { return Array.isArray(this.contentData['ebooks']) ? this.contentData['ebooks'] : []; }
+  get statItems(): AnyRecord[] { return Array.isArray(this.contentData['stats']) ? this.contentData['stats'] : []; }
+  get statsNoteText(): string { return typeof this.contentData['statsNote'] === 'string' ? this.contentData['statsNote'] : ''; }
+  get feeSourceText(): string { return typeof this.contentData['feeSource'] === 'string' ? this.contentData['feeSource'] : ''; }
+  get suggestions(): AnyRecord { return (this.contentData['suggestions'] ?? {}) as AnyRecord; }
+  lawFileUrl(item: AnyRecord): string | null {
+    if (!item || item['ready'] === false) return null;
+    const file = typeof item['file'] === 'string' ? item['file'].trim() : '';
+    return file ? `/files/${encodeURIComponent(file)}` : null;
+  }
+  suggestionKind = 'مقترح';
+  suggestionName = '';
+  suggestionContact = '';
+  suggestionSubject = '';
+  suggestionBody = '';
+  suggestionMailto(): string {
+    const to = typeof this.suggestions['email'] === 'string' ? this.suggestions['email'] : '';
+    const subject = `${this.suggestionKind}: ${this.suggestionSubject || 'بدون موضوع'}`;
+    const body = [
+      `نوع الرسالة: ${this.suggestionKind}`,
+      `الاسم: ${this.suggestionName}`,
+      `بيانات التواصل: ${this.suggestionContact}`,
+      '',
+      this.suggestionBody
+    ].join('\n');
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
 }
