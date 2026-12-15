@@ -418,3 +418,14 @@ html{overflow-x:clip}
 .chat-links .chat-chip:hover{background:var(--green);color:#fff;border-color:var(--green)}
 .chat-links .chat-chip:focus-visible{outline:2px solid var(--green-ink);outline-offset:2px}
 .chat-links .chat-chip-heading{width:100%;margin-top:4px;font-size:11px;font-weight:800;color:var(--muted)}
+
+/* Steps inside a situation answer, with the service link on the step itself. */
+.chat-steps{margin:8px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:8px}
+.chat-steps li{font-size:12.5px;line-height:1.8}
+.chat-step-link{font-weight:800;color:var(--green-ink);text-decoration:underline;text-underline-offset:2px}
+.chat-step-link:hover{color:var(--navy)}
+.chat-steps small{margin-inline-start:5px;font-size:11px;font-weight:400;color:var(--muted)}
+.chat-step-why{display:block;margin-top:3px;color:var(--ink)}
+.chat-legal-toggle{margin-top:8px;padding:0;border:0;background:none;color:var(--green-ink);font:inherit;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer}
+.chat-legal-toggle:hover{color:var(--navy)}
+.chat-legal{margin-top:6px;padding:8px 10px;border-inline-start:3px solid var(--line);background:var(--bg);border-radius:4px;font-size:11.5px;line-height:1.9;color:var(--muted);white-space:pre-line}

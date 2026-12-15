@@ -1,5 +1,6 @@
 export type ChatLink = { label: string; router?: string; fragment?: string; href?: string; ask?: string; heading?: string };
-export type ChatAnswer = { text: string; links: ChatLink[]; nextService?: string };
+export type ChatStep = { title: string; group?: string; why: string; router?: string; fragment?: string };
+export type ChatAnswer = { text: string; links: ChatLink[]; steps?: ChatStep[]; legal?: string; nextService?: string };
 type Group = 'ركاب' | 'بضائع';
 type Kind = 'card' | 'branch' | 'renewal' | 'operating' | 'approval' | 'company' | 'register';
 type Service = {
@@ -136,38 +137,34 @@ export const GUIDANCE_TITLE = 'القوانين واللوائح: اعرف ال�
 const guidanceSituations = (content: HelpContent): GuidanceSituation[] =>
   (content.lawGuidance?.situations ?? []).filter(s => Boolean(s.id && s.ask));
 
-function lawLinks(content: HelpContent, ids: number[] | undefined): ChatLink[] {
-  return (ids ?? []).flatMap(id => {
-    const law = content.laws?.find(l => l.id === id);
-    return law ? [{ label: (law.instrument ?? law.title) + ' (القوانين)', router: '/laws', fragment: 'law-' + id }] : [];
-  });
-}
-
 /** Every situation answer is assembled from the published service records and the laws list. */
 function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): ChatAnswer {
   const entries = index(content);
-  const steps = (situation.steps ?? []).map(step => ({ step, entry: entries.find(e => entryKey(e) === step.service) }));
+  const resolved = (situation.steps ?? []).map(step => ({ step, entry: entries.find(e => entryKey(e) === step.service) }));
+  const steps: ChatStep[] = resolved.filter(x => x.entry).map(({ step, entry }) => ({
+    title: (entry as Entry).title,
+    group: (entry as Entry).group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع',
+    why: step.because,
+    router: (entry as Entry).route,
+    fragment: (entry as Entry).fragment
+  }));
   const lines: string[] = [];
   if (situation.text) lines.push(situation.text);
-  if (steps.length) {
-    lines.push(steps.length > 1 ? 'الخدمات المنشورة لحالتك، والترتيب المقترح خطوة خطوة:' : 'الخدمة المنشورة لحالتك:');
-    steps.forEach(({ step, entry }, i) => {
-      const label = entry ? entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')' : step.service;
-      lines.push(steps.length > 1 ? (i + 1) + ') ' + label + '\n' + step.because : label + '\n' + step.because);
-    });
-    const bases = [...new Set(steps.map(x => x.entry?.basis).filter((b): b is string => Boolean(b)))];
-    if (bases.length) lines.push('الأساس المنشور لكل خدمة:\n' + items(bases));
-  }
+  if (steps.length) lines.push(steps.length > 1 ? 'الخدمات المنشورة لحالتك، والترتيب المقترح خطوة خطوة:' : 'الخدمة المنشورة لحالتك:');
   if (situation.extra) lines.push(situation.extra);
-  if (content.lawGuidance?.note) lines.push(content.lawGuidance.note);
+
+  const legal: string[] = [];
+  const bases = [...new Set(resolved.map(x => x.entry?.basis).filter((b): b is string => Boolean(b)))];
+  if (bases.length) legal.push('الأساس المنشور لكل خدمة:\n' + items(bases));
+  const laws = (situation.lawIds ?? []).flatMap(id => content.laws?.filter(l => l.id === id) ?? []);
+  if (laws.length) legal.push('القوانين المنشورة على الموقع:\n' + items(laws.map(l => [l.instrument ?? l.title, l.title, l.reference].filter(Boolean).join(' — '))));
+  if (content.lawGuidance?.note) legal.push(content.lawGuidance.note);
+
   return {
     text: lines.join('\n\n'),
-    links: [
-      ...steps.flatMap(({ entry }) => entry ? [serviceLink(entry, (entry.group === 'ركاب' ? 'خدمة الركاب: ' : 'خدمة البضائع: ') + entry.title)] : []),
-      ...lawLinks(content, situation.lawIds),
-      { label: 'صفحة القوانين واللوائح', router: '/laws' },
-      contactLink
-    ]
+    steps,
+    legal: legal.join('\n\n'),
+    links: []
   };
 }
 

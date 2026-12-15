@@ -2,7 +2,7 @@ import { Component, NgZone } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { answerGuidance, answerHelp, listHelpServices, selectHelpService, type ChatAnswer, type ChatLink, type HelpContent, type HelpServiceGroup, type HelpSite } from './help-search';
+import { answerGuidance, answerHelp, listHelpServices, selectHelpService, type ChatAnswer, type ChatLink, type ChatStep, type HelpContent, type HelpServiceGroup, type HelpSite } from './help-search';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
@@ -64,7 +64,23 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <div class="chat-body" role="log" aria-live="polite">
           @for (m of chatMessages; track $index) {
             <div class="chat-msg" [class.me]="m.from === 'user'">
-              <p>{{m.text}}</p>
+              @if (m.text) { <p>{{m.text}}</p> }
+              @if (m.steps?.length) {
+                <ol class="chat-steps">
+                  @for (s of m.steps; track $index) {
+                    <li>
+                      @if (s.router) { <a class="chat-step-link" [routerLink]="s.router" [fragment]="s.fragment || undefined" (click)="closeChatLink(s)">{{s.title}}</a> }
+                      @else { <span class="chat-step-link">{{s.title}}</span> }
+                      @if (s.group) { <small>{{s.group}}</small> }
+                      <span class="chat-step-why">{{s.why}}</span>
+                    </li>
+                  }
+                </ol>
+              }
+              @if (m.legal) {
+                <button type="button" class="chat-legal-toggle" [attr.aria-expanded]="!!m.legalOpen" (click)="m.legalOpen = !m.legalOpen">الاسترشاد</button>
+                @if (m.legalOpen) { <div class="chat-legal">{{m.legal}}</div> }
+              }
               @if (m.links?.length) {
                 <div class="chat-links">
                   @for (l of m.links; track l.label) {
@@ -120,7 +136,7 @@ export class AppComponent {
   contactPhone = '';
   chatOpen = false;
   chatInput = '';
-  chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[] }[] = [];
+  chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[]; steps?: ChatStep[]; legal?: string; legalOpen?: boolean }[] = [];
   chatLoading = true;
   voiceStatus = '';
   voiceListening = false;
@@ -180,7 +196,7 @@ export class AppComponent {
     void Promise.allSettled([site, content]).then(() => { this.chatLoading = false; });
   }
 
-  closeChatLink(link: ChatLink): void {
+  closeChatLink(link: { router?: string; fragment?: string }): void {
     this.chatOpen = false;
     this.cancelVoice();
     if (!link.fragment) return;
@@ -310,7 +326,7 @@ export class AppComponent {
     this.chatServicesOpen = false;
     this.chatMessages.push({ from: 'user', text: question });
     this.chatContext = answer.nextService;
-    this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links });
+    this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links, steps: answer.steps, legal: answer.legal });
     setTimeout(() => {
       const body = document.querySelector('.chat-body');
       const last = body?.querySelector('.chat-msg.me:nth-last-child(2)');

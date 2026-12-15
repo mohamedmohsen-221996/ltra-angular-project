@@ -95,34 +95,40 @@ assert.equal(clarify.text, guidanceClarify(content).text);
 assert.equal(clarify.links.filter(l => l.ask).length, situations.length);
 assert.equal(ask('عندي شكوى').links[0].router, '/suggestions');
 
-// Each situation chip answers with its steps, the published basis and the caveat.
+// Each situation answers with its steps in order, each step linking its own service page,
+// and the legal text kept behind the الاسترشاد toggle instead of printed under the steps.
 for (const situation of situations) {
   const { question, answer } = answerGuidance(situation.id, content);
   assert.equal(question, situation.ask);
-  assert.ok(answer.text.includes(content.lawGuidance.note));
   const stepCount = (situation.steps ?? []).length;
   if (stepCount > 1) assert.ok(answer.text.includes('الترتيب المقترح خطوة خطوة'), situation.id);
   if (stepCount === 1) assert.ok(answer.text.includes('الخدمة المنشورة لحالتك:'), situation.id);
-  for (const step of situation.steps ?? []) {
-    assert.equal(answer.links.some(l => l.router === step.service.split('#')[0] && l.fragment === step.service.split('#')[1]), true, situation.id);
-    assert.ok(answer.text.includes(record(step.service).basis), situation.id);
+  assert.deepEqual(answer.steps.map(s => s.router + '#' + s.fragment), (situation.steps ?? []).map(s => s.service), situation.id);
+  for (const step of answer.steps) assert.ok(step.title && step.why && step.group, situation.id);
+  assert.deepEqual(answer.links, [], situation.id);
+  assert.ok(!answer.text.includes('الأساس المنشور'), situation.id);
+  assert.ok(!answer.text.includes(content.lawGuidance.note), situation.id);
+  for (const step of situation.steps ?? []) assert.ok(answer.legal.includes(record(step.service).basis), situation.id);
+  assert.ok(answer.legal.includes(content.lawGuidance.note), situation.id);
+  for (const id of situation.lawIds ?? []) {
+    const law = content.laws.find(l => l.id === id);
+    assert.ok(answer.legal.includes(law.title), situation.id);
   }
-  assert.equal(answer.links.some(l => l.router === '/laws'), true, situation.id);
 }
 assert.equal(answerGuidance('nope', content), undefined);
 
 // Free-text descriptions in the user's own words route to the right situation.
 const truck = ask('عندي عربية نقل ومش عارف أطلع ترخيص إيه');
-assert.equal(truck.links[0].router, '/cargo');
-assert.equal(truck.links[0].fragment, 's2');
-assert.ok(truck.text.includes('الموافقة علي الترخيص'));
-assert.ok(truck.text.includes(content.cargo[5].basis));
+assert.equal(truck.steps[0].router, '/cargo');
+assert.equal(truck.steps[0].fragment, 's2');
+assert.equal(truck.steps[1].title, 'الموافقة علي الترخيص');
+assert.ok(truck.legal.includes(content.cargo[5].basis));
 const company = ask('عايز أشغل شركة نقل');
-assert.equal(company.links[0].router, '/cargo');
-assert.equal(company.links[0].fragment, 's0');
+assert.equal(company.steps[0].router, '/cargo');
+assert.equal(company.steps[0].fragment, 's0');
 const microbuss = ask('معايا ميكروباص وعايز أشغله بأجر');
-assert.equal(microbuss.links[0].router, '/passengers');
-assert.equal(microbuss.links[0].fragment, 's1');
+assert.equal(microbuss.steps[0].router, '/passengers');
+assert.equal(microbuss.steps[0].fragment, 's1');
 assert.equal(matchGuidance('شكرا', content), undefined);
 assert.equal(matchGuidance('فين الفروع', content), undefined);
 
