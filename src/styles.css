@@ -200,7 +200,7 @@ button,input{font:inherit}
 @media(max-width:850px){
   .identity-inner{height:88px;gap:8px}.identity-copy strong{font-size:15px}.identity-copy span{font-size:13px}.brand img{width:72px;height:58px}
   .authority-brand{gap:6px}.authority-brand img{width:62px;height:54px}.authority-brand span{font-size:11px}.ministry-brand img{width:48px;height:50px}
-  .nav-toggle{display:block}.headrow{min-height:52px;justify-content:flex-start}.nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--navy);padding:10px 4%;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:9px 0;border-inline-end:0}
+  .nav-toggle{display:block}.headrow{min-height:52px;justify-content:flex-start}.nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--navy);padding:10px 4%;flex-direction:column;align-items:stretch;justify-content:flex-start}.nav.open{display:flex}.nav a{padding:9px 0;border-inline-end:0}
   .app-news-slider,.hero,.hero-inner,.hero-slide{height:440px;min-height:440px}.hero-inner{height:440px}.hero-copy{width:min(650px,78%);height:300px}.hero h1{height:4.32em;font-size:34px;line-height:1.08}.hero p{height:3.7em;font-size:14px}
   .history-grid,.services-grid{grid-template-columns:1fr}.history-image{height:300px}.officials-grid{grid-template-columns:repeat(2,1fr)}
   .news-cards,.achievement-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -311,7 +311,7 @@ button,input{font:inherit}
      the remaining height, so its last item stays above the browser bar and the assistant button. */
   .nav{display:none;position:fixed;top:var(--menu-top,52px);right:0;left:0;bottom:0;
     max-height:calc(100dvh - var(--menu-top,52px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-    background:var(--navy);padding:10px 4% calc(104px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:stretch;scroll-padding-bottom:104px}
+    background:var(--navy);padding:10px 4% calc(104px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:stretch;justify-content:flex-start;scroll-padding-bottom:104px;overflow-anchor:none;scroll-behavior:auto}
   .nav.open{display:flex}.nav a{padding:12px 0;border-inline-end:0;font-size:15px}
 }
 @media(max-width:850px){.service-index-grid{grid-template-columns:1fr}}

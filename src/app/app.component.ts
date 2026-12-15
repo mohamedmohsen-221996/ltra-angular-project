@@ -31,7 +31,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <button class="nav-toggle" type="button" aria-label="فتح القائمة" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
-            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="menuOpen = false">{{item.label}}</a>
+            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{item.label}}</a>
             @if (item.path === '/services') {
               <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)">المنصة الإلكترونية</a>
             }
@@ -153,17 +153,37 @@ export class AppComponent {
   ];
   /** The mobile menu is a sheet under the header; anchor it to wherever the header currently is. */
   toggleMenu(): void {
-    this.menuOpen = !this.menuOpen;
-    if (!this.menuOpen) return;
+    if (this.menuOpen) { this.closeMenu(); return; }
+    this.menuOpen = true;
     const header = document.querySelector('.header');
-    const top = header ? Math.round(header.getBoundingClientRect().bottom) : 52;
-    document.documentElement.style.setProperty('--menu-top', Math.max(0, top) + 'px');
+    const bottom = header ? Math.round(header.getBoundingClientRect().bottom) : 52;
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const top = Math.max(0, Math.min(bottom, Math.max(0, viewport - 120)));
+    document.documentElement.style.setProperty('--menu-top', top + 'px');
+    this.resetMenuScroll();
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+    this.resetMenuScroll();
+  }
+
+  /** The sheet keeps its own scroll offset between openings, so every open starts at the first item. */
+  private resetMenuScroll(): void {
+    const reset = () => {
+      const sheet = document.querySelector<HTMLElement>('.nav');
+      if (sheet) sheet.scrollTop = 0;
+    };
+    reset();
+    requestAnimationFrame(reset);
+    setTimeout(reset, 60);
+    setTimeout(reset, 220);
   }
 
   openPlatform(event: MouseEvent): void {
     event.preventDefault();
     window.open('https://ltra.gov.eg/Services/', '_blank', 'noopener,noreferrer');
-    this.menuOpen = false;
+    this.closeMenu();
   }
   constructor(private router: Router, private zone: NgZone) {
     const read = (path: string) => fetch(path).then(r => {
