@@ -185,7 +185,9 @@ type AnyRecord = Record<string, any>;
         @if (selectedNews; as item) {
           <div class="page-hero"><div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/news">الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
           <article class="news-detail">
-            @if (newsVideoEmbedUrl(item); as videoUrl) {
+            @if (accountSetupVideo(item); as videoUrl) {
+              <div class="news-detail-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
+            } @else if (newsVideoEmbedUrl(item); as videoUrl) {
               <div class="news-detail-media"><iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
               @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو في نافذة جديدة ↗</a> }
             } @else if (directVideoUrl(item); as videoUrl) {
@@ -517,8 +519,19 @@ type AnyRecord = Record<string, any>;
         }
       </main>
     }
+    <ng-template #accountSetupPoster let-url>
+      <a class="news-video-poster" [href]="url" target="_blank" rel="noopener noreferrer" aria-label="شاهد فيديو طريقة عمل حساب على المنصة على Google Drive (يفتح في نافذة جديدة)">
+        <img src="/images/news/account-setup-video.jpg" alt="" width="800" height="450">
+        <span class="news-video-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          شاهد الفيديو ↗
+        </span>
+      </a>
+    </ng-template>
     <ng-template #newsMedia let-item>
-      @if (newsVideoEmbedUrl(item); as videoUrl) {
+      @if (accountSetupVideo(item); as videoUrl) {
+        <div class="news-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
+      } @else if (newsVideoEmbedUrl(item); as videoUrl) {
         <div class="news-media"><iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
         @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو في نافذة جديدة ↗</a> }
       } @else if (directVideoUrl(item); as videoUrl) {
@@ -629,6 +642,10 @@ export class PageComponent implements OnInit, OnDestroy {
   scrollToService(index: number): void {
     const target = document.getElementById('s' + index);
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  accountSetupVideo(item: AnyRecord): string | null {
+    // This Drive video does not reliably render in an embedded viewer.
+    return String(item['id']) === '1114' ? this.newsVideoOriginalUrl(item) : null;
   }
   newsVideoEmbedUrl(item: AnyRecord): string | null {
     const raw = item['videoUrl'];

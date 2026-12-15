@@ -359,3 +359,10 @@ button,input{font:inherit}
 .news-detail-media img.news-icon{width:150px;height:150px;object-fit:contain;opacity:.9}
 .news-media img.icon-fallback{object-fit:contain;padding:30px;background:linear-gradient(135deg,#f2f8f1,#d3e4d2)}
 .news-detail-media img.icon-fallback{object-fit:contain;padding:40px;background:linear-gradient(135deg,#f2f8f1,#d3e4d2)}
+
+/* Direct play link for the Drive video whose embedded viewer may render blank. */
+.news-video-poster{position:relative;display:grid;place-items:center;width:100%;height:100%;text-decoration:none;background:#203523}
+.news-video-poster img{position:absolute;inset:0;object-fit:contain}
+.news-video-play{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:2px solid #fff;border-radius:999px;background:#234b28;color:#fff;font-size:14px;font-weight:700;box-shadow:0 3px 12px #0005}
+.news-video-poster:hover .news-video-play{background:#193921}
+.news-video-poster:focus-visible{outline:3px solid #dfb945;outline-offset:-4px}
