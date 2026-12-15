@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GUIDANCE_ID, answerGuidance, answerHelp, guidanceOverview, listHelpServices, matchGuidance, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
+import { GUIDANCE_ID, answerGuidance, answerHelp, guidanceClarify, guidanceOverview, listHelpServices, matchGuidance, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
 const content = JSON.parse(readFileSync(new URL('../public/data/content.json', import.meta.url)));
 const exportData = JSON.parse(readFileSync(new URL('../public/data/site-data.json', import.meta.url)));
 const site = { contact: exportData['/api/ContactUs'].data, faq: exportData['/api/FAQ/GetAllFAQ'].data };
@@ -75,18 +75,34 @@ for (const service of services) {
   assert.ok(!published.includes('تكنولوجيا المعلومات'), 'a published service now covers app transport: ' + service.title);
 }
 
-// Overview lists every situation as a chip and links the laws page.
+// Every published service is reachable from at least one situation, so no case is left out.
+const covered = new Set(situations.flatMap(s => (s.steps ?? []).map(step => step.service)));
+const published = services.map(s => s.route + '#' + s.fragment);
+assert.deepEqual([...covered].sort(), [...published].sort());
+
+// Overview lists every situation as a chip, grouped, and links the laws page.
 const overview = guidanceOverview(content);
 assert.equal(overview.links.filter(l => l.ask).length, situations.length);
-assert.deepEqual(overview.links.filter(l => l.ask).map(l => l.ask), situations.map(s => s.id));
+const groupedIds = content.lawGuidance.groups.flatMap(group => situations.filter(s => s.group === group).map(s => s.id));
+assert.deepEqual(overview.links.filter(l => l.ask).map(l => l.ask), groupedIds);
+assert.deepEqual(overview.links.filter(l => l.heading).map(l => l.heading), content.lawGuidance.groups);
 assert.ok(overview.text.includes(content.lawGuidance.intro));
 assert.equal(selectHelpService(GUIDANCE_ID, content).answer.text, overview.text);
+
+// A description that fits no published case still lands on the situation list instead of a dead end.
+const clarify = ask('عايز أفتح مشروع ومش عارف أبدأ منين');
+assert.equal(clarify.text, guidanceClarify(content).text);
+assert.equal(clarify.links.filter(l => l.ask).length, situations.length);
+assert.equal(ask('عندي شكوى').links[0].router, '/suggestions');
 
 // Each situation chip answers with its steps, the published basis and the caveat.
 for (const situation of situations) {
   const { question, answer } = answerGuidance(situation.id, content);
   assert.equal(question, situation.ask);
   assert.ok(answer.text.includes(content.lawGuidance.note));
+  const stepCount = (situation.steps ?? []).length;
+  if (stepCount > 1) assert.ok(answer.text.includes('الترتيب المقترح خطوة خطوة'), situation.id);
+  if (stepCount === 1) assert.ok(answer.text.includes('الخدمة المنشورة لحالتك:'), situation.id);
   for (const step of situation.steps ?? []) {
     assert.equal(answer.links.some(l => l.router === step.service.split('#')[0] && l.fragment === step.service.split('#')[1]), true, situation.id);
     assert.ok(answer.text.includes(record(step.service).basis), situation.id);

@@ -1,4 +1,4 @@
-export type ChatLink = { label: string; router?: string; fragment?: string; href?: string; ask?: string };
+export type ChatLink = { label: string; router?: string; fragment?: string; href?: string; ask?: string; heading?: string };
 export type ChatAnswer = { text: string; links: ChatLink[]; nextService?: string };
 type Group = 'ركاب' | 'بضائع';
 type Kind = 'card' | 'branch' | 'renewal' | 'operating' | 'approval' | 'company' | 'register';
@@ -11,10 +11,10 @@ type Faq = { id: number; titleAr: string; descriptionAr: string };
 export type LawRecord = { id: number; title: string; instrument?: string; reference?: string; file?: string; sourceUrl?: string };
 export type GuidanceStep = { service: string; because: string };
 export type GuidanceSituation = {
-  id: string; ask: string; keywords: string[]; text?: string;
+  id: string; ask: string; keywords: string[]; group?: string; text?: string;
   steps?: GuidanceStep[]; extra?: string; lawIds?: number[];
 };
-export type Guidance = { intro?: string; note?: string; situations?: GuidanceSituation[] };
+export type Guidance = { intro?: string; note?: string; groups?: string[]; situations?: GuidanceSituation[] };
 export type HelpContent = {
   passengers?: Service[]; cargo?: Service[]; laws?: LawRecord[]; lawGuidance?: Guidance;
   suggestions?: Contact & { portalUrl?: string; portalName?: string };
@@ -150,10 +150,10 @@ function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): 
   const lines: string[] = [];
   if (situation.text) lines.push(situation.text);
   if (steps.length) {
-    lines.push('الخدمات المنشورة المرتبطة بالحالة دي:');
+    lines.push(steps.length > 1 ? 'الخدمات المنشورة لحالتك، والترتيب المقترح خطوة خطوة:' : 'الخدمة المنشورة لحالتك:');
     steps.forEach(({ step, entry }, i) => {
       const label = entry ? entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')' : step.service;
-      lines.push((i + 1) + ') ' + label + '\n' + step.because);
+      lines.push(steps.length > 1 ? (i + 1) + ') ' + label + '\n' + step.because : label + '\n' + step.because);
     });
     const bases = [...new Set(steps.map(x => x.entry?.basis).filter((b): b is string => Boolean(b)))];
     if (bases.length) lines.push('الأساس المنشور لكل خدمة:\n' + items(bases));
@@ -171,13 +171,37 @@ function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): 
   };
 }
 
+const situationLinks = (content: HelpContent): ChatLink[] => {
+  const situations = guidanceSituations(content);
+  const order = content.lawGuidance?.groups ?? [];
+  const groups = [...order, ...new Set(situations.map(s => s.group ?? '').filter(g => !order.includes(g)))];
+  const links: ChatLink[] = [];
+  for (const group of groups) {
+    const inGroup = situations.filter(s => (s.group ?? '') === group);
+    if (!inGroup.length) continue;
+    if (group) links.push({ label: group, heading: group });
+    links.push(...inGroup.map(s => ({ label: s.ask, ask: s.id })));
+  }
+  return links;
+};
+
 export function guidanceOverview(content: HelpContent): ChatAnswer | undefined {
   const situations = guidanceSituations(content);
   if (!content.lawGuidance || !situations.length) return undefined;
   const lines = [content.lawGuidance.intro ?? '', content.lawGuidance.note ?? ''].filter(Boolean);
   return {
     text: lines.join('\n\n'),
-    links: [...situations.map(s => ({ label: s.ask, ask: s.id })), { label: 'صفحة القوانين واللوائح', router: '/laws' }]
+    links: [...situationLinks(content), { label: 'صفحة القوانين واللوائح', router: '/laws' }]
+  };
+}
+
+/** Shown when someone describes a situation that matches no published case, so the list is never a dead end. */
+export function guidanceClarify(content: HelpContent): ChatAnswer | undefined {
+  const situations = guidanceSituations(content);
+  if (!situations.length) return undefined;
+  return {
+    text: 'مش لاقي حالة مطابقة لوصفك. اختار أقرب حالة من اللي تحت، أو اكتب تفاصيل أكتر: نوع النقل (ركاب ولا بضائع)، مركبة ولا شركة، وأول مرة ولا تجديد.',
+    links: [...situationLinks(content), { label: 'صفحة القوانين واللوائح', router: '/laws' }]
   };
 }
 
@@ -203,6 +227,11 @@ export function matchGuidance(question: string, content: HelpContent): GuidanceS
   }
   if (!best) return undefined;
   return marked || best.score >= 2 ? best.situation : undefined;
+}
+
+export function isSituationQuestion(question: string): boolean {
+  const q = normalizeArabic(question);
+  return situationMarkers.some(marker => q.includes(marker));
 }
 
 export type HelpServiceGroup = { label: string; services: { id: string; title: string }[] };
@@ -310,5 +339,9 @@ export function answerHelp(question: string, content: HelpContent, site: HelpSit
     return { text: lines.join('\n'), links: [...list.map(s => serviceLink(s, (group ? '' : 'نقل ' + s.group + ': ') + s.title)), servicesLink] };
   }
   if (/(?:ما هو|ماهو|ايه هو|تعريف|دور) جهاز/.test(normalized) && faq(8)) return { text: faq(8)!, links: [faqLink] };
+  if (isSituationQuestion(question)) {
+    const clarify = guidanceClarify(content);
+    if (clarify) return clarify;
+  }
   return { text: 'لا أجد إجابة مؤكدة لهذا السؤال في البيانات المنشورة. جرّب اسم الخدمة ونوع النقل (ركاب أو بضائع)، أو تواصل مع الجهاز للتأكد.', links: [servicesLink, faqLink, complaintLink, contactLink] };
 }

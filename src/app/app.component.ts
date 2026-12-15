@@ -68,7 +68,8 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               @if (m.links?.length) {
                 <div class="chat-links">
                   @for (l of m.links; track l.label) {
-                    @if (l.router) { <a [routerLink]="l.router" [fragment]="l.fragment || undefined" (click)="closeChatLink(l)">{{l.label}}</a> }
+                    @if (l.heading) { <span class="chat-chip-heading">{{l.heading}}</span> }
+                    @else if (l.router) { <a [routerLink]="l.router" [fragment]="l.fragment || undefined" (click)="closeChatLink(l)">{{l.label}}</a> }
                     @else if (l.ask) { <button type="button" class="chat-chip" (click)="askGuidance(l.ask)">{{l.label}}</button> }
                     @else { <a [href]="l.href">{{l.label}}</a> }
                   }
