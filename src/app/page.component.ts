@@ -15,7 +15,7 @@ type AnyRecord = Record<string, any>;
     @else if (error) { <main class="container page-container"><p>تعذر تحميل بيانات الموقع. تحقق من وجود الملف data/site-data.json.</p></main> }
     @else if (page === 'home') {
       <section class="hero app-news-slider">
-        @for (x of topNews; track x.id ?? $index) {
+        @for (x of sliderNews; track x.id ?? $index) {
           @if ($index === activeNewsIndex) {
             <div class="hero-slide" [style.backgroundImage]="newsSlideBackground(x)">
               <div class="container hero-inner">
@@ -28,11 +28,11 @@ type AnyRecord = Record<string, any>;
             </div>
           }
         }
-        @if (topNews.length) {
+        @if (sliderNews.length) {
           <button class="slider-arrow slider-prev" type="button" aria-label="السابق" (click)="previousNews()">‹</button>
           <button class="slider-arrow slider-next" type="button" aria-label="التالي" (click)="nextNews()">›</button>
           <div class="slider-dots">
-            @for (x of topNews; track x.id ?? $index) {
+            @for (x of sliderNews; track x.id ?? $index) {
               <button type="button" [class.active]="$index === activeNewsIndex" [attr.aria-label]="'شريحة ' + ($index + 1)" (click)="setNewsSlide($index)"></button>
             }
           </div>
@@ -594,12 +594,12 @@ export class PageComponent implements OnInit, OnDestroy {
     this.activeNewsIndex = index;
   }
   nextNews(): void {
-    if (!this.topNews.length) return;
-    this.activeNewsIndex = (this.activeNewsIndex + 1) % this.topNews.length;
+    if (!this.sliderNews.length) return;
+    this.activeNewsIndex = (this.activeNewsIndex + 1) % this.sliderNews.length;
   }
   previousNews(): void {
-    if (!this.topNews.length) return;
-    this.activeNewsIndex = (this.activeNewsIndex - 1 + this.topNews.length) % this.topNews.length;
+    if (!this.sliderNews.length) return;
+    this.activeNewsIndex = (this.activeNewsIndex - 1 + this.sliderNews.length) % this.sliderNews.length;
   }
   newsSlideBackground(item: AnyRecord): string {
     const gradient = 'linear-gradient(90deg, rgba(22,40,21,.92) 0%, rgba(70,137,66,.78) 58%, rgba(33,55,31,.18) 100%)';
@@ -714,7 +714,8 @@ export class PageComponent implements OnInit, OnDestroy {
   }
   /** Icon shown when a news item has no image and no video. Chosen per item by subject. */
   private readonly newsIconById: Record<string, string> = {
-    '1115': 'truck',
+    // mic is reserved for announcements (بيان اعلامي); truck stays available for cargo items.
+    '1115': 'mic',
     '1114': 'platform',
     '1113': 'bus',
     '1109': 'ev'
@@ -773,17 +774,16 @@ get cargoCategories(): AnyRecord[] {
   }
   get contentNews(): AnyRecord[] { return Array.isArray(this.contentData['news']) ? this.contentData['news'] : []; }
   get news(): AnyRecord[] { return [...this.contentNews, ...this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x))]; }
-get topNews(): AnyRecord[] {
-  const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
-return (top.length ? top : this.news).slice(0, 5);
-}
-/** Home page news cards: the site-managed news entries first, then the newest exported news. */
-get homeNews(): AnyRecord[] {
+/** Home page slider and cards: the site-managed news entries first, then the newest exported news. */
+get sliderNews(): AnyRecord[] {
   const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
   const base = top.length ? top : this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x));
   const seen = new Set(this.contentNews.map(c => String(c['id'])));
   const rest = base.filter(x => !seen.has(String(x['id'])));
-  return [...this.contentNews, ...rest].slice(0, 6);
+  return [...this.contentNews, ...rest];
+}
+get homeNews(): AnyRecord[] {
+  return this.sliderNews.slice(0, 6);
 }
 get filteredNews(): AnyRecord[] {
   const search = this.searchText.trim().toLocaleLowerCase();
