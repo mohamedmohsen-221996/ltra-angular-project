@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, NgZone } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { answerHelp, type ChatLink, type HelpContent, type HelpSite } from './help-search';
+import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
   selector: 'app-root',
@@ -80,8 +81,17 @@ import { answerHelp, type ChatLink, type HelpContent, type HelpSite } from './he
             @for (s of chatSuggestions; track s.q) { <button type="button" [disabled]="chatLoading" (click)="askChat(s.q)" [title]="s.q">{{s.label}}</button> }
           </div>
         }
+        @if (voiceStatus) { <p class="chat-voice-status" id="chatVoiceStatus" role="status" [class.error]="voiceError">{{voiceStatus}}</p> }
         <form class="chat-input" (submit)="sendChat($event)">
           <input type="text" maxlength="500" name="chatInput" [(ngModel)]="chatInput" placeholder="اكتب سؤالك..." aria-label="اكتب سؤالك">
+          @if (voiceSupported) {
+            <button type="button" class="chat-mic" [class.listening]="voiceListening" [attr.aria-pressed]="voiceListening" [attr.aria-label]="voiceListening ? 'إيقاف الاستماع' : 'الإدخال بالميكروفون'" [attr.title]="voiceListening ? 'إيقاف الاستماع' : 'تحدث بالعربية المصرية'" [disabled]="voiceStopping" (click)="toggleVoice()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                @if (voiceListening) { <rect x="6" y="6" width="12" height="12" rx="2" /> }
+                @else { <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6" /> }
+              </svg>
+            </button>
+          }
           <button type="submit" [disabled]="chatLoading" aria-label="إرسال السؤال">إرسال</button>
         </form>
       </section>
@@ -97,6 +107,14 @@ export class AppComponent {
   chatInput = '';
   chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[] }[] = [];
   chatLoading = true;
+  voiceStatus = '';
+  voiceListening = false;
+  voiceStopping = false;
+  voiceError = false;
+  private readonly SpeechRecognition = getSpeechRecognition();
+  readonly voiceSupported = Boolean(this.SpeechRecognition);
+  private recognition?: BrowserRecognition;
+
   private helpContent: HelpContent = {};
   private helpSite: HelpSite = {};
   private chatContext?: string;
@@ -127,7 +145,7 @@ export class AppComponent {
     window.open('https://ltra.gov.eg/Services/', '_blank', 'noopener,noreferrer');
     this.menuOpen = false;
   }
-  constructor(private router: Router) {
+  constructor(private router: Router, private zone: NgZone) {
     const read = (path: string) => fetch(path).then(r => {
       if (!r.ok) throw new Error('Site data unavailable');
       return r.json();
@@ -150,6 +168,7 @@ export class AppComponent {
 
   closeChatLink(link: ChatLink): void {
     this.chatOpen = false;
+    this.cancelVoice();
     if (!link.fragment) return;
     const path = this.router.url.split('#')[0];
     if (path === link.router) {
@@ -159,12 +178,90 @@ export class AppComponent {
 
   toggleChat(): void {
     this.chatOpen = !this.chatOpen;
+    if (!this.chatOpen) this.cancelVoice();
     if (this.chatOpen && !this.chatMessages.length) {
       this.chatMessages.push({
         from: 'bot',
         text: 'أهلاً بك. أنا مساعد آلي وإجابات من البيانات المنشورة على الموقع فقط: وصف الخدمة والمستندات المطلوبة والرسوم. اكتب سؤالك عن خدمة أو اختر أحد الأسئلة المتاحة.'
       });
     }
+  }
+
+  toggleVoice(): void {
+    if (this.recognition) {
+      this.voiceStopping = true;
+      this.voiceStatus = 'جارٍ إنهاء الاستماع…';
+      try { this.recognition.stop(); }
+      catch { this.cancelVoice(); }
+      return;
+    }
+    if (!this.SpeechRecognition || !this.chatOpen) return;
+    try {
+      const recognition = new this.SpeechRecognition();
+      this.recognition = recognition;
+      this.voiceError = false;
+      this.voiceListening = true;
+      this.voiceStatus = 'جارٍ تشغيل الميكروفون…';
+      recognition.lang = 'ar-EG';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = () => this.zone.run(() => {
+        if (this.recognition === recognition && !this.voiceStopping) this.voiceStatus = 'أستمع الآن. تكلّم بالعربية المصرية.';
+      });
+      let transcript = '';
+      recognition.onresult = event => this.zone.run(() => {
+        if (this.recognition !== recognition) return;
+        const chunks: string[] = [];
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i];
+          if (result.isFinal && result[0]?.transcript.trim()) chunks.push(result[0].transcript.trim());
+        }
+        if (!chunks.length) return;
+        const next = chunks.join(' ');
+        if (transcript === next) return;
+        transcript = next;
+        this.chatInput = [this.chatInput.trim(), next].filter(Boolean).join(' ').slice(0, 500);
+        this.voiceStatus = 'راجع النص وعدّله قبل الإرسال.';
+        document.querySelector<HTMLInputElement>('.chat-input input')?.focus();
+      });
+      recognition.onerror = event => this.zone.run(() => {
+        if (this.recognition !== recognition) return;
+        const wasStopping = this.voiceStopping;
+        this.finishVoice();
+        if (!transcript) {
+          this.voiceError = !wasStopping || event.error !== 'aborted';
+          this.voiceStatus = this.voiceError ? speechErrorMessage(event.error) : 'تم إيقاف الاستماع.';
+        }
+      });
+      recognition.onend = () => this.zone.run(() => {
+        if (this.recognition !== recognition) return;
+        const wasStopping = this.voiceStopping;
+        this.finishVoice();
+        this.voiceError = !transcript && !wasStopping;
+        if (!transcript) this.voiceStatus = wasStopping ? 'تم إيقاف الاستماع.' : noSpeechMessage;
+        else this.voiceStatus = 'راجع النص وعدّله قبل الإرسال.';
+      });
+      recognition.start();
+    } catch (error) {
+      this.finishVoice();
+      this.voiceError = true;
+      this.voiceStatus = speechErrorMessage(error instanceof DOMException && ['NotAllowedError', 'SecurityError'].includes(error.name) ? 'not-allowed' : 'unavailable');
+    }
+  }
+
+  private finishVoice(): void {
+    this.recognition = undefined;
+    this.voiceListening = false;
+    this.voiceStopping = false;
+  }
+
+  private cancelVoice(): void {
+    const recognition = this.recognition;
+    this.finishVoice();
+    this.voiceStatus = '';
+    this.voiceError = false;
+    try { recognition?.abort(); } catch { /* already stopped */ }
   }
 
   askChat(question: string): void {
@@ -176,6 +273,7 @@ export class AppComponent {
     event?.preventDefault();
     const question = this.chatInput.trim();
     if (!question || this.chatLoading) return;
+    this.cancelVoice();
     this.chatMessages.push({ from: 'user', text: question });
     this.chatInput = '';
     const answer = this.chatDataAvailable ? answerHelp(question, this.helpContent, this.helpSite, this.chatContext) : {
