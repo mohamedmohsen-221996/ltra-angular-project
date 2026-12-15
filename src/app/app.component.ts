@@ -28,7 +28,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
     </div>
     <header class="header">
       <div class="container headrow">
-        <button class="nav-toggle" type="button" aria-label="فتح القائمة" (click)="menuOpen = !menuOpen">☰</button>
+        <button class="nav-toggle" type="button" aria-label="فتح القائمة" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
             <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="menuOpen = false">{{item.label}}</a>
@@ -46,7 +46,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
       </div>
       <div class="footer-bottom">© جهاز تنظيم النقل البري الداخلي والدولي</div>
     </footer>
-    @if (!chatOpen) {
+    @if (!chatOpen && !menuOpen) {
       <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الخدمات" (click)="toggleChat()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 1.9.8 3.7 2.1 5.1-.2 1.2-.8 2.3-1.7 3.1 1.6.1 3.1-.4 4.3-1.2 1.3.5 2.8.8 4.3.8 5 0 9-3.6 9-8s-4-7.8-9-7.8Z"/></svg>
         <span>مساعد الخدمات</span>
@@ -149,6 +149,15 @@ export class AppComponent {
     {path:'/faq',label:'الأسئلة الشائعة'}, {path:'/suggestions',label:'المقترحات والشكاوى'},
     {path:'/contact',label:'تواصل معنا'}
   ];
+  /** The mobile menu is a sheet under the header; anchor it to wherever the header currently is. */
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+    if (!this.menuOpen) return;
+    const header = document.querySelector('.header');
+    const top = header ? Math.round(header.getBoundingClientRect().bottom) : 52;
+    document.documentElement.style.setProperty('--menu-top', Math.max(0, top) + 'px');
+  }
+
   openPlatform(event: MouseEvent): void {
     event.preventDefault();
     window.open('https://ltra.gov.eg/Services/', '_blank', 'noopener,noreferrer');
