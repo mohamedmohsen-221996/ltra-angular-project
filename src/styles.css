@@ -353,3 +353,9 @@ button,input{font:inherit}
 .news-meta .news-date{margin:0}
 .news-source{font-size:12.5px;font-weight:700;color:var(--green-ink)}
 .news-source:hover{text-decoration:underline}
+
+/* ---- أيقونات الأخبار التي بلا صورة ---- */
+.news-media img.news-icon{width:92px;height:92px;object-fit:contain;opacity:.9}
+.news-detail-media img.news-icon{width:150px;height:150px;object-fit:contain;opacity:.9}
+.news-media img.icon-fallback{object-fit:contain;padding:30px;background:linear-gradient(135deg,#f2f8f1,#d3e4d2)}
+.news-detail-media img.icon-fallback{object-fit:contain;padding:40px;background:linear-gradient(135deg,#f2f8f1,#d3e4d2)}

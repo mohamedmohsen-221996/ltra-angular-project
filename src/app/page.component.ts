@@ -42,10 +42,11 @@ type AnyRecord = Record<string, any>;
         <div class="container">
           <div class="section-head"><span class="kicker">المركز الإعلامي</span><h2>آخر الأخبار</h2></div>
           <div class="news-cards">
-            @for (x of topNews.slice(0,3); track x.id ?? $index) {
+            @for (x of homeNews; track x.id ?? $index) {
               <article class="news-card">
                 <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: x}"></ng-container>
                 <div class="news-card-content">
+                  @if (x.dateLabel) { <span class="news-date">{{x.dateLabel}}</span> }
                   <h3>{{x.titleAr}}</h3>
                   <p>{{newsExcerpt(x.descriptionAr)}}</p>
                   <a class="read-more-link" [routerLink]="['/news', x.id]">قراءة المزيد ←</a>
@@ -190,7 +191,9 @@ type AnyRecord = Record<string, any>;
             } @else if (directVideoUrl(item); as videoUrl) {
               <div class="news-detail-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
             } @else if (newsImage(item); as image) {
-              <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
+              <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" [attr.data-icon]="newsIcon(item)" (error)="useImageFallback($event)"></div>
+            } @else if (newsIcon(item); as icon) {
+              <div class="news-detail-media news-media-empty"><img class="news-icon" [src]="'/images/news-icons/' + icon + '.svg'" [alt]="item.titleAr"></div>
             }
             <div class="news-detail-content">
               @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
@@ -521,7 +524,9 @@ type AnyRecord = Record<string, any>;
       } @else if (directVideoUrl(item); as videoUrl) {
         <div class="news-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
       } @else if (newsImage(item); as image) {
-        <div class="news-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
+        <div class="news-media"><img [src]="image" [alt]="item.titleAr" [attr.data-icon]="newsIcon(item)" (error)="useImageFallback($event)"></div>
+      } @else if (newsIcon(item); as icon) {
+        <div class="news-media news-media-empty"><img class="news-icon" [src]="'/images/news-icons/' + icon + '.svg'" [alt]="item.titleAr"></div>
       }
     </ng-template>
     <ng-template #serviceList let-items><div class="grid">@for (x of items; track $index) { <article class="card"><div class="card-icon">{{x.titleAr?.includes('ركاب') ? '🚌' : '🚛'}}</div><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr || 'لا يوجد وصف تفصيلي في بيانات التصدير.'}}</p></article> }</div></ng-template>
@@ -597,8 +602,9 @@ export class PageComponent implements OnInit, OnDestroy {
     this.activeNewsIndex = (this.activeNewsIndex - 1 + this.topNews.length) % this.topNews.length;
   }
   newsSlideBackground(item: AnyRecord): string {
-    const image = this.newsImage(item) ?? '/images/hero-placeholder.svg';
-    return `linear-gradient(90deg, rgba(22,40,21,.92) 0%, rgba(70,137,66,.78) 58%, rgba(33,55,31,.18) 100%), url("${image}")`;
+    const gradient = 'linear-gradient(90deg, rgba(22,40,21,.92) 0%, rgba(70,137,66,.78) 58%, rgba(33,55,31,.18) 100%)';
+    const image = this.newsImage(item);
+    return image ? `${gradient}, url("${image}")` : gradient;
   }
   get selectedNews(): AnyRecord | undefined {
     const raw = this.route.snapshot.paramMap.get('id') ?? '';
@@ -698,7 +704,26 @@ export class PageComponent implements OnInit, OnDestroy {
     const image = event.target;
     if (!(image instanceof HTMLImageElement) || image.dataset['fallback']) return;
     image.dataset['fallback'] = 'true';
+    const icon = image.dataset['icon'];
+    if (icon) {
+      image.src = '/images/news-icons/' + icon + '.svg';
+      image.classList.add('icon-fallback');
+      return;
+    }
     image.src = '/images/hero-placeholder.svg';
+  }
+  /** Icon shown when a news item has no image and no video. Chosen per item by subject. */
+  private readonly newsIconById: Record<string, string> = {
+    '1115': 'truck',
+    '1114': 'platform',
+    '1113': 'bus',
+    '1109': 'ev'
+  };
+  newsIcon(item: AnyRecord): string | null {
+    const own = item['icon'];
+    if (typeof own === 'string' && own.trim()) return own.trim();
+    const mapped = this.newsIconById[String(item['id'] ?? '')];
+    return mapped ?? null;
   }
   get title(): string { return this.titles[this.page]?.[0] ?? ''; }
   get description(): string { return this.titles[this.page]?.[1] ?? ''; }
@@ -751,6 +776,14 @@ get cargoCategories(): AnyRecord[] {
 get topNews(): AnyRecord[] {
   const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
 return (top.length ? top : this.news).slice(0, 5);
+}
+/** Home page news cards: the site-managed news entries first, then the newest exported news. */
+get homeNews(): AnyRecord[] {
+  const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
+  const base = top.length ? top : this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x));
+  const seen = new Set(this.contentNews.map(c => String(c['id'])));
+  const rest = base.filter(x => !seen.has(String(x['id'])));
+  return [...this.contentNews, ...rest].slice(0, 6);
 }
 get filteredNews(): AnyRecord[] {
   const search = this.searchText.trim().toLocaleLowerCase();
