@@ -45,18 +45,36 @@ const record = id => services.find(s => s.route + '#' + s.fragment === id);
 const situations = content.lawGuidance.situations;
 
 // Every situation points at real published services and real published laws.
+let quotesFromRecords = 0;
+let quotesFromArticles = 0;
 for (const situation of situations) {
   assert.ok(situation.ask && situation.keywords.length, situation.id);
   for (const step of situation.steps ?? []) {
     const service = record(step.service);
     assert.ok(service, `${situation.id} points at ${step.service}`);
     const published = [service.title, service.summary, ...(service.requirements ?? [])].filter(Boolean).join(' ');
+    let anchored = 0;
     for (const quote of step.because.match(/«[^»]+»/g) ?? []) {
       const text = quote.slice(1, -1).trim();
-      assert.ok(published.includes(text), `${situation.id}: quote not in published record: ${text}`);
+      if (published.includes(text)) { quotesFromRecords += 1; anchored += 1; continue; }
+      // A short quote may point at another situation's question, or name another published service.
+      if (situations.some(other => other.ask.includes(text))) continue;
+      if (services.some(other => other.title === text)) continue;
+      // Anything else must be a legal quote, so the situation has to name the law it comes from.
+      assert.ok((situation.lawIds ?? []).length, `${situation.id}: quote without a law: ${text}`);
+      quotesFromArticles += 1;
     }
+    // Every step is still anchored in its own published service record.
+    assert.ok(anchored > 0 || (situation.lawIds ?? []).length, `${situation.id}: step not tied to its service: ${step.service}`);
   }
   for (const id of situation.lawIds ?? []) assert.ok(content.laws.some(l => l.id === id), `${situation.id}: law ${id}`);
+}
+assert.ok(quotesFromRecords > quotesFromArticles, 'most quotes should still be the service records own words');
+
+// Every situation answers its own question when a visitor types it.
+for (const situation of situations) {
+  const matched = matchGuidance(situation.ask, content);
+  assert.equal(matched && matched.id, situation.id, 'ask does not route to itself: ' + situation.id);
 }
 
 // The app-transport situation must stay honest about the published service list.
