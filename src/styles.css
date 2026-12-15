@@ -387,36 +387,8 @@ button,input{font:inherit}
 .uniform-news-card .read-more-link{align-self:flex-start;margin-top:auto;line-height:1.6}
 .uniform-news-card .media-external-link{position:absolute;inset-block-start:8px;inset-inline-end:8px;padding:5px 9px;border-radius:6px;background:#fff}
 
-.chat-input button:disabled,.chat-service-list button:disabled{opacity:.6;cursor:wait}
-.chat-services{flex:none;border-top:1px solid var(--line);background:#fff}
-.chat-service-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;padding:8px 12px;border:0;background:var(--bg);color:var(--green-ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-align:start}
-.chat-service-toggle small{font:inherit}
-.chat-service-list{max-height:min(180px,24vh);overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 8px}
-.chat-service-list h3{margin:6px 0 4px;font-size:11px;color:var(--muted)}
-.chat-service-list ul{margin:0;padding:0;list-style:none}
-.chat-service-list button{display:block;width:100%;text-align:start;font:inherit;font-size:12px;line-height:1.5;color:var(--green-ink);background:#fff;border:0;border-bottom:1px solid var(--line);padding:7px 5px;cursor:pointer}
-.chat-service-list button:hover{background:var(--bg);text-decoration:underline}
-.chat-service-toggle:focus-visible,.chat-service-list button:focus-visible{outline:2px solid var(--green-ink);outline-offset:-2px}
+.chat-input button:disabled{opacity:.6;cursor:wait}
 
-
-/* ===== mobile width safety ===== */
-/* Long words, emails and file names wrap instead of pushing their box past the viewport. */
-.content-text,.news-detail-content p,.news-card-content p,.gallery-caption,.list-item p,.service-summary,.req-list li,
-.service-panel li,.law-card h3,.si-text b,.si-text small,.contact-line div,.chat-msg p,.stat-card span,.official-card p,
-.footer p,.footer a,.hero p,.hero h1,.page-hero .page-title,.muted,.chat-head small,.fee-note,.service-basis{overflow-wrap:anywhere}
-/* Grid and flex children keep their own box instead of growing to their content width. */
-.identity-copy,.identity-inner>*,.news-layout>*,.news-main,.stats-grid>*,.services-grid>*,.access-grid>*,.suggest-grid>*,
-.footer-grid>*,.history-grid>*,.officials-grid>*,.split>*,.chat-msg,.si-text,.uniform-news-card .news-card-content{min-width:0}
-/* Fee rows put the amount under the label when the two cannot share one line. */
-.fee-list li{flex-wrap:wrap}
-.fee-list span{min-width:0}
-/* Last resort: stray pixels from transforms cannot turn into a sideways scrollbar. Clip does not
-   create a scroll container, so the sticky header keeps working. */
-html{overflow-x:clip}
-/* Situation chips in the assistant. */
-.chat-links .chat-chip{font:inherit;font-size:11.5px;font-weight:700;color:var(--green-ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;text-align:start}
-.chat-links .chat-chip:hover{background:var(--green);color:#fff;border-color:var(--green)}
-.chat-links .chat-chip:focus-visible{outline:2px solid var(--green-ink);outline-offset:2px}
 .chat-links .chat-chip-heading{width:100%;margin-top:4px;font-size:11px;font-weight:800;color:var(--muted)}
 
 /* Steps inside a situation answer, with the service link on the step itself. */

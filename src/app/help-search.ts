@@ -131,9 +131,6 @@ function answerService(s: Entry, fees: boolean, papers: boolean): ChatAnswer {
   return { text: lines.join('\n\n'), links: [serviceLink(s), contactLink], nextService: entryKey(s) };
 }
 
-export const GUIDANCE_ID = '@laws';
-export const GUIDANCE_TITLE = 'القوانين واللوائح: اعرف الخدمة المناسبة لحالتك';
-
 const guidanceSituations = (content: HelpContent): GuidanceSituation[] =>
   (content.lawGuidance?.situations ?? []).filter(s => Boolean(s.id && s.ask));
 
@@ -236,27 +233,6 @@ export function matchGuidance(question: string, content: HelpContent): GuidanceS
 export function isSituationQuestion(question: string): boolean {
   const q = normalizeArabic(question);
   return situationMarkers.some(marker => q.includes(marker));
-}
-
-export type HelpServiceGroup = { label: string; services: { id: string; title: string }[] };
-export function listHelpServices(content: HelpContent): HelpServiceGroup[] {
-  const entries = index(content);
-  const groups = (['ركاب', 'بضائع'] as const).map(group => ({
-    label: 'خدمات نقل ' + (group === 'ركاب' ? 'الركاب' : 'البضائع'),
-    services: entries.filter(s => s.group === group).map(s => ({ id: entryKey(s), title: s.title }))
-  })).filter(g => g.services.length);
-  const guidance = guidanceOverview(content);
-  return guidance ? [{ label: 'القوانين واللوائح', services: [{ id: GUIDANCE_ID, title: GUIDANCE_TITLE }] }, ...groups] : groups;
-}
-
-export function selectHelpService(id: string, content: HelpContent): { question: string; answer: ChatAnswer } | undefined {
-  if (id === GUIDANCE_ID) {
-    const overview = guidanceOverview(content);
-    return overview ? { question: GUIDANCE_TITLE, answer: overview } : undefined;
-  }
-  const entry = index(content).find(s => entryKey(s) === id);
-  if (!entry) return undefined;
-  return { question: entry.title + ' (' + (entry.group === 'ركاب' ? 'نقل الركاب' : 'نقل البضائع') + ')', answer: answerService(entry, false, false) };
 }
 
 export function answerHelp(question: string, content: HelpContent, site: HelpSite, prior?: string): ChatAnswer {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GUIDANCE_ID, answerGuidance, answerHelp, guidanceClarify, guidanceOverview, listHelpServices, matchGuidance, normalizeArabic, selectHelpService } from '../src/app/help-search.ts';
+import { answerGuidance, answerHelp, guidanceClarify, guidanceOverview, matchGuidance, normalizeArabic } from '../src/app/help-search.ts';
 const content = JSON.parse(readFileSync(new URL('../public/data/content.json', import.meta.url)));
 const exportData = JSON.parse(readFileSync(new URL('../public/data/site-data.json', import.meta.url)));
 const site = { contact: exportData['/api/ContactUs'].data, faq: exportData['/api/FAQ/GetAllFAQ'].data };
@@ -33,19 +33,11 @@ assert.ok(selected.text.includes('150 جنيهًا'));
 assert.ok(!selected.text.includes('المستندات والاشتراطات'));
 assert.ok(ask('طب والورق؟', selected.nextService).text.includes(content.cargo[4].requirements[0]));
 assert.ok(!ask('طب والورق؟', selected.nextService).text.includes('150 جنيهًا'));
-const picker = listHelpServices(content);
-assert.deepEqual(picker.map(g => g.label), ['القوانين واللوائح', 'خدمات نقل الركاب', 'خدمات نقل البضائع']);
-assert.deepEqual(picker[0].services.map(s => s.id), [GUIDANCE_ID]);
-const servicePicker = picker.slice(1);
-assert.deepEqual(servicePicker.map(g => g.services.map(s => s.title)), [content.passengers.map(s => s.title), content.cargo.map(s => s.title)]);
-const approvals = servicePicker.flatMap(g => g.services).filter(s => s.title === 'الموافقة علي الترخيص');
-assert.deepEqual(approvals.map(s => s.id), ['/passengers#s0', '/cargo#s5']);
-for (const service of approvals) {
-  const selected = selectHelpService(service.id, content);
-  assert.equal(selected.answer.nextService, service.id);
-  assert.ok(selected.answer.text.includes('المستندات والاشتراطات'));
-  assert.ok(selected.answer.text.includes('المقابل المالي'));
-}
+// The assistant is for picking the situation only: its menu is the situation chips, never the service list.
+const situationsOnly = guidanceOverview(content);
+assert.equal(situationsOnly.links.filter(l => l.ask).length, content.lawGuidance.situations.length);
+assert.ok(!situationsOnly.links.some(l => l.router && l.router !== '/laws'));
+assert.ok(!situationsOnly.text.includes('اصدار بطاقة تشغيل لوسيلة نقل تعمل في النقل البري للركاب'));
 
 // ---- القوانين واللوائح: situation guidance ----
 const services = [...content.passengers.map((s, i) => ({ ...s, route: '/passengers', fragment: 's' + i })), ...content.cargo.map((s, i) => ({ ...s, route: '/cargo', fragment: 's' + i }))];
@@ -87,7 +79,6 @@ const groupedIds = content.lawGuidance.groups.flatMap(group => situations.filter
 assert.deepEqual(overview.links.filter(l => l.ask).map(l => l.ask), groupedIds);
 assert.deepEqual(overview.links.filter(l => l.heading).map(l => l.heading), content.lawGuidance.groups);
 assert.ok(overview.text.includes(content.lawGuidance.intro));
-assert.equal(selectHelpService(GUIDANCE_ID, content).answer.text, overview.text);
 
 // A description that fits no published case still lands on the situation list instead of a dead end.
 const clarify = ask('عايز أفتح مشروع ومش عارف أبدأ منين');
