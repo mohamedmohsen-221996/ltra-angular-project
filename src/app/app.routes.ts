@@ -14,6 +14,7 @@ export const routes: Routes = [
   { path: 'news/:id', component: PageComponent, data: { page: 'news-detail' } },
   { path: 'news', component: PageComponent, data: { page: 'news' } },
   { path: 'events', component: PageComponent, data: { page: 'events' } },
+  { path: 'gallery', component: PageComponent, data: { page: 'gallery' } },
   { path: 'events/:id', component: PageComponent, data: { page: 'event-detail' } },
   { path: 'library', component: PageComponent, data: { page: 'library' } },
   { path: 'tenders', component: PageComponent, data: { page: 'tenders' } },

@@ -330,6 +330,7 @@ type AnyRecord = Record<string, any>;
                     <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
                   } @else {
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
+                    @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
                   }
                   <p class="service-basis">الأساس: {{s.basis}}</p>
                 </article>
@@ -359,6 +360,7 @@ type AnyRecord = Record<string, any>;
                     <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
                   } @else {
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
+                    @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
                   }
                   <p class="service-basis">الأساس: {{s.basis}}</p>
                 </article>
@@ -456,6 +458,22 @@ type AnyRecord = Record<string, any>;
               }
             </div>
           }
+          @case ('gallery') {
+            <p class="muted page-note">صور من الأنشطة الرسمية المتعلقة بالجهاز، وبيان مصدر كل صورة أسفلها.</p>
+            <div class="gallery-grid">
+              @for (g of galleryItems; track g.src) {
+                <figure class="gallery-item">
+                  <div class="gallery-media"><img [src]="g.src" [alt]="g.caption" loading="lazy" (error)="useImageFallback($event)"></div>
+                  <figcaption>
+                    <p class="gallery-caption">{{g.caption}}</p>
+                    @if (g.sourceUrl) { <a class="gallery-source" [href]="g.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر: {{g.sourceLabel}} ↗</a> }
+                  </figcaption>
+                </figure>
+              } @empty {
+                <p class="news-empty">لا توجد صور منشورة حالياً.</p>
+              }
+            </div>
+          }
           @case ('tenders') { <h2>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading">المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'بيان مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'عضو مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2>تواصل مع الجهاز</h2><p class="muted">لإرسال مقترح أو شكوى يمكنك استخدام <a routerLink="/suggestions">صفحة المقترحات والشكاوى</a>.</p></div></div> }
@@ -525,6 +543,7 @@ export class PageComponent implements OnInit, OnDestroy {
     faq:['الأسئلة الشائعة','إجابات الأسئلة المنشورة'],
     news:['الأخبار','آخر الأخبار المسجلة'],
     events:['الفعاليات','فعاليات وأنشطة الجهاز'],
+    gallery:['معرض الصور','صور من أنشطة الجهاز والفعاليات الرسمية'],
     'event-detail':['تفاصيل الفعالية','فعاليات وأنشطة الجهاز'],
     library:['المكتبة','إصدارات ومطبوعات الجهاز'],
     tenders:['المناقصات','المناقصات النشطة والمنتهية حسب البيانات المتاحة'],
@@ -818,6 +837,7 @@ get events(): AnyRecord[] { return this.arr('/api/Events/GetAll/1'); }
   get lawCards(): AnyRecord[] { return Array.isArray(this.contentData['laws']) ? this.contentData['laws'] : []; }
   get passengerDetails(): AnyRecord[] { return Array.isArray(this.contentData['passengers']) ? this.contentData['passengers'] : []; }
   get cargoDetails(): AnyRecord[] { return Array.isArray(this.contentData['cargo']) ? this.contentData['cargo'] : []; }
+  get galleryItems(): AnyRecord[] { return Array.isArray(this.contentData['gallery']) ? this.contentData['gallery'] : []; }
   get ebooks(): AnyRecord[] { return Array.isArray(this.contentData['ebooks']) ? this.contentData['ebooks'] : []; }
   get statItems(): AnyRecord[] { return Array.isArray(this.contentData['stats']) ? this.contentData['stats'] : []; }
   get statsNoteText(): string { return typeof this.contentData['statsNote'] === 'string' ? this.contentData['statsNote'] : ''; }

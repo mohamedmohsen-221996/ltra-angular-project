@@ -115,14 +115,14 @@ export class AppComponent {
     {path:'/',label:'الرئيسية'}, {path:'/about',label:'عن الجهاز'},
     {path:'/specializations',label:'الاختصاصات'}, {path:'/services',label:'الخدمات'},
     {path:'/laws',label:'القوانين'}, {path:'/news',label:'الأخبار'},
-    {path:'/events',label:'الفعاليات'}, {path:'/library',label:'المكتبة'},
+    {path:'/events',label:'الفعاليات'}, {path:'/gallery',label:'معرض الصور'}, {path:'/library',label:'المكتبة'},
     {path:'/achievements',label:'إنجازات الجهاز'},
     {path:'/faq',label:'الأسئلة الشائعة'}, {path:'/suggestions',label:'المقترحات والشكاوى'}, {path:'/contact',label:'تواصل معنا'}
   ];
   footerLinks = [
     {path:'/about',label:'عن الجهاز'}, {path:'/services',label:'الخدمات'},
     {path:'/laws',label:'القوانين'}, {path:'/news',label:'الأخبار'},
-    {path:'/events',label:'الفعاليات'}, {path:'/library',label:'المكتبة'},
+    {path:'/events',label:'الفعاليات'}, {path:'/gallery',label:'معرض الصور'}, {path:'/library',label:'المكتبة'},
     {path:'/faq',label:'الأسئلة الشائعة'}, {path:'/suggestions',label:'المقترحات والشكاوى'},
     {path:'/contact',label:'تواصل معنا'}
   ];
