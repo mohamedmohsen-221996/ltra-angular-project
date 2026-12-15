@@ -346,3 +346,10 @@ button,input{font:inherit}
 .gallery-source:hover{text-decoration:underline}
 .fee-note{margin:10px 0 0;font-size:13px;line-height:1.9;color:var(--muted)}
 @media (max-width:760px){.gallery-grid{grid-template-columns:1fr}}
+
+/* ---- تواريخ ومصادر الأخبار ---- */
+.news-date{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 22px 20px;border-top:1px solid var(--line);margin-top:6px}
+.news-meta .news-date{margin:0}
+.news-source{font-size:12.5px;font-weight:700;color:var(--green-ink)}
+.news-source:hover{text-decoration:underline}

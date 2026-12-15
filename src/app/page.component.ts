@@ -197,6 +197,12 @@ type AnyRecord = Record<string, any>;
                 @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
               }
             </div>
+            @if (item.dateLabel || item.sourceUrl) {
+              <div class="news-meta">
+                @if (item.dateLabel) { <span class="news-date">{{item.dateLabel}}</span> }
+                @if (item.sourceUrl) { <a class="news-source" [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر: {{item.sourceLabel}} ↗</a> }
+              </div>
+            }
           </article>
           <a class="btn news-back" routerLink="/news">العودة إلى الأخبار</a>
         } @else {
@@ -377,6 +383,7 @@ type AnyRecord = Record<string, any>;
                 <article class="news-card">
                   <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: x}"></ng-container>
                   <div class="news-card-content">
+                    @if (x.dateLabel) { <span class="news-date">{{x.dateLabel}}</span> }
                     <h3>{{x.titleAr}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
                     <a class="read-more-link" [routerLink]="['/news', x.id]">قراءة المزيد ←</a>
@@ -594,8 +601,9 @@ export class PageComponent implements OnInit, OnDestroy {
     return `linear-gradient(90deg, rgba(22,40,21,.92) 0%, rgba(70,137,66,.78) 58%, rgba(33,55,31,.18) 100%), url("${image}")`;
   }
   get selectedNews(): AnyRecord | undefined {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    return this.news.find(item => Number(item['id']) === id);
+    const raw = this.route.snapshot.paramMap.get('id') ?? '';
+    const id = Number(raw);
+    return this.news.find(item => String(item['id']) === raw || Number(item['id']) === id);
   }
   get selectedAchievementKind(): string {
     return this.route.snapshot.paramMap.get('type') ?? '';
@@ -682,6 +690,7 @@ export class PageComponent implements OnInit, OnDestroy {
   };
   private resolveImagePath(image: string): string | null {
     if (/^https:\/\//i.test(image)) return image;
+    if (image.startsWith('/images/')) return image;
     const fileName = (image.replace(/\\/g, '/').split('/').pop() ?? '').trim();
     return this.localImages[fileName] ?? null;
   }
@@ -736,7 +745,9 @@ get cargoCategories(): AnyRecord[] {
     return this.faqItems.filter(x =>
       `${x['titleAr'] ?? ''} ${x['descriptionAr'] ?? ''}`.includes(search)
     );
-  }  get news(): AnyRecord[] { return this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x)); }
+  }
+  get contentNews(): AnyRecord[] { return Array.isArray(this.contentData['news']) ? this.contentData['news'] : []; }
+  get news(): AnyRecord[] { return [...this.contentNews, ...this.arr('/api/News/GetAll/1').map(x => this.cleanNewsItem(x))]; }
 get topNews(): AnyRecord[] {
   const top = this.arr('/api/News/GetTopLTRANews').map(x => this.cleanNewsItem(x));
 return (top.length ? top : this.news).slice(0, 5);
