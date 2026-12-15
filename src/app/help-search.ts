@@ -213,20 +213,27 @@ export function answerGuidance(id: string, content: HelpContent): { question: st
 // Whole phrases only: a bare "عايز" or "مش" is not enough to treat a question as a situation.
 const situationMarkers = ['مش عارف', 'معرفش', 'مش فاهم', 'مش متاكد', 'محتار', 'عندي', 'معايا', 'عايز اشغل',
   'عايز افتح', 'عايز اسس', 'عايز اعمل شركه', 'لسه ببدا', 'اول مره', 'ابدا منين', 'ازاي ابدا', 'انهي خدمه',
-  'انهي ترخيص', 'ايه المطلوب مني'].map(marker => normalizeArabic(marker));
+  'انهي ترخيص', 'ايه المطلوب مني', 'قرب يخلص', 'قربت تخلص', 'قرب ينتهي', 'هيخلص'].map(marker => normalizeArabic(marker));
 
 /** Picks the published situation that best matches a free-text description, if any. */
 export function matchGuidance(question: string, content: HelpContent): GuidanceSituation | undefined {
   const q = normalizeArabic(question);
   if (!q) return undefined;
   const marked = situationMarkers.some(marker => q.includes(marker));
-  let best: { situation: GuidanceSituation; score: number } | undefined;
+  let best: { situation: GuidanceSituation; hits: number; weight: number } | undefined;
   for (const situation of guidanceSituations(content)) {
-    const score = situation.keywords.reduce((n, keyword) => n + (q.includes(normalizeArabic(keyword)) ? 1 : 0), 0);
-    if (score && (!best || score > best.score)) best = { situation, score };
+    let hits = 0;
+    let weight = 0;
+    for (const keyword of situation.keywords) {
+      const phrase = normalizeArabic(keyword);
+      if (phrase && q.includes(phrase)) { hits += 1; weight += phrase.length; }
+    }
+    // The longest matching phrases are the most specific, so they decide between similar cases.
+    if (!hits) continue;
+    if (!best || weight > best.weight || (weight === best.weight && hits > best.hits)) best = { situation, hits, weight };
   }
   if (!best) return undefined;
-  return marked || best.score >= 2 ? best.situation : undefined;
+  return marked || best.hits >= 2 ? best.situation : undefined;
 }
 
 export function isSituationQuestion(question: string): boolean {
