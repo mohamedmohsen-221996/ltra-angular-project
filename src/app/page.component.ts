@@ -41,17 +41,9 @@ type AnyRecord = Record<string, any>;
       <section class="section home-news-section">
         <div class="container">
           <div class="section-head"><span class="kicker">المركز الإعلامي</span><h2>آخر الأخبار</h2></div>
-          <div class="news-cards">
+          <div class="news-cards uniform-news-grid">
             @for (x of homeNews; track x.id ?? $index) {
-              <article class="news-card">
-                <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: x}"></ng-container>
-                <div class="news-card-content">
-                  @if (x.dateLabel) { <span class="news-date">{{x.dateLabel}}</span> }
-                  <h3>{{x.titleAr}}</h3>
-                  <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                  <a class="read-more-link" [routerLink]="['/news', x.id]">قراءة المزيد ←</a>
-                </div>
-              </article>
+              <ng-container *ngTemplateOutlet="newsCard; context: {$implicit: x}"></ng-container>
             }
           </div>
           <a class="all-news-link" routerLink="/news">عرض كل الأخبار ←</a>
@@ -383,17 +375,9 @@ type AnyRecord = Record<string, any>;
             <div class="news-filters">
               <input class="search" type="search" placeholder="ابحث في الأخبار..." [(ngModel)]="searchText" (ngModelChange)="resetNewsPage()">
             </div>
-            <div class="news-cards">
+            <div class="news-cards uniform-news-grid">
               @for (x of paginatedNews; track x.id ?? $index) {
-                <article class="news-card">
-                  <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: x}"></ng-container>
-                  <div class="news-card-content">
-                    @if (x.dateLabel) { <span class="news-date">{{x.dateLabel}}</span> }
-                    <h3>{{x.titleAr}}</h3>
-                    <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="['/news', x.id]">قراءة المزيد ←</a>
-                  </div>
-                </article>
+                <ng-container *ngTemplateOutlet="newsCard; context: {$implicit: x}"></ng-container>
               } @empty {
                 <p class="news-empty">لا توجد أخبار تطابق البحث المحدد.</p>
               }
@@ -528,18 +512,33 @@ type AnyRecord = Record<string, any>;
         </span>
       </a>
     </ng-template>
+    <ng-template #newsCard let-item>
+      <article class="news-card uniform-news-card">
+        <ng-container *ngTemplateOutlet="newsMedia; context: {$implicit: item}"></ng-container>
+        <div class="news-card-content">
+          <div class="news-card-date">
+            @if (item.dateLabel) { <span class="news-date">{{item.dateLabel}}</span> }
+          </div>
+          <h3 [title]="item.titleAr">{{item.titleAr}}</h3>
+          <p>{{newsExcerpt(item.descriptionAr)}}</p>
+          <a class="read-more-link" [routerLink]="['/news', item.id]">قراءة المزيد ←</a>
+        </div>
+      </article>
+    </ng-template>
     <ng-template #newsMedia let-item>
       @if (accountSetupVideo(item); as videoUrl) {
         <div class="news-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
       } @else if (newsVideoEmbedUrl(item); as videoUrl) {
-        <div class="news-media"><iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-        @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو في نافذة جديدة ↗</a> }
+        <div class="news-media">
+          <iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link media-external-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو ↗</a> }
+        </div>
       } @else if (directVideoUrl(item); as videoUrl) {
         <div class="news-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
       } @else if (newsImage(item); as image) {
         <div class="news-media"><img [src]="image" [alt]="item.titleAr" [attr.data-icon]="newsIcon(item)" (error)="useImageFallback($event)"></div>
-      } @else if (newsIcon(item); as icon) {
-        <div class="news-media news-media-empty"><img class="news-icon" [src]="'/images/news-icons/' + icon + '.svg'" [alt]="item.titleAr"></div>
+      } @else {
+        <div class="news-media news-media-empty"><img class="news-icon" [src]="'/images/news-icons/' + (newsIcon(item) || 'document') + '.svg'" alt=""></div>
       }
     </ng-template>
     <ng-template #serviceList let-items><div class="grid">@for (x of items; track $index) { <article class="card"><div class="card-icon">{{x.titleAr?.includes('ركاب') ? '🚌' : '🚛'}}</div><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr || 'لا يوجد وصف تفصيلي في بيانات التصدير.'}}</p></article> }</div></ng-template>
