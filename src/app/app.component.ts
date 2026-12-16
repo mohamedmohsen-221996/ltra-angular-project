@@ -94,9 +94,28 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
                   }
                 </div>
               }
+              @if (m.from === 'bot' && $last && chips.length && !(m.links && m.links.length)) {
+                <div class="chat-links">
+                  <button type="button" class="chat-chip" aria-expanded="{{chipsOpen}}" aria-controls="chatSituationPicker" (click)="toggleChips()">{{chipsOpen ? 'إغلاق قائمة الحالات' : 'اختيار حالة تانية'}}</button>
+                </div>
+              }
             </div>
           }
         </div>
+        @if (chipsOpen) {
+          <div class="chat-chip-drawer" id="chatSituationPicker" role="group" aria-label="اختيار حالة تانية">
+            <div class="chat-chip-drawer-head">
+              <strong>اختار حالة تانية</strong>
+              <button type="button" aria-label="إغلاق قائمة الحالات" (click)="chipsOpen = false">✕</button>
+            </div>
+            <div class="chat-links chat-chip-scroll">
+              @for (l of chips; track l.label) {
+                @if (l.heading) { <span class="chat-chip-heading">{{l.heading}}</span> }
+                @else if (l.ask) { <button type="button" class="chat-chip" (click)="pickChip(l.ask)">{{l.label}}</button> }
+              }
+            </div>
+          </div>
+        }
         @if (voiceStatus) { <p class="chat-voice-status" id="chatVoiceStatus" role="status" [class.error]="voiceError">{{voiceStatus}}</p> }
         <form class="chat-input" (submit)="sendChat($event)">
           <input type="text" maxlength="500" name="chatInput" [(ngModel)]="chatInput" placeholder="اكتب سؤالك..." aria-label="اكتب سؤالك">
@@ -123,6 +142,9 @@ export class AppComponent {
   chatInput = '';
   chatMessages: { from: 'bot' | 'user'; text: string; links?: ChatLink[]; steps?: ChatStep[]; outro?: string; legal?: string; legalOpen?: boolean }[] = [];
   chatLoading = true;
+  /** The situation chips, kept so a visitor can pick another one from the end of an answer. */
+  chips: ChatLink[] = [];
+  chipsOpen = false;
   voiceStatus = '';
   voiceListening = false;
   voiceStopping = false;
@@ -202,6 +224,7 @@ export class AppComponent {
     const content = read('/data/content.json').then(c => {
       this.helpContent = c;
       this.chatDataAvailable = true;
+      this.chips = (guidanceOverview(c)?.links ?? []).filter(l => l.heading || l.ask);
     });
     void Promise.allSettled([site, content]).then(() => {
       this.chatLoading = false;
@@ -317,6 +340,15 @@ export class AppComponent {
     this.voiceStatus = '';
     this.voiceError = false;
     try { recognition?.abort(); } catch { /* already stopped */ }
+  }
+
+  toggleChips(): void {
+    this.chipsOpen = !this.chipsOpen;
+  }
+
+  pickChip(id: string): void {
+    this.chipsOpen = false;
+    this.askGuidance(id);
   }
 
   askGuidance(id: string): void {
