@@ -4,15 +4,17 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { LangTextDirective } from './lang-text.directive';
+import { isEnglish, langPath, t } from './lang';
 
 type AnyRecord = Record<string, any>;
 @Component({
   standalone: true,
   selector: 'app-page',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, LangTextDirective],
   template: `
-    @if (loading) { <main class="container page-container"><p class="loading">جارٍ تحميل محتوى الموقع...</p></main> }
-    @else if (error) { <main class="container page-container"><p>تعذر تحميل بيانات الموقع. تحقق من وجود الملف data/site-data.json.</p></main> }
+    @if (loading) { <main class="container page-container"><p class="loading" appT>جارٍ تحميل محتوى الموقع...</p></main> }
+    @else if (error) { <main class="container page-container"><p appT>تعذر تحميل بيانات الموقع. تحقق من وجود الملف data/site-data.json.</p></main> }
     @else if (page === 'home') {
       <section class="hero app-news-slider" (touchstart)="onSliderTouchStart($event)" (touchmove)="onSliderTouchMove($event)" (touchend)="onSliderTouchEnd()" (touchcancel)="onSliderTouchEnd()">
         @for (x of sliderNews; track x.id ?? $index) {
@@ -20,9 +22,9 @@ type AnyRecord = Record<string, any>;
             <div class="hero-slide" [style.backgroundImage]="newsSlideBackground(x)">
               <div class="container hero-inner">
                 <div class="hero-copy">
-                  <span class="eyebrow">آخر أخبار الجهاز</span>
+                  <span class="eyebrow" appT>آخر أخبار الجهاز</span>
                   <h1>{{x.titleAr}}</h1>
-                  <div class="actions"><a class="btn light" [routerLink]="['/news', x.id]" (click)="$event.stopPropagation()">قراءة الخبر</a></div>
+                  <div class="actions"><a class="btn light" [routerLink]="['/news', x.id]" (click)="$event.stopPropagation()" appT>قراءة الخبر</a></div>
                 </div>
               </div>
             </div>
@@ -40,59 +42,59 @@ type AnyRecord = Record<string, any>;
       </section>
       <section class="section home-news-section">
         <div class="container">
-          <div class="section-head"><span class="kicker">المركز الإعلامي</span><h2>آخر الأخبار</h2></div>
+          <div class="section-head"><span class="kicker" appT>المركز الإعلامي</span><h2 appT>آخر الأخبار</h2></div>
           <div class="news-cards uniform-news-grid">
             @for (x of homeNews; track x.id ?? $index) {
               <ng-container *ngTemplateOutlet="newsCard; context: {$implicit: x}"></ng-container>
             }
           </div>
-          <a class="all-news-link" routerLink="/news">عرض كل الأخبار ←</a>
+          <a class="all-news-link" routerLink="/news" appT>عرض كل الأخبار ←</a>
         </div>
       </section>
       <section class="authority-history-section">
         <div class="container">
           <div class="history-header">
-            <span class="kicker">عن الجهاز</span>
-            <h2>تاريخ إنشاء الجهاز</h2>
+            <span class="kicker" appT>عن الجهاز</span>
+            <h2 appT>تاريخ إنشاء الجهاز</h2>
           </div>
           <div class="history-grid">
             <div class="history-image">
               <img src="/images/President.jpg" alt="صورة الرئيس عند تأسيس جهاز تنظيم النقل البري">
             </div>
             <div class="history-content">
-              <span class="history-date">القانون رقم 73 لسنة 2019</span>
-              <h3>جهاز تنظيم النقل البري الداخلي والدولي</h3>
-              <p>أنشئت جمهورية مصر العربية جهاز تنظيم النقل البري بموجب القانون رقم 73 لسنة 2019، ليكون جهة التنظيم والإشراف على خدمات النقل البري للركاب والبضائع داخل مصر وعلى المستوى الدولي، بما يضمن جودة الخدمة وسلامة المستخدمين وانسيابية حركة النقل والتجارة.</p>
-              <a class="btn" routerLink="/about">المزيد عن الجهاز</a>
+              <span class="history-date" appT>القانون رقم 73 لسنة 2019</span>
+              <h3 appT>جهاز تنظيم النقل البري الداخلي والدولي</h3>
+              <p appT>أنشئت جمهورية مصر العربية جهاز تنظيم النقل البري بموجب القانون رقم 73 لسنة 2019، ليكون جهة التنظيم والإشراف على خدمات النقل البري للركاب والبضائع داخل مصر وعلى المستوى الدولي، بما يضمن جودة الخدمة وسلامة المستخدمين وانسيابية حركة النقل والتجارة.</p>
+              <a class="btn" routerLink="/about" appT>المزيد عن الجهاز</a>
             </div>
           </div>
         </div>
       </section>
-      <section class="section"><div class="container split"><div><span class="kicker">عن الجهاز</span><h2>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" routerLink="/about">المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong>نحو منظومة نقل أكثر كفاءة</strong><p>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
+      <section class="section"><div class="container split"><div><span class="kicker">عن الجهاز</span><h2 appT>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" routerLink="/about">المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong appT>نحو منظومة نقل أكثر كفاءة</strong><p appT>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
       <section class="section alt"><div class="container">
-        <div class="section-head"><span class="kicker">خدمات الجهاز</span><h2>خدمات النقل البري</h2></div>
+        <div class="section-head"><span class="kicker" appT>خدمات الجهاز</span><h2 appT>خدمات النقل البري</h2></div>
         <div class="services-grid">
           <article class="service-panel">
-            <div class="service-panel-head"><span class="card-icon">🚌</span><h3>خدمات النقل البري للركاب</h3></div>
+            <div class="service-panel-head"><span class="card-icon">🚌</span><h3 appT>خدمات النقل البري للركاب</h3></div>
             <ul>
               @for (s of passengerDetails; track s.title; let i = $index) { <li><a [routerLink]="['/passengers']" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
-            <a class="more" routerLink="/passengers">جميع خدمات الركاب ←</a>
+            <a class="more" routerLink="/passengers" appT>جميع خدمات الركاب ←</a>
           </article>
           <article class="service-panel">
-            <div class="service-panel-head"><span class="card-icon">🚛</span><h3>خدمات النقل البري للبضائع</h3></div>
+            <div class="service-panel-head"><span class="card-icon">🚛</span><h3 appT>خدمات النقل البري للبضائع</h3></div>
             <ul>
               @for (s of cargoDetails; track s.title; let i = $index) { <li><a [routerLink]="['/cargo']" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
-            <a class="more" routerLink="/cargo">جميع خدمات البضائع ←</a>
+            <a class="more" routerLink="/cargo" appT>جميع خدمات البضائع ←</a>
           </article>
         </div>
         <div class="service-access">
-          <div class="section-head"><span class="kicker">الوصول إلى خدماتنا</span><h2>المنصة الإلكترونية وتطبيق الهاتف</h2></div>
+          <div class="section-head"><span class="kicker" appT>الوصول إلى خدماتنا</span><h2 appT>المنصة الإلكترونية وتطبيق الهاتف</h2></div>
           <div class="access-grid">
             <a class="access-card" href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener">
               <div class="access-icon portal-icon">▦</div>
-              <div><span>المنصة الإلكترونية</span><strong>الدخول إلى المنصة</strong></div>
+              <div><span appT>المنصة الإلكترونية</span><strong appT>الدخول إلى المنصة</strong></div>
             </a>
             <a class="access-card google-play-card" href="https://play.google.com/store/apps/details?id=com.transIt.ltra_services&hl=en_GB" target="_blank" rel="noopener">
               <svg class="google-play-logo" viewBox="0 0 48 48" role="img" aria-label="Google Play">
@@ -101,14 +103,14 @@ type AnyRecord = Record<string, any>;
                 <path fill="#ffca28" d="m29.5 18 11.1 6.5c1.9 1.1 1.9 2.9 0 4L29.5 35l-8-10 8-7z"/>
                 <path fill="#f44336" d="m7 43.3 22.5-13.2-4.5-5L7 43.3z"/>
               </svg>
-              <div class="play-copy"><small>متوفر على</small><strong>Google Play</strong></div>
+              <div class="play-copy"><small appT>متوفر على</small><strong>Google Play</strong></div>
             </a>
           </div>
         </div>
       </div></section>
       <section class="section achievement-section">
         <div class="container">
-          <div class="section-head"><span class="kicker">إنجازات الجهاز</span><h2>مشروعات وإنجازات الجهاز</h2></div>
+          <div class="section-head"><span class="kicker" appT>إنجازات الجهاز</span><h2 appT>مشروعات وإنجازات الجهاز</h2></div>
           <div class="achievement-project-grid">
             @for (x of achievementItems; track x.kind + '-' + (x.id ?? $index)) {
               <article class="project-card">
@@ -117,29 +119,29 @@ type AnyRecord = Record<string, any>;
                   <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
                   <h3>{{x.titleAr}}</h3>
                   <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                  <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]">قراءة المزيد ←</a>
+                  <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
                 </div>
               </article>
             }
           </div>
-          <a class="all-news-link" routerLink="/achievements">عرض جميع المشروعات والإنجازات ←</a>
+          <a class="all-news-link" routerLink="/achievements" appT>عرض جميع المشروعات والإنجازات ←</a>
         </div>
       </section>
       <section class="section officials-section">
         <div class="container">
-          <div class="section-head"><span class="kicker">قيادات الجهاز</span><h2>كلمات المسؤولين</h2></div>
+          <div class="section-head"><span class="kicker" appT>قيادات الجهاز</span><h2 appT>كلمات المسؤولين</h2></div>
           <div class="officials-grid">
             <article class="official-card">
               <div class="official-photo"><img src="/images/minister.jpg" alt="معالي الفريق مهندس كامل الوزير"></div>
-              <h3>معالي الفريق مهندس / كامل الوزير</h3>
-              <span class="official-role">وزير النقل</span>
+              <h3 appT>معالي الفريق مهندس / كامل الوزير</h3>
+              <span class="official-role" appT>وزير النقل</span>
               <p>{{ceoItems[0]?.descriptionAr | slice:0:260}}{{ceoItems[0]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
               <a class="official-more" routerLink="/about" fragment="minister-speech">قراءة المزيد ←</a>
             </article>
             <article class="official-card">
               <div class="official-photo"><img src="/images/ceo.jpg" alt="السيد المهندس ضياء الدين مصطفى يوسف"></div>
-              <h3>السيد المهندس / ضياء الدين مصطفى يوسف</h3>
-              <span class="official-role">الرئيس التنفيذي للجهاز</span>
+              <h3 appT>السيد المهندس / ضياء الدين مصطفى يوسف</h3>
+              <span class="official-role" appT>الرئيس التنفيذي للجهاز</span>
               <p>{{ceoItems[1]?.descriptionAr | slice:0:260}}{{ceoItems[1]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
               <a class="official-more" routerLink="/about" fragment="ceo-speech">قراءة المزيد ←</a>
             </article>
@@ -148,7 +150,7 @@ type AnyRecord = Record<string, any>;
       </section>
       <section class="section stats-section">
         <div class="container">
-          <div class="section-head"><span class="kicker">أرقام الجهاز</span><h2>أرقام وإحصائيات</h2></div>
+          <div class="section-head"><span class="kicker" appT>أرقام الجهاز</span><h2 appT>أرقام وإحصائيات</h2></div>
           <div class="stats-grid">
             @for (s of statItems; track s.label) {
               <article class="stat-card">
@@ -164,26 +166,26 @@ type AnyRecord = Record<string, any>;
       <section class="section alt suggest-teaser">
         <div class="container split">
           <div>
-            <span class="kicker">المقترحات والشكاوى</span>
-            <h2>رأيك يهمنا</h2>
-            <p>يمكنك إرسال مقترح أو شكوى إلى الجهاز مباشرة، أو تقديم شكوى عبر منظومة الشكاوى الحكومية الموحدة.</p>
-            <a class="btn" routerLink="/suggestions">إرسال مقترح أو شكوى</a>
+            <span class="kicker" appT>المقترحات والشكاوى</span>
+            <h2 appT>رأيك يهمنا</h2>
+            <p appT>يمكنك إرسال مقترح أو شكوى إلى الجهاز مباشرة، أو تقديم شكوى عبر منظومة الشكاوى الحكومية الموحدة.</p>
+            <a class="btn" routerLink="/suggestions" appT>إرسال مقترح أو شكوى</a>
           </div>
-          <div class="visual"><div><div class="visual-arrow">✉</div><strong>قناة مباشرة للتواصل</strong><p>مقترح · شكوى · استفسار</p></div></div>
+          <div class="visual"><div><div class="visual-arrow">✉</div><strong appT>قناة مباشرة للتواصل</strong><p appT>مقترح · شكوى · استفسار</p></div></div>
         </div>
       </section>
     } @else if (page === 'news-detail') {
       <main class="container page-container">
         @if (selectedNews; as item) {
-          <div class="page-hero"><div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/news">الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
+          <div class="page-hero"><div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/news" appT>الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
           <article class="news-detail">
             @if (accountSetupVideo(item); as videoUrl) {
               <div class="news-detail-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
             } @else if (newsVideoEmbedUrl(item); as videoUrl) {
               <div class="news-detail-media"><iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-              @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو في نافذة جديدة ↗</a> }
+              @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer" appT>فتح الفيديو في نافذة جديدة ↗</a> }
             } @else if (directVideoUrl(item); as videoUrl) {
-              <div class="news-detail-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
+              <div class="news-detail-media"><video controls [src]="videoUrl" appT>المتصفح لا يدعم تشغيل الفيديو.</video></div>
             } @else if (newsImage(item); as image) {
               <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" [attr.data-icon]="newsIcon(item)" (error)="useImageFallback($event)"></div>
             } @else if (newsIcon(item); as icon) {
@@ -201,16 +203,16 @@ type AnyRecord = Record<string, any>;
               </div>
             }
           </article>
-          <a class="btn news-back" routerLink="/news">العودة إلى الأخبار</a>
+          <a class="btn news-back" routerLink="/news" appT>العودة إلى الأخبار</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title">الخبر غير موجود</h1><a class="more" routerLink="/news">العودة إلى الأخبار ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>الخبر غير موجود</h1><a class="more" routerLink="/news" appT>العودة إلى الأخبار ←</a></div>
         }
       </main>
     } @else if (page === 'achievement-detail') {
       <main class="container page-container">
         @if (selectedAchievement; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/achievements">الإنجازات والمشروعات</a></div>
+            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/achievements" appT>الإنجازات والمشروعات</a></div>
             <h1 class="page-title">{{item.titleAr}}</h1>
           </div>
           <article class="news-detail">
@@ -224,16 +226,16 @@ type AnyRecord = Record<string, any>;
               }
             </div>
           </article>
-          <a class="btn news-back" routerLink="/achievements">العودة إلى الإنجازات والمشروعات</a>
+          <a class="btn news-back" routerLink="/achievements" appT>العودة إلى الإنجازات والمشروعات</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title">العنصر غير موجود</h1><a class="more" routerLink="/achievements">العودة إلى الإنجازات والمشروعات ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>العنصر غير موجود</h1><a class="more" routerLink="/achievements" appT>العودة إلى الإنجازات والمشروعات ←</a></div>
         }
       </main>
     } @else if (page === 'event-detail') {
       <main class="container page-container">
         @if (selectedEvent; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/events">الفعاليات</a></div>
+            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/events" appT>الفعاليات</a></div>
             <h1 class="page-title">{{cleanText(item.titleAr)}}</h1>
           </div>
           <article class="news-detail">
@@ -247,11 +249,11 @@ type AnyRecord = Record<string, any>;
             </div>
           </article>
           @if (item.url) {
-            <a class="btn news-back event-site" [href]="item.url" target="_blank" rel="noopener noreferrer">الموقع المرتبط ↗</a>
+            <a class="btn news-back event-site" [href]="item.url" target="_blank" rel="noopener noreferrer" appT>الموقع المرتبط ↗</a>
           }
-          <a class="btn news-back" routerLink="/events">العودة إلى الفعاليات</a>
+          <a class="btn news-back" routerLink="/events" appT>العودة إلى الفعاليات</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title">الفعالية غير موجودة</h1><a class="more" routerLink="/events">العودة إلى الفعاليات ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>الفعالية غير موجودة</h1><a class="more" routerLink="/events" appT>العودة إلى الفعاليات ←</a></div>
         }
       </main>
     } @else {
@@ -265,7 +267,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('specializations') { <div class="list">@for (x of specialists; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('laws') {
-            <p class="muted page-note">الملفات أدناه هي نصوص التشريعات كما نُشرت في الجريدة الرسمية أو الوقائع المصرية، ومتاحة للتحميل بصيغة PDF. لكل ملف المصدر الذي رُوجع منه.</p>
+            <p class="muted page-note" appT>الملفات أدناه هي نصوص التشريعات كما نُشرت في الجريدة الرسمية أو الوقائع المصرية، ومتاحة للتحميل بصيغة PDF. لكل ملف المصدر الذي رُوجع منه.</p>
             <div class="laws-grid">
               @for (x of lawCards; track x.id) {
                 <article class="law-card" [id]="'law-' + x.id">
@@ -273,12 +275,12 @@ type AnyRecord = Record<string, any>;
                   <h3>{{x.title}}</h3>
                   <p class="law-ref">{{x.reference}}</p>
                   @if (lawFileUrl(x); as fileUrl) {
-                    <a class="btn law-download" [href]="fileUrl" target="_blank" rel="noopener" download>تحميل الملف (PDF)</a>
+                    <a class="btn law-download" [href]="fileUrl" target="_blank" rel="noopener" download appT>تحميل الملف (PDF)</a>
                   } @else {
-                    <span class="pending-badge">قيد التحديث</span>
+                    <span class="pending-badge" appT>قيد التحديث</span>
                   }
                   @if (x.sourceUrl) {
-                    <a class="law-source" [href]="x.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر ↗</a>
+                    <a class="law-source" [href]="x.sourceUrl" target="_blank" rel="noopener noreferrer" appT>المصدر ↗</a>
                   }
                 </article>
               }
@@ -289,8 +291,8 @@ type AnyRecord = Record<string, any>;
             <div class="list">@for (x of filteredFaqs; track $index) { <div class="faq-item"><button class="faq-q" (click)="x.open = !x.open" [attr.aria-expanded]="!!x.open">{{x.titleAr}}</button>@if (x.open) { <div class="faq-a">{{x.descriptionAr}}</div> }</div> }</div>
           }
           @case ('services') {
-            <p class="muted page-note">اختر الخدمة لعرض وصفها ومستنداتها ومقابلها المالي.</p>
-            <h2 class="subheading">خدمات نقل الركاب</h2>
+            <p class="muted page-note" appT>اختر الخدمة لعرض وصفها ومستنداتها ومقابلها المالي.</p>
+            <h2 class="subheading" appT>خدمات نقل الركاب</h2>
             <div class="service-index-grid">
               @for (s of passengerDetails; track s.title; let i = $index) {
                 <a class="service-index-card" [routerLink]="['/passengers']" [fragment]="'s' + i">
@@ -300,7 +302,7 @@ type AnyRecord = Record<string, any>;
                 </a>
               }
             </div>
-            <h2 class="subheading">خدمات نقل البضائع</h2>
+            <h2 class="subheading" appT>خدمات نقل البضائع</h2>
             <div class="service-index-grid">
               @for (s of cargoDetails; track s.title; let i = $index) {
                 <a class="service-index-card" [routerLink]="['/cargo']" [fragment]="'s' + i">
@@ -314,7 +316,7 @@ type AnyRecord = Record<string, any>;
           @case ('passengers') {
             <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل الركاب">
-              <a class="quicknav-back" routerLink="/services">كل الخدمات</a>
+              <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
               @for (s of passengerDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
               }
@@ -325,10 +327,10 @@ type AnyRecord = Record<string, any>;
                   <h3>{{s.title}}</h3>
                   <p class="service-summary">{{s.summary}}</p>
                   @if (s.requirements?.length) {
-                    <h4>المستندات والاشتراطات</h4>
+                    <h4 appT>المستندات والاشتراطات</h4>
                     <ul class="req-list">@for (r of s.requirements; track $index) { <li>{{r}}</li> }</ul>
                   }
-                  <h4>المقابل المالي</h4>
+                  <h4 appT>المقابل المالي</h4>
                   @if (s.feePending) {
                     <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
                   } @else {
@@ -339,7 +341,7 @@ type AnyRecord = Record<string, any>;
                 </article>
               }
             </div>
-            <a class="btn news-back" routerLink="/services">العودة إلى كل الخدمات</a>
+            <a class="btn news-back" routerLink="/services" appT>العودة إلى كل الخدمات</a>
           }
           @case ('cargo') {
             <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
@@ -379,7 +381,7 @@ type AnyRecord = Record<string, any>;
               @for (x of paginatedNews; track x.id ?? $index) {
                 <ng-container *ngTemplateOutlet="newsCard; context: {$implicit: x}"></ng-container>
               } @empty {
-                <p class="news-empty">لا توجد أخبار تطابق البحث المحدد.</p>
+                <p class="news-empty" appT>لا توجد أخبار تطابق البحث المحدد.</p>
               }
             </div>
             @if (filteredNews.length > 0) {
@@ -387,11 +389,11 @@ type AnyRecord = Record<string, any>;
             }
             @if (newsPageCount > 1) {
               <nav class="news-pagination" aria-label="صفحات الأخبار">
-                <button type="button" [disabled]="currentNewsPage === 1" (click)="goToNewsPage(currentNewsPage - 1)">السابق</button>
+                <button type="button" [disabled]="currentNewsPage === 1" (click)="goToNewsPage(currentNewsPage - 1)" appT>السابق</button>
                 @for (pageNumber of newsPages; track pageNumber) {
                   <button type="button" [class.active]="pageNumber === currentNewsPage" [attr.aria-current]="pageNumber === currentNewsPage ? 'page' : null" (click)="goToNewsPage(pageNumber)">{{pageNumber}}</button>
                 }
-                <button type="button" [disabled]="currentNewsPage === newsPageCount" (click)="goToNewsPage(currentNewsPage + 1)">التالي</button>
+                <button type="button" [disabled]="currentNewsPage === newsPageCount" (click)="goToNewsPage(currentNewsPage + 1)" appT>التالي</button>
               </nav>
             }
           }
@@ -413,7 +415,7 @@ type AnyRecord = Record<string, any>;
                   </div>
                 </article>
               } @empty {
-                <p class="news-empty">لا توجد مشروعات أو إنجازات تطابق البحث.</p>
+                <p class="news-empty" appT>لا توجد مشروعات أو إنجازات تطابق البحث.</p>
               }
             </div>
           }
@@ -425,37 +427,37 @@ type AnyRecord = Record<string, any>;
                   <div class="news-card-content">
                     <h3>{{cleanText(x.titleAr)}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="['/events', x.id]">التفاصيل ←</a>
+                    <a class="read-more-link" [routerLink]="['/events', x.id]" appT>التفاصيل ←</a>
                   </div>
                 </article>
               } @empty {
-                <p class="news-empty">لا توجد فعاليات منشورة حالياً.</p>
+                <p class="news-empty" appT>لا توجد فعاليات منشورة حالياً.</p>
               }
             </div>
           }
           @case ('library') {
-            <p class="muted page-note">إصدارات ومطبوعات الجهاز المتاحة إلكترونيًا.</p>
+            <p class="muted page-note" appT>إصدارات ومطبوعات الجهاز المتاحة إلكترونيًا.</p>
             <div class="laws-grid">
               @for (b of ebooks; track $index) {
                 <article class="law-card">
-                  <span class="law-kind">كتاب إلكتروني</span>
+                  <span class="law-kind" appT>كتاب إلكتروني</span>
                   <h3>{{b.title}}</h3>
                   @if (b.author) { <p class="law-ref">{{b.author}}</p> }
                   <p class="law-ref">{{b.note}}</p>
                   @if (b.link) {
-                    <a class="btn law-download" [href]="b.link" target="_blank" rel="noopener noreferrer">فتح الكتاب (نسخة مصورة)</a>
+                    <a class="btn law-download" [href]="b.link" target="_blank" rel="noopener noreferrer" appT>فتح الكتاب (نسخة مصورة)</a>
                     @if (b.source) { <a class="law-source" [href]="b.link" target="_blank" rel="noopener noreferrer">المصدر: {{b.source}} ↗</a> }
                   } @else {
-                    <span class="pending-badge">لا يوجد رابط تحميل</span>
+                    <span class="pending-badge" appT>لا يوجد رابط تحميل</span>
                   }
                 </article>
               } @empty {
-                <p class="news-empty">لا توجد إصدارات منشورة.</p>
+                <p class="news-empty" appT>لا توجد إصدارات منشورة.</p>
               }
             </div>
           }
           @case ('gallery') {
-            <p class="muted page-note">صور من الأنشطة الرسمية المتعلقة بالجهاز، وبيان مصدر كل صورة أسفلها.</p>
+            <p class="muted page-note" appT>صور من الأنشطة الرسمية المتعلقة بالجهاز، وبيان مصدر كل صورة أسفلها.</p>
             <div class="gallery-grid">
               @for (g of galleryItems; track g.src) {
                 <figure class="gallery-item">
@@ -466,36 +468,36 @@ type AnyRecord = Record<string, any>;
                   </figcaption>
                 </figure>
               } @empty {
-                <p class="news-empty">لا توجد صور منشورة حالياً.</p>
+                <p class="news-empty" appT>لا توجد صور منشورة حالياً.</p>
               }
             </div>
           }
-          @case ('tenders') { <h2>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading">المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'بيان مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted">لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'عضو مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2>تواصل مع الجهاز</h2><p class="muted">لإرسال مقترح أو شكوى يمكنك استخدام <a routerLink="/suggestions">صفحة المقترحات والشكاوى</a>.</p></div></div> }
+          @case ('tenders') { <h2 appT>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading" appT>المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
+          @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'بيان مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'عضو مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
+          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b appT>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b appT>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b appT>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2 appT>تواصل مع الجهاز</h2><p class="muted" appT>لإرسال مقترح أو شكوى يمكنك استخدام <a routerLink="/suggestions" appT>صفحة المقترحات والشكاوى</a>.</p></div></div> }
           @case ('suggestions') {
             <div class="suggest-grid">
               <div class="suggest-form">
                 <h2>إرسال مقترح أو شكوى</h2>
-                <p class="muted small">اكتب بياناتك ورسالتك، ثم اضغط زر الإرسال لفتح برنامج البريد على جهازك وإرسال الرسالة إلى البريد الرسمي للجهاز. لا يُرسل النموذج أي بيانات إلى خادم.</p>
-                <label class="field"><span>نوع الرسالة</span>
-                  <select [(ngModel)]="suggestionKind"><option value="مقترح">مقترح</option><option value="شكوى">شكوى</option><option value="استفسار">استفسار</option></select>
+                <p class="muted small" appT>اكتب بياناتك ورسالتك، ثم اضغط زر الإرسال لفتح برنامج البريد على جهازك وإرسال الرسالة إلى البريد الرسمي للجهاز. لا يُرسل النموذج أي بيانات إلى خادم.</p>
+                <label class="field"><span appT>نوع الرسالة</span>
+                  <select [(ngModel)]="suggestionKind"><option value="مقترح" appT>مقترح</option><option value="شكوى" appT>شكوى</option><option value="استفسار" appT>استفسار</option></select>
                 </label>
-                <label class="field"><span>الاسم</span><input type="text" [(ngModel)]="suggestionName" placeholder="الاسم بالكامل"></label>
-                <label class="field"><span>البريد الإلكتروني أو رقم الهاتف</span><input type="text" [(ngModel)]="suggestionContact" placeholder="للتواصل بشأن الرسالة"></label>
-                <label class="field"><span>الموضوع</span><input type="text" [(ngModel)]="suggestionSubject" placeholder="موضوع الرسالة"></label>
-                <label class="field"><span>نص الرسالة</span><textarea rows="7" [(ngModel)]="suggestionBody" placeholder="اكتب تفاصيل المقترح أو الشكوى"></textarea></label>
-                <a class="btn" [href]="suggestionMailto()">إرسال بالبريد</a>
+                <label class="field"><span appT>الاسم</span><input type="text" [(ngModel)]="suggestionName" placeholder="الاسم بالكامل"></label>
+                <label class="field"><span appT>البريد الإلكتروني أو رقم الهاتف</span><input type="text" [(ngModel)]="suggestionContact" placeholder="للتواصل بشأن الرسالة"></label>
+                <label class="field"><span appT>الموضوع</span><input type="text" [(ngModel)]="suggestionSubject" placeholder="موضوع الرسالة"></label>
+                <label class="field"><span appT>نص الرسالة</span><textarea rows="7" [(ngModel)]="suggestionBody" placeholder="اكتب تفاصيل المقترح أو الشكوى"></textarea></label>
+                <a class="btn" [href]="suggestionMailto()" appT>إرسال بالبريد</a>
               </div>
               <aside class="suggest-side">
-                <h3>قنوات رسمية</h3>
-                <p><b>البريد الإلكتروني:</b><br><a [href]="'mailto:' + suggestions.email">{{suggestions.email}}</a></p>
-                <p><b>الهاتف:</b><br><a [href]="'tel:' + suggestions.phone">{{suggestions.phone}}</a></p>
-                <p><b>العنوان:</b><br>{{suggestions.address}}</p>
+                <h3 appT>قنوات رسمية</h3>
+                <p><b appT>البريد الإلكتروني:</b><br><a [href]="'mailto:' + suggestions.email">{{suggestions.email}}</a></p>
+                <p><b appT>الهاتف:</b><br><a [href]="'tel:' + suggestions.phone">{{suggestions.phone}}</a></p>
+                <p><b appT>العنوان:</b><br>{{suggestions.address}}</p>
                 <div class="portal-box">
                   <h4>{{suggestions.portalName}}</h4>
                   <p class="muted small">{{suggestions.portalNote}}</p>
-                  <a class="btn portal-btn" [href]="suggestions.portalUrl" target="_blank" rel="noopener noreferrer">تقديم شكوى عبر المنظومة الحكومية ↗</a>
+                  <a class="btn portal-btn" [href]="suggestions.portalUrl" target="_blank" rel="noopener noreferrer" appT>تقديم شكوى عبر المنظومة الحكومية ↗</a>
                 </div>
               </aside>
             </div>
@@ -531,7 +533,7 @@ type AnyRecord = Record<string, any>;
       } @else if (newsVideoEmbedUrl(item); as videoUrl) {
         <div class="news-media">
           <iframe [src]="trustedVideoUrl(videoUrl)" [title]="item.titleAr" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link media-external-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer">فتح الفيديو ↗</a> }
+          @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link media-external-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer" appT>فتح الفيديو ↗</a> }
         </div>
       } @else if (directVideoUrl(item); as videoUrl) {
         <div class="news-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
@@ -556,6 +558,7 @@ export class PageComponent implements OnInit, OnDestroy {
   private newsTimer: ReturnType<typeof setInterval> | undefined;
   data: AnyRecord = {};
   contentData: AnyRecord = {};
+  readonly t = t;
   titles: Record<string,[string,string]> = {
     about:['عن الجهاز','المقدمة والرؤية والرسالة والأهداف'],
     structure:['الهيكل التنظيمي','بيانات مجلس الإدارة والهيكل المتاحة في التصدير'],
@@ -579,11 +582,11 @@ export class PageComponent implements OnInit, OnDestroy {
   constructor() {}
   ngOnInit(): void {
     this.page = this.route.snapshot.data['page'] ?? 'home';
-    this.http.get<AnyRecord>('/data/content.json').subscribe({
+    this.http.get<AnyRecord>(isEnglish() ? '/data/content.en.json' : '/data/content.json').subscribe({
       next: c => { this.contentData = c ?? {}; },
       error: () => { this.contentData = {}; }
     });
-    this.http.get<AnyRecord>('/data/site-data.json').subscribe({
+    this.http.get<AnyRecord>(isEnglish() ? '/data/site-data.en.json' : '/data/site-data.json').subscribe({
       next: d => {
         this.data = d;
         this.faqItems = this.arr('/api/FAQ/GetAllFAQ').map(x => ({ ...x, open: false }));
@@ -795,8 +798,8 @@ export class PageComponent implements OnInit, OnDestroy {
     const mapped = this.newsIconById[String(item['id'] ?? '')];
     return mapped ?? null;
   }
-  get title(): string { return this.titles[this.page]?.[0] ?? ''; }
-  get description(): string { return this.titles[this.page]?.[1] ?? ''; }
+  get title(): string { return t(this.titles[this.page]?.[0] ?? ''); }
+  get description(): string { return t(this.titles[this.page]?.[1] ?? ''); }
 get introText(): string {
   return this.introduction?.['descriptionAr'] ?? '';
 }  get introduction(): AnyRecord | undefined { return this.arr('/api/Introduction')[0]; }

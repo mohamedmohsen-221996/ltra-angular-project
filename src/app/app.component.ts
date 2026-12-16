@@ -3,19 +3,21 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { FormsModule } from '@angular/forms';
 
 import { answerGuidance, answerHelp, guidanceOverview, type ChatAnswer, type ChatLink, type ChatStep, type HelpContent, type HelpSite } from './help-search';
+import { LangTextDirective } from './lang-text.directive';
+import { isEnglish, langPath, otherLangPath, t } from './lang';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, LangTextDirective],
   template: `
     <div class="identity-strip">
       <div class="container identity-inner">
         <div class="ministry-identity">
           <div class="identity-copy">
-            <strong>جمهورية مصر العربية</strong>
-            <span>وزارة النقل</span>
+            <strong appT>جمهورية مصر العربية</strong>
+            <span appT>وزارة النقل</span>
           </div>
           <a class="brand ministry-brand" href="https://mot.gov.eg/" target="_blank" rel="noopener" aria-label="وزارة النقل">
             <img src="/images/mot-logo.png" alt="وزارة النقل">
@@ -31,22 +33,23 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <button class="nav-toggle" type="button" aria-label="فتح القائمة" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
-            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{item.label}}</a>
+            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{t(item.label)}}</a>
             @if (item.path === '/services') {
-              <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)">المنصة الإلكترونية</a>
+              <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)" appT>المنصة الإلكترونية</a>
             }
           }
+          <a class="lang-switch" [href]="langHref" [attr.aria-label]="langLabel" [attr.title]="langLabel">{{langText}}</a>
         </nav>
       </div>
     </header>
     <router-outlet />
     <footer class="footer">
       <div class="container footer-grid">
-        <div><h3>جهاز تنظيم النقل البري الداخلي والدولي</h3><p>وزارة النقل · جمهورية مصر العربية</p><p>{{contactAddress}}</p></div>
-        <div><h4>روابط سريعة</h4>@for (item of footerLinks; track item.path) { <a [routerLink]="item.path">{{item.label}}</a> }</div>
-        <div><h4>بيانات التواصل</h4><a [href]="'mailto:' + contactEmail">{{contactEmail}}</a><a [href]="'tel:' + contactPhone">{{contactPhone}}</a></div>
+        <div><h3 appT>جهاز تنظيم النقل البري الداخلي والدولي</h3><p appT>وزارة النقل · جمهورية مصر العربية</p><p>{{contactAddress}}</p></div>
+        <div><h4 appT>روابط سريعة</h4>@for (item of footerLinks; track item.path) { <a [routerLink]="item.path">{{t(item.label)}}</a> }</div>
+        <div><h4 appT>بيانات التواصل</h4><a [href]="'mailto:' + contactEmail">{{contactEmail}}</a><a [href]="'tel:' + contactPhone">{{contactPhone}}</a></div>
       </div>
-      <div class="footer-bottom">© جهاز تنظيم النقل البري الداخلي والدولي</div>
+      <div class="footer-bottom" appT>© جهاز تنظيم النقل البري الداخلي والدولي</div>
     </footer>
     @if (!chatOpen && !menuOpen) {
       <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الخدمات" (click)="toggleChat()">
@@ -56,15 +59,15 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
           <circle cx="12.2" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
           <circle cx="15.7" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
         </svg>
-        <span>مساعد الخدمات</span>
+        <span appT>مساعد الخدمات</span>
       </button>
     }
     @if (chatOpen) {
       <section class="chat-panel" id="helpChat" aria-label="مساعد الخدمات">
         <header class="chat-head">
           <div>
-            <strong>مساعد الخدمات</strong>
-            <small>إجابات من البيانات المنشورة على الموقع فقط</small>
+            <strong appT>مساعد الخدمات</strong>
+            <small appT>إجابات من البيانات المنشورة على الموقع فقط</small>
           </div>
           <button type="button" aria-label="إغلاق مساعد الخدمات" (click)="toggleChat()">✕</button>
         </header>
@@ -86,7 +89,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               }
               @if (m.outro) { <p class="chat-outro">{{m.outro}}</p> }
               @if (m.legal) {
-                <button type="button" class="chat-legal-toggle" [attr.aria-expanded]="!!m.legalOpen" (click)="m.legalOpen = !m.legalOpen">الاسترشاد</button>
+                <button type="button" class="chat-legal-toggle" [attr.aria-expanded]="!!m.legalOpen" (click)="m.legalOpen = !m.legalOpen" appT>الاسترشاد</button>
                 @if (m.legalOpen) { <div class="chat-legal">{{m.legal}}</div> }
               }
               @if (m.links?.length) {
@@ -110,7 +113,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         @if (chipsOpen) {
           <div class="chat-chip-drawer" id="chatSituationPicker" role="group" aria-label="اختيار حالة تانية">
             <div class="chat-chip-drawer-head">
-              <strong>اختار حالة تانية</strong>
+              <strong appT>اختار حالة تانية</strong>
               <button type="button" aria-label="إغلاق قائمة الحالات" (click)="chipsOpen = false">✕</button>
             </div>
             <div class="chat-links chat-chip-scroll">
@@ -132,13 +135,17 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               </svg>
             </button>
           }
-          <button type="submit" [disabled]="chatLoading" aria-label="إرسال السؤال">إرسال</button>
+          <button type="submit" [disabled]="chatLoading" aria-label="إرسال السؤال" appT>إرسال</button>
         </form>
       </section>
     }
   `
 })
 export class AppComponent {
+  readonly t = t;
+  readonly langHref = otherLangPath();
+  readonly langText = isEnglish() ? 'ع' : 'EN';
+  readonly langLabel = isEnglish() ? 'النسخة العربية' : 'English version';
   menuOpen = false;
   contactAddress = '';
   contactEmail = '';
@@ -213,11 +220,13 @@ export class AppComponent {
     this.closeMenu();
   }
   constructor(private router: Router, private zone: NgZone) {
+    document.documentElement.lang = isEnglish() ? 'en' : 'ar';
+    document.documentElement.dir = isEnglish() ? 'ltr' : 'rtl';
     const read = (path: string) => fetch(path).then(r => {
       if (!r.ok) throw new Error('Site data unavailable');
       return r.json();
     });
-    const site = read('/data/site-data.json').then(d => {
+    const site = read(isEnglish() ? '/data/site-data.en.json' : '/data/site-data.json').then(d => {
       const c = d['/api/ContactUs']?.data ?? {};
       this.contactAddress = c.address ?? '';
       this.contactEmail = c.email ?? '';
@@ -226,7 +235,7 @@ export class AppComponent {
       this.helpSite = { contact: c, faq: Array.isArray(faq) ? faq : [] };
       this.chatDataAvailable = true;
     });
-    const content = read('/data/content.json').then(c => {
+    const content = read(isEnglish() ? '/data/content.en.json' : '/data/content.json').then(c => {
       this.helpContent = c;
       this.chatDataAvailable = true;
       this.chips = (guidanceOverview(c)?.links ?? []).filter(l => l.heading || l.ask);

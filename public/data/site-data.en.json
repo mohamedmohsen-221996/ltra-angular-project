@@ -1,0 +1,1353 @@
+{
+  "/api/ContactUs": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": {
+      "id": 1,
+      "address": "New Administrative Capital — Government District — Ministry of Transport building — second floor",
+      "addressEn": "",
+      "secondAddress": "",
+      "secondAddressEn": "",
+      "email": "ltra@lhps.gov.eg",
+      "fax": "",
+      "phone": "0224672610",
+      "facebook": "https://www.facebook.com",
+      "instgram": "",
+      "youtube": "https://www.youtube.com",
+      "linkedIn": "",
+      "twitter": "",
+      "postalCode": ""
+    },
+    "count": 0
+  },
+  "/api/News/GetTopLTRANews": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "getImage": [
+          {
+            "id": 1421,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1115,
+        "titleAr": "Press statement from the Land Transport Regulatory Authority on the congestion of trucks at the NEOM port",
+        "titleEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionAr": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1420,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": "https://drive.google.com/file/d/1EgaX9YU9vWXCoVxAm69Qu9hOuGUdRTZE/view?pli=1",
+        "countReader": 0,
+        "id": 1114,
+        "titleAr": "How to create an account on the platform",
+        "titleEn": "How to create an account on the platform",
+        "descriptionAr": "How to create an account on the platform",
+        "descriptionEn": "How to create an account on the platform",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1419,
+            "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/clzd22w4.5qq285.jpg",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1113,
+        "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+        "titleEn": "n",
+        "descriptionAr": "في إطار خطة وزارة النقل لتوفير منظومة نقل امنة ومستدامة وموثوقة لربط المجتمعات العمرانية الجديدة بوسائل النقل الجماعي الحديثة وتنفيذ الوزارة لخطة شاملة لتعظيم استخدام وسائل النقل الجماعي بدلا من السيارات الخاصة  وتحقيق التكامل بين وسائل النقل ( البري والجر الكهربائي ) من خلال منظومة النقل متعدد الوسائط ، وتمهيدا لتنفيذ مخرجات التنسيقات التي تمت بين وزارتي النقل والإسكان والمرافق والمجتمعات العمرانية بشأن انشاء شركة لإدارة وتشغيل وتنظيم منظومة النقل الداخلي والخارجي بالمجتمعات العمرانية. أعلنت وزارة النقل ممثلة في جهاز تنظيم النقل البري الداخلي والدولي أنه تقرر إعتباراً من يوم غداً الثلاثاء الموافق 28/4/2026 بدء التشغيل التجريبي لمنظومة نقل آمنة ومنظمة وموثوقة لربط مدينة الشروق وأحيائها المختلفة، بمحطة الشروق للقطار الكهربائي الخفيف LRT ، وذلك من خلال تشغيل عدد 18 ميني باص حديثة ومكيفة ، موزعة على ثلاث مسارات تم تحديدها بالتنسيق مع جهاز مدينة الشروق وبخطة تشغيل تتوافق مع جداول تشغيل القطار الكهربائي الخفيف على أن تكون خطوط السير على النحو التالي : المسار الأول \"الخط الأحمر\" خط رقم ( 1 ) وخط سيره (  كارفور، المستشفى البريطاني، ميدان الكف، ميدان الكمنجة، السنترال، مدرسة النيل، الجامعة الفرنسية، مول الجامعة، شارع الواحة، مول بانوراما، نادي هليوبوليس، أكاديمية الشروق، الجامعة البريطانية، وسبينس ) . المسار الثاني \"الخط الأزرق\" خط رقم ( 3 ) وخط سيره ( الحي الأول، مول الشبراوي، الجامعة العربية المفتوحة، مستشفى الشروق المركزي، تيراس مول، كمبوند الحياة، فيفنز مول، عمارات الحي الثامن، الحي الخامس، وبوابة 2 السويس ) . المسار الثالث \"الخط الأصفر\" خط رقم ( 2 ) وخط سيره (  المرور، النيابة، السجل المدني، مفارق الـ 100، منطقة النوادي، إسكان 70، مستشفى رويال، إسكان المستقبل 63، الإسكان العائلي، وجراند لايف ) . وأوضح بيان الجهاز أنه سيتوالى خلال الفترة القادمة تشغيل خطوط نقل جماعي جديدة للربط بين المدن الجديدة ومحطات القطار الكهربائي الخفيف LRT لتقديم أعلى مستويات الخدمة لنقل جمهور الركاب . عرض أقل",
+        "descriptionEn": "n",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1404,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/tyzuu2kr.5tn195.jpg",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1109,
+        "titleAr": "Licensing Green Valley for electric vehicle services",
+        "titleEn": "w",
+        "descriptionAr": "شهد الفريق مهندس/ كامل الوزير نائب رئيس مجلس الوزراء للتنمية الصناعية وزير الصناعة والنقل توقيع عقد ترخيص شركة جرين فالي لخدمات السيارات الكهربائية (Green Valley) للعمل في مجال نقل الركاب باستخدام نظام تكنولوجيا المعلومات حيث قام بالتوقيع كل من المهندس / ضياء الدين مصطفي الرئيس التنفيذي لجهاز تنظيم النقل البري الداخلي والدولي والسيد/ رياض سالم على احمد ادريس رئيس مجلس إدارة شركة جرين فالي لخدمات السيارات الكهربائية",
+        "descriptionEn": "w",
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/Adv": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 83,
+        "image": "Ltra/ra3dxgkx.ekj215.jpeg",
+        "isDeleted": false,
+        "createdBy": "System",
+        "createdAt": "2025-05-21T08:40:38.6547165",
+        "updatedBy": null,
+        "updatedAt": null
+      },
+      {
+        "id": 85,
+        "image": "Ltra/xwvf3aol.x5o285.jpg",
+        "isDeleted": false,
+        "createdBy": "System",
+        "createdAt": "2026-05-28T11:56:30.3834987",
+        "updatedBy": null,
+        "updatedAt": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/News/GetTopNews": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "getImage": [
+          {
+            "id": 1421,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1115,
+        "titleAr": "Press statement from the Land Transport Regulatory Authority on the congestion of trucks at the NEOM port",
+        "titleEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionAr": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1420,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": "https://drive.google.com/file/d/1EgaX9YU9vWXCoVxAm69Qu9hOuGUdRTZE/view?pli=1",
+        "countReader": 0,
+        "id": 1114,
+        "titleAr": "How to create an account on the platform",
+        "titleEn": "How to create an account on the platform",
+        "descriptionAr": "How to create an account on the platform",
+        "descriptionEn": "How to create an account on the platform",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1419,
+            "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/clzd22w4.5qq285.jpg",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1113,
+        "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+        "titleEn": "n",
+        "descriptionAr": "في إطار خطة وزارة النقل لتوفير منظومة نقل امنة ومستدامة وموثوقة لربط المجتمعات العمرانية الجديدة بوسائل النقل الجماعي الحديثة وتنفيذ الوزارة لخطة شاملة لتعظيم استخدام وسائل النقل الجماعي بدلا من السيارات الخاصة  وتحقيق التكامل بين وسائل النقل ( البري والجر الكهربائي ) من خلال منظومة النقل متعدد الوسائط ، وتمهيدا لتنفيذ مخرجات التنسيقات التي تمت بين وزارتي النقل والإسكان والمرافق والمجتمعات العمرانية بشأن انشاء شركة لإدارة وتشغيل وتنظيم منظومة النقل الداخلي والخارجي بالمجتمعات العمرانية. أعلنت وزارة النقل ممثلة في جهاز تنظيم النقل البري الداخلي والدولي أنه تقرر إعتباراً من يوم غداً الثلاثاء الموافق 28/4/2026 بدء التشغيل التجريبي لمنظومة نقل آمنة ومنظمة وموثوقة لربط مدينة الشروق وأحيائها المختلفة، بمحطة الشروق للقطار الكهربائي الخفيف LRT ، وذلك من خلال تشغيل عدد 18 ميني باص حديثة ومكيفة ، موزعة على ثلاث مسارات تم تحديدها بالتنسيق مع جهاز مدينة الشروق وبخطة تشغيل تتوافق مع جداول تشغيل القطار الكهربائي الخفيف على أن تكون خطوط السير على النحو التالي : المسار الأول \"الخط الأحمر\" خط رقم ( 1 ) وخط سيره (  كارفور، المستشفى البريطاني، ميدان الكف، ميدان الكمنجة، السنترال، مدرسة النيل، الجامعة الفرنسية، مول الجامعة، شارع الواحة، مول بانوراما، نادي هليوبوليس، أكاديمية الشروق، الجامعة البريطانية، وسبينس ) . المسار الثاني \"الخط الأزرق\" خط رقم ( 3 ) وخط سيره ( الحي الأول، مول الشبراوي، الجامعة العربية المفتوحة، مستشفى الشروق المركزي، تيراس مول، كمبوند الحياة، فيفنز مول، عمارات الحي الثامن، الحي الخامس، وبوابة 2 السويس ) . المسار الثالث \"الخط الأصفر\" خط رقم ( 2 ) وخط سيره (  المرور، النيابة، السجل المدني، مفارق الـ 100، منطقة النوادي، إسكان 70، مستشفى رويال، إسكان المستقبل 63، الإسكان العائلي، وجراند لايف ) . وأوضح بيان الجهاز أنه سيتوالى خلال الفترة القادمة تشغيل خطوط نقل جماعي جديدة للربط بين المدن الجديدة ومحطات القطار الكهربائي الخفيف LRT لتقديم أعلى مستويات الخدمة لنقل جمهور الركاب . عرض أقل",
+        "descriptionEn": "n",
+        "managerStatus": null
+      },
+      {
+        "getImage": [
+          {
+            "id": 1404,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/tyzuu2kr.5tn195.jpg",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 1109,
+        "titleAr": "Licensing Green Valley for electric vehicle services",
+        "titleEn": "w",
+        "descriptionAr": "شهد الفريق مهندس/ كامل الوزير نائب رئيس مجلس الوزراء للتنمية الصناعية وزير الصناعة والنقل توقيع عقد ترخيص شركة جرين فالي لخدمات السيارات الكهربائية (Green Valley) للعمل في مجال نقل الركاب باستخدام نظام تكنولوجيا المعلومات حيث قام بالتوقيع كل من المهندس / ضياء الدين مصطفي الرئيس التنفيذي لجهاز تنظيم النقل البري الداخلي والدولي والسيد/ رياض سالم على احمد ادريس رئيس مجلس إدارة شركة جرين فالي لخدمات السيارات الكهربائية",
+        "descriptionEn": "w",
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/ServiceCategory": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "image": null,
+        "icon": null,
+        "id": 5,
+        "titleAr": "Freight land transport services",
+        "titleEn": "Cargo transportation services",
+        "descriptionAr": "arabic description",
+        "descriptionEn": "english description",
+        "isDeleted": false,
+        "managerStatus": null,
+        "createdBy": null,
+        "createdAt": "0001-01-01T00:00:00",
+        "updatedBy": "System",
+        "updatedAt": "2022-06-06T11:46:24.8392186"
+      },
+      {
+        "image": null,
+        "icon": null,
+        "id": 7,
+        "titleAr": "Passenger land transport services",
+        "titleEn": "Passengers transportation services",
+        "descriptionAr": "arabic description",
+        "descriptionEn": "english description",
+        "isDeleted": false,
+        "managerStatus": null,
+        "createdBy": null,
+        "createdAt": "0001-01-01T00:00:00",
+        "updatedBy": "System",
+        "updatedAt": "2022-06-05T14:05:48.5720517"
+      }
+    ],
+    "count": 0
+  },
+  "/api/CEO": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 2,
+        "titleAr": "Statement by H.E. Lieutenant General Eng. Kamel El-Wazir, Minister of Transport",
+        "titleEn": "Speech by Lieutenant General Kamel El-Wazir, Deputy Prime Minister for Industrial Development, Ministry of Industry and Transport",
+        "descriptionAr": "Within the political directions to adopt a sustainable green transport strategy, in line with global directions to reduce thermal emissions and energy use, the transport authority was directed to expand the use of all systems to achieve this strategy by developing management and operation systems with the aim of maximising the productivity of transport fleets, in addition to using remote services to reduce demand for transport and expanding the use of electric transport. There is also a need to resolve all the problems that hinder cross-border trade with neighbouring Arab and African countries and to expand international relations that help Egyptian products reach world markets, in order to narrow the economic gap between imports and exports. We also stress the need to eliminate unregulated transport by setting standards for service quality and organising it in a way that achieves integration between all these modes and means.",
+        "descriptionEn": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\"",
+        "image": "",
+        "isDeleted": false
+      },
+      {
+        "id": 3,
+        "titleAr": "Statement by Eng. Diaa El-Din Mostafa Youssef, Executive Director of the Land Transport Regulatory Authority",
+        "titleEn": "Chief Executive Officer's Speech",
+        "descriptionAr": "In recent decades the transport industry has suffered from the absence of regulation of transport services and of oversight over the development and quality of the service provided to the citizen, because transport is one of life's essentials, like health and education; this triangle of transport, health and education is among the most important services that receive support policies in developed countries, out of the State's concern for the citizen's quality of life and for public satisfaction. We know well that there are challenges, we know them well and will not be taken by surprise by them, and we are ready, with God's help and the support of the political leadership, H.E. the Minister of Transport and all State institutions, to provide a distinguished service to the Egyptian citizen, who deserves more than that, because the citizen's ceiling of ambition has risen as a result of the State's credibility in achieving successes in record time that the world speaks of with admiration and great speed. We hope to preserve and support the State's achievements, because they came from the sweat and effort of men loyal to their country, and I hope to live up to the citizen's good expectation in providing the services they deserve in the right place and at the right time.",
+        "descriptionEn": "The transport industry has suffered in recent decades from the lack of regulation of transport services and monitoring of the development and quality of service provided to citizens, because transport is one of the basics of life, such as health and education, and this triangle. and achieving societal satisfaction. And we know very well that there are challenges and we know them well and we will not be surprised by them and we are ready, thanks to God and with the support of the political leadership and His Excellency the Lieutenant-General / Minister of Transport and all state institutions to provide a distinguished service to the Egyptian citizen, who deserves more than that because the ceiling of the ambition of the homeland has risen as a result of the credibility of the state in achieving successes in record time The world speaks About him with fascination and great speed, and we hope to preserve and support the state’s achievements because it came with the sweat and effort of men who were dedicated to its country, and I hope that it will meet the citizen’s expectations in providing the services he deserves in the right place and time.",
+        "image": "",
+        "isDeleted": false
+      }
+    ],
+    "count": 0
+  },
+  "/api/AboutUs": {
+    "code": 0,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 16,
+        "titleAr": "Vision",
+        "titleEn": "vission",
+        "descriptionAr": "Through the Land Transport Regulatory Authority, Egypt seeks to turn land transport nationwide into a sustainable development pillar that strengthens infrastructure and road safety and integrates technology and international partnerships, supporting its position as a regional logistics hub linking Africa, Asia and Europe, in line with Vision 2030.",
+        "descriptionEn": "Test vission english description",
+        "managerStatus": null
+      },
+      {
+        "id": 17,
+        "titleAr": "Mission",
+        "titleEn": "message",
+        "descriptionAr": "The Authority works to regulate and develop the land transport system at home and across borders by adopting modern technology, strengthening infrastructure and simplifying customs procedures, to achieve high logistics efficiency, firm road safety and environmental sustainability, entrenching Egypt's place as a regional logistics bridge linking Africa, Asia and Europe and supporting the goals of Egypt Vision 2030 for comprehensive and sustainable development.",
+        "descriptionEn": "Test message english description",
+        "managerStatus": null
+      },
+      {
+        "id": 22,
+        "titleAr": "Goals",
+        "titleEn": "Gjk",
+        "descriptionAr": "Supporting smart transport projects. Strengthening road safety by reducing accident rates through modernising the transport fleet and running awareness campaigns for drivers and pedestrians. Moving towards sustainability by supporting environmentally friendly transport and adopting carbon-reduction standards. Integrating technology by applying intelligent transport systems (ITS) and digital platforms to manage freight movement and track vehicles, raising operational efficiency. Strengthening international transport by simplifying customs procedures at land crossings and integrating with regional and international corridors. Modernising legislation by developing legal frameworks that keep pace with global developments in the land transport sector and protect the rights of investors and users. Supporting the national Vision 2030 by contributing to comprehensive development through linking the land transport network with national projects (such as the new ports and industrial zones).",
+        "descriptionEn": "fjdsjk,,,,",
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/Introduction": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 5,
+        "titleAr": "The Land Transport Regulatory Authority",
+        "descriptionAr": "In pursuit of the State's aim to develop services and deliver them at the right time, price and quality to all citizens, the President approved Law No. 73 of 2019 establishing the Land Transport Regulatory Authority, after land transport activities had previously been under the supervision of the General Authority for Roads, Bridges and Land Transport. This means the Authority has become responsible for all elements of the land transport system (carriers, drivers, land transport vehicles and any new types introduced, and the safety and security of passengers and goods). Under Article 4, paragraph 20, of the same law, the Authority's mandate includes implementing the regulatory decisions issued by the Prime Minister under Law No. 87 of 2018 on passenger transport using information technology. The Authority is also entrusted with supervising the implementation of international and regional agreements, to maximise the return on our national fleet and strengthen its competitiveness and capacity to carry Egyptian exports to foreign markets.",
+        "titleEn": "Land Transport Regulatory Authority",
+        "descriptionEn": "Land Transport Regulatory Authority"
+      }
+    ],
+    "count": 0
+  },
+  "/api/BoardMember": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [],
+    "count": 0
+  },
+  "/api/Board": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 1,
+        "image": "Ltra/q4z2h3ah.oug292.jpg",
+        "isDeleted": false
+      }
+    ],
+    "count": 0
+  },
+  "/api/Rules/GetAllRules": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "rulesFile": "Ltra/mhhkmihv.zjo285.pdf",
+        "insertRulesFile": null,
+        "rulesFlag": 1,
+        "id": 19,
+        "titleAr": "اللائحة التنفيذية لجهاز تنظيم النقل البري الداخلى والدولى",
+        "titleEn": "Executive Regulations of the Land Transport Authority",
+        "descriptionAr": "اللائحة التنفيذية لجهاز تنظيم النقل البري الداخلى والدولى",
+        "descriptionEn": "Executive Regulations of the Land Transport Authority",
+        "managerStatus": null
+      },
+      {
+        "rulesFile": "Ltra/nmse1jpv.r0e285.pdf",
+        "insertRulesFile": null,
+        "rulesFlag": 0,
+        "id": 20,
+        "titleAr": "قانون 87  لسنة 2018 بتنظيم خدمات النقل البري للركاب بإستخدام تكنولوجيا المعلومات",
+        "titleEn": "Law 87 of 2018 regulating land transport services for passengers using information technology",
+        "descriptionAr": "قانون 87  لسنة 2018 بتنظيم خدمات النقل البري للركاب بإستخدام تكنولوجيا المعلومات",
+        "descriptionEn": "Law 87 of 2018 regulating land transport services for passengers using information technology",
+        "managerStatus": null
+      },
+      {
+        "rulesFile": "Ltra/onuesf5h.qvw285.pdf",
+        "insertRulesFile": null,
+        "rulesFlag": 2,
+        "id": 21,
+        "titleAr": "قرار مجلس الوزراء  2180 لسنة 2019",
+        "titleEn": "Cabinet Resolution 2180 of 2019",
+        "descriptionAr": "قرار مجلس الوزراء  2180 لسنة 2019",
+        "descriptionEn": "Cabinet Resolution 2180 of 2019",
+        "managerStatus": null
+      },
+      {
+        "rulesFile": "Ltra/4wonsr54.yj5285.pdf",
+        "insertRulesFile": null,
+        "rulesFlag": 0,
+        "id": 28,
+        "titleAr": "القانون 73 لسنة 2019",
+        "titleEn": "القانون 73 لسنة 2019",
+        "descriptionAr": "القانون 73 لسنة 2019 الخاص بإنشاء جهاز تنظيم النقل البري الداخلي والدولي",
+        "descriptionEn": "القانون 73 لسنة 2019",
+        "managerStatus": null
+      },
+      {
+        "rulesFile": "Ltra/1xkwqy43.cd5315.pdf",
+        "insertRulesFile": null,
+        "rulesFlag": 3,
+        "id": 30,
+        "titleAr": "قانون 64 بتنظيم نقل البضائع",
+        "titleEn": "sdfsd",
+        "descriptionAr": "قانون 64 لسنة 1970 بتنظيم نقل البضائع على الطرق العامة",
+        "descriptionEn": "قانون 64 لسنة 1970 بتنظيم نقل البضائع على الطرق العامة",
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/Specialist": {
+    "code": 0,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 1,
+        "titleAr": "Drawing up policies",
+        "titleEn": "first specialisation title",
+        "descriptionAr": "To develop the domestic and international land transport system and study the requirements and needs of this transport.",
+        "descriptionEn": "first specialisation description",
+        "managerStatus": false
+      },
+      {
+        "id": 2,
+        "titleAr": "Studying plans",
+        "titleEn": "second specialisation title",
+        "descriptionAr": "That aim to meet demand for it according to the rules set by the Ministry of Transport, in a way that secures the required return and improves the service provided.",
+        "descriptionEn": "second specialisation description",
+        "managerStatus": false
+      },
+      {
+        "id": 3,
+        "titleAr": "Determining routes",
+        "titleEn": "third specialisation title",
+        "descriptionAr": " سير وسائل ووحدات النقل البرى الداخلى والدولى للركاب والنقل الدولي للبضائع وعدد هذه الوسائل حسب حاجة هذا النقل وحجم الطلب عليه",
+        "descriptionEn": "thied specialisation description",
+        "managerStatus": false
+      },
+      {
+        "id": 4,
+        "titleAr": "Dividing the network",
+        "titleEn": "fourth specialisation title",
+        "descriptionAr": "Dividing the public road network into routes or groups of routes for passenger transport in the light of the Ministry's transport plans, in coordination with the competent authorities.",
+        "descriptionEn": "fourth specialisation description",
+        "managerStatus": false
+      },
+      {
+        "id": 5,
+        "titleAr": "Setting rules and controls",
+        "titleEn": "english title",
+        "descriptionAr": "For transporting petroleum products and their derivatives, in coordination with the Ministries of Interior, Transport and Petroleum and the competent authorities.",
+        "descriptionEn": "english descripti",
+        "managerStatus": false
+      },
+      {
+        "id": 6,
+        "titleAr": "Issuing licences",
+        "titleEn": "english title trakhees",
+        "descriptionAr": "مزاولة أعمال نقل الركاب والبضائع الداخلي والدولي وإصدار التراخيص والتصاريح الخاصة بأنشطة النقل البري الداخلي والدولي للركاب والبضائع بالتنسيق مع الجهات المعنية وفقًا للضوابط التي تحددها اللائحة التنفيذية",
+        "descriptionEn": "english description trakhees",
+        "managerStatus": false
+      },
+      {
+        "id": 7,
+        "titleAr": "Setting systems",
+        "titleEn": "english title nozom",
+        "descriptionAr": " تسعير الخدمة وتعريفات أجور نقل الركاب لعرضها على الوزير المختص لإصدار قرار بها، وكذلك قواعد تنظيم أعمال النقل البري والدولي بالتنسيق مع الجهات العاملة في هذا المجال، وبما يؤدي إلى الاستخدام الأمثل لإمكانات هذه الجهات للوصول إلى أعلى معدلات الأداء",
+        "descriptionEn": "english description nozom",
+        "managerStatus": false
+      },
+      {
+        "id": 8,
+        "titleAr": "Participating in setting",
+        "titleEn": "english title",
+        "descriptionAr": " الخطط والسياسات اللازمة لتطوير منظومة النقل متعدد الوسائط مع الجهات المعنية لتعظيم دور نقل البضائع على السكة الحديد والنقل النهري وتخفيف الأعباء عن شبكة الطرق\r\nالعمل على ضمان وصول خدمات النقل البرى إلى جميع مناطق الجمهورية بما فيها مناطق التوسع الاقتصادى والعمرانى لمواجهة زيادة الطلب على النقل.",
+        "descriptionEn": "english description",
+        "managerStatus": false
+      }
+    ],
+    "count": 0
+  },
+  "/api/Jobs/GetAllJobs": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [],
+    "count": 0
+  },
+  "/api/FAQ/GetAllFAQ": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 8,
+        "titleAr": "ما هو جهاز تنظيم النقل البري الداخلي والدولي ؟",
+        "titleEn": "test first question",
+        "descriptionAr": "بهدف تنظيم قطاع النقل البري في مصر تم صدور القانون رقم 73 لسنة 2019 بإنشاء جهاز تنظيم النقل البري الداخلي والدولي يهدف الي تنظيم وتخطيط والاشراف على جميع خدمات النقل البري في مصر بمجالي نقل الركاب ونقل البضائع وذلك في نطاق الجغرافي داخل المدن (النقل الحضري) والنقل بين المدن وكذلك النقل الدولي",
+        "descriptionEn": "test first question description",
+        "managerStatus": null
+      },
+      {
+        "id": 9,
+        "titleAr": "أين يقع جهاز تنظيم النقل البري ؟",
+        "titleEn": "second question title",
+        "descriptionAr": "العاصمة الادارية الجديدة . مبنى وزارة النقل .الدور الثانى",
+        "descriptionEn": "second question description",
+        "managerStatus": null
+      },
+      {
+        "id": 10,
+        "titleAr": "ما هي مواعيد العمل بجهاز تنظيم النقل البري ؟",
+        "titleEn": "LTRA working time",
+        "descriptionAr": "يتم العمل بجهاز تنظيم التقل البري من الساعة 8 صباحا الي الساعة 5 مساءاً",
+        "descriptionEn": "FAQ answer will be here",
+        "managerStatus": null
+      },
+      {
+        "id": 15,
+        "titleAr": "ما هي المنصة الإلكترونية لخدمات النقل؟",
+        "titleEn": "aa",
+        "descriptionAr": "منصة/ موقع الكتروني يقدم في مرحلته الأولى خدمات النقل البرى (ركاب وبضائع) حيث يمكن استخراج بطاقات تشغيل المركبات والتراخيص والتصاريح لوسائل النقل البرى ومرافق وأنشطة النقل البري سواء كانوا أفراد أو مؤسسات، وهي أحد آليات تطبيق اللائحة التنفيذية للقانون رقم 73 لسنة 2019 الخاص بإنشاء جهاز تنظيم النقل البرى الداخلي والدولي.\r\nولرفع كفاءة المنصة فقد تم ربطها بتطبيقات مصر الرقمية والإدارة العامة للمرور للتحقق من بيانات وسائل النقل البري وسائقيها وأنشطة النقل البري المرخص بها في قطاع النقل البرى.\r\n",
+        "descriptionEn": "sss",
+        "managerStatus": null
+      },
+      {
+        "id": 17,
+        "titleAr": "ما هي أهداف المنصة الإلكترونية لخدمات النقل؟",
+        "titleEn": "www",
+        "descriptionAr": "-\tإعداد قاعدة بيانات للمنشآت والشاحنات والحافلات ومركبات الأجرة والعاملين في القطاع.\r\n-\tإصدار بطاقات تشغيل وسائل النقل البري.\r\n-\tمتابعة جودة الخدمات والرقابة عليها.\r\n-\tسرعة تقديم الخدمات للمستفيدين، والانتقال إلى النظام الإلكتروني في إصدار التراخيص والتصاريح.\r\n-\tتنظيم تواجد المركبات والشاحنات الأجنبية.\r\n-\tإصدار تصاريح نقل الحمولات والطرود الاستثنائية/ الغير نمطية.",
+        "descriptionEn": "sssss",
+        "managerStatus": null
+      },
+      {
+        "id": 18,
+        "titleAr": "ما هي بطاقة تشغيل مركبه؟",
+        "titleEn": "qqq",
+        "descriptionAr": "بطاقة تشغيل المركبات تتضمن كافة بيانات المتعلقة بالمركبة، وتلك البيانات تشمل صاحب المركبة، رقم اللوحة، رقم الشاسيه، وأيضا النشاط المحدد للمركبة، وسوف يطلب من جميع مالكي المركبات التجارية، سواء للأفراد أو الشركات، الحصول على \"بطاقة تشغيل مركبه من خلال المنصة.",
+        "descriptionEn": "sssss",
+        "managerStatus": null
+      },
+      {
+        "id": 19,
+        "titleAr": "ما هي منافذ الخدمة المتاحة؟",
+        "titleEn": "qqq",
+        "descriptionAr": "يمكن للمستخدمين اكمال إجراءات الحصول على خدمات منصة نقل عن طريق ثلاث قنوات مختلفة:\r\n-\tالموقع الإلكتروني للمنصة.\r\n-\tمكاتب الهيئة العامة للاستثمار.\r\n-\tمكاتب البريد المصرى\r\n-\tسيتعين على المستفيد دفع رسوم إضافية جراء الحصول على الخدمة من تلك المكاتب.\r\n",
+        "descriptionEn": "sssss",
+        "managerStatus": null
+      },
+      {
+        "id": 20,
+        "titleAr": "من هم مستخدمي المنصة الإلكترونية لخدمات النقل البرى والمهتمين بخدماتها؟",
+        "titleEn": "ww",
+        "descriptionAr": " الأفراد والمؤسسات المالكة لوسائل النقل البري.",
+        "descriptionEn": "rr",
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/Achievements": {
+    "code": 0,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 73,
+        "titleAr": "The New Administrative Capital",
+        "titleEn": "Administrative Capital",
+        "descriptionAr": "Connecting the New Administrative Capital with Greater Cairo was awarded to seven companies, with 48 routes and a total of 384 air-conditioned vehicles equipped with tracking, electronic payment and Wi-Fi. 133 vehicles have already been licensed and put into trial operation from 1 July 2021, and the fleet is still being completed.",
+        "descriptionEn": "The completion of the procedures to link the new administrative capital in Greater Cairo on the number of (7) companies with a total of (48) tracks (384) air-conditioned cars equipped with tracking service - electronic payment - and yfei.",
+        "videoUrl": "null",
+        "isDeleted": false,
+        "createdBy": null,
+        "createdAt": null,
+        "updatedBy": null,
+        "updatedAt": null,
+        "images": null,
+        "getImages": [
+          {
+            "id": 52,
+            "achievementsId": 73,
+            "image": "2022/2/22/20190728233319798.jpg",
+            "isDeleted": false
+          }
+        ]
+      }
+    ],
+    "count": 0
+  },
+  "/api/Projects": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "getImage": [
+          {
+            "id": 1328,
+            "titleAr": "Tender for the routes linking 15 May City",
+            "titleEn": "null",
+            "isVideo": false,
+            "image": "2022/8/5/logo try 3 وزارة النقل.jpg",
+            "insertImage": null
+          }
+        ],
+        "newsSideColumn": null,
+        "videoUrl": null,
+        "countReader": 0,
+        "id": 36,
+        "titleAr": "Tender for the routes linking 15 May City",
+        "titleEn": "operation: Subtracting the lines connecting the city of May 15th",
+        "descriptionAr": "-\tاسم العملية طرح خطوط ربط مدينة 15 مايو \r\n-\tالإعلان في الجريدة بتاريخ 6/4/2022\r\n-\tكراسة شروط ومواصفات المزايدة بالمظاريف المغلقة رقم (1) لسنة 2022 لمنح ترخيص بالتشغيل لتأدية خدمة النقل الجماعي للركاب لمدينة 15 مايو\r\n-\tتاريخ جلسة الاستفسارات: يوم الخميس الموافق 14/4/2022\r\n-\tتاريخ جلسة فتح المظاريف الفنية: الثلاثاء الموافق 26/4/2022\r\n-\tتاريخ فتح المظاريف المالية : يوم الثلاثاء الموافق 18/5/2022\r\n-\tتاريخ جلسة الترسية: الموافق 10/6/2022\r\n-\tمدة العقد : 8 سنوات\r\n-\tالتأمين الابتدائي: 200000 جنية\r\n",
+        "descriptionEn": null,
+        "managerStatus": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/News/GetAll/1": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "imageTitleAr": null,
+        "newsSideColumn": null,
+        "imageTitleEn": null,
+        "isActive": true,
+        "flagNews": 0,
+        "image": null,
+        "videoUrl": null,
+        "albumId": null,
+        "countReader": 0,
+        "getImage": [
+          {
+            "id": 1421,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "id": 1115,
+        "titleAr": "Press statement from the Land Transport Regulatory Authority on the congestion of trucks at the NEOM port",
+        "titleEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionAr": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "descriptionEn": "بيان اعلامي من جهاز تنظيم النقل البري الداخلي والدولي ================== تابع جهاز تنظيم النقل البري الداخلي والدولي  ما تم تداوله عبر بعض المواقع الإخبارية ووسائل التواصل الاجتماعي بشأن تكدس الشاحنات المصرية بميناء نيوم (ضبا) بالمملكة العربية السعودية، وما أثير بشأن تطبيق غرامات تجاوز فترة المكوث على عدد من الشاحنات، بادر جهاز تنظيم النقل البري الداخلي والدولي إلى متابعة الموقف بشكل فوري، والتواصل مع النقابة العامة للنقل البري، وإدارة ميناء نيوم، والوكالات الملاحية العاملة على خط سفاجا/نيوم، للوقوف على حقيقة الموقف ورصد أبعاد المشكلة.  وفي إطار العلاقات الأخوية المتميزة التي تجمع جمهورية مصر العربية والمملكة العربية السعودية، قام الجهاز بالتنسيق مع هيئة النقل البري بالمملكة، حيث تم عرض المشكلة بكافة تفاصيلها، والتي تتمثل في زيادة مدة الإجراءات داخل ميناء نيوم (ضبا)، الأمر الذي أدى إلى تكدس الشاحنات خارج الميناء لعدة أيام، وما ترتب على ذلك من بقاء السائقين المصريين لفترات انتظار طويلة خارج الميناء في ظل محدودية الخدمات والمرافق المتاحة، فضلًا عن تطبيق غرامات تجاوز فترة المكوث رغم تعذر استكمال الإجراءات بسبب التكدس وتأخر إنهائها.  وأكد الجهاز، خلال التنسيق مع الجانب السعودي، أهمية سرعة دراسة الموقف واتخاذ الإجراءات اللازمة لمعالجة هذه التحديات، بما يضمن تسيير حركة التجارة وانسيابية حركة الشاحنات والحفاظ على مصالح السائقين المصريين، وذلك من خلال:  * السماح بدخول الشاحنات المصرية إلى ساحات الانتظار داخل الميناء لحين استكمال الإجراءات. * عدم تطبيق غرامات تجاوز فترة المكوث في الحالات التي يكون فيها تأخر إنهاء الإجراءات خارجًا عن إرادة السائقين، سواء أثناء انتظارهم خارج الميناء أو داخله. * العمل على اتخاذ الإجراءات اللازمة لتسريع دورة العمل داخل ميناء نيوم، بما يسهم في تقليل فترات الانتظار وتيسير حركة الشاحنات.  وقد أكد الجانب السعودي تفهمه للملاحظات التي تم عرضها، وأفاد بأنه سيقوم بدراسة الموضوع على وجه السرعة، والعمل على اتخاذ ما يلزم من إجراءات لتذليل المعوقات القائمة، وموافاة الجانب المصري بنتائج الدراسة والإجراءات التي سيتم اتخاذها في أقرب وقت.  ويؤكد جهاز تنظيم النقل البري الداخلي والدولي استمرار متابعته للموقف على مدار الساعة، والتنسيق المستمر مع جميع الجهات المعنية في كلٍ من جمهورية مصر العربية والمملكة العربية السعودية، بما يضمن سرعة معالجة أية تحديات قد تواجه حركة الشاحنات، والحفاظ على مصالح السائقين المصريين، وتيسير حركة النقل بين البلدين الشقيقين، انطلاقًا من حرص الجهاز على دعم منظومة النقل البري وتعزيز انسيابية حركة التجارة بين البلدين.",
+        "managerStatus": null
+      },
+      {
+        "imageTitleAr": null,
+        "newsSideColumn": null,
+        "imageTitleEn": null,
+        "isActive": true,
+        "flagNews": 0,
+        "image": null,
+        "videoUrl": "https://drive.google.com/file/d/1EgaX9YU9vWXCoVxAm69Qu9hOuGUdRTZE/view?pli=1",
+        "albumId": null,
+        "countReader": 0,
+        "getImage": [
+          {
+            "id": 1420,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "",
+            "insertImage": null
+          }
+        ],
+        "id": 1114,
+        "titleAr": "How to create an account on the platform",
+        "titleEn": "How to create an account on the platform",
+        "descriptionAr": "How to create an account on the platform",
+        "descriptionEn": "How to create an account on the platform",
+        "managerStatus": null
+      },
+      {
+        "imageTitleAr": null,
+        "newsSideColumn": null,
+        "imageTitleEn": null,
+        "isActive": true,
+        "flagNews": 0,
+        "image": null,
+        "videoUrl": null,
+        "albumId": null,
+        "countReader": 0,
+        "getImage": [
+          {
+            "id": 1419,
+            "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/clzd22w4.5qq285.jpg",
+            "insertImage": null
+          }
+        ],
+        "id": 1113,
+        "titleAr": "From Tuesday 28/4/2026: trial operation of a safe, organised and reliable transport system linking Shorouk City and its districts, at the Shorouk light rail (LRT) station",
+        "titleEn": "n",
+        "descriptionAr": "في إطار خطة وزارة النقل لتوفير منظومة نقل امنة ومستدامة وموثوقة لربط المجتمعات العمرانية الجديدة بوسائل النقل الجماعي الحديثة وتنفيذ الوزارة لخطة شاملة لتعظيم استخدام وسائل النقل الجماعي بدلا من السيارات الخاصة  وتحقيق التكامل بين وسائل النقل ( البري والجر الكهربائي ) من خلال منظومة النقل متعدد الوسائط ، وتمهيدا لتنفيذ مخرجات التنسيقات التي تمت بين وزارتي النقل والإسكان والمرافق والمجتمعات العمرانية بشأن انشاء شركة لإدارة وتشغيل وتنظيم منظومة النقل الداخلي والخارجي بالمجتمعات العمرانية. أعلنت وزارة النقل ممثلة في جهاز تنظيم النقل البري الداخلي والدولي أنه تقرر إعتباراً من يوم غداً الثلاثاء الموافق 28/4/2026 بدء التشغيل التجريبي لمنظومة نقل آمنة ومنظمة وموثوقة لربط مدينة الشروق وأحيائها المختلفة، بمحطة الشروق للقطار الكهربائي الخفيف LRT ، وذلك من خلال تشغيل عدد 18 ميني باص حديثة ومكيفة ، موزعة على ثلاث مسارات تم تحديدها بالتنسيق مع جهاز مدينة الشروق وبخطة تشغيل تتوافق مع جداول تشغيل القطار الكهربائي الخفيف على أن تكون خطوط السير على النحو التالي : المسار الأول \"الخط الأحمر\" خط رقم ( 1 ) وخط سيره (  كارفور، المستشفى البريطاني، ميدان الكف، ميدان الكمنجة، السنترال، مدرسة النيل، الجامعة الفرنسية، مول الجامعة، شارع الواحة، مول بانوراما، نادي هليوبوليس، أكاديمية الشروق، الجامعة البريطانية، وسبينس ) . المسار الثاني \"الخط الأزرق\" خط رقم ( 3 ) وخط سيره ( الحي الأول، مول الشبراوي، الجامعة العربية المفتوحة، مستشفى الشروق المركزي، تيراس مول، كمبوند الحياة، فيفنز مول، عمارات الحي الثامن، الحي الخامس، وبوابة 2 السويس ) . المسار الثالث \"الخط الأصفر\" خط رقم ( 2 ) وخط سيره (  المرور، النيابة، السجل المدني، مفارق الـ 100، منطقة النوادي، إسكان 70، مستشفى رويال، إسكان المستقبل 63، الإسكان العائلي، وجراند لايف ) . وأوضح بيان الجهاز أنه سيتوالى خلال الفترة القادمة تشغيل خطوط نقل جماعي جديدة للربط بين المدن الجديدة ومحطات القطار الكهربائي الخفيف LRT لتقديم أعلى مستويات الخدمة لنقل جمهور الركاب . عرض أقل",
+        "descriptionEn": "n",
+        "managerStatus": null
+      },
+      {
+        "imageTitleAr": null,
+        "newsSideColumn": null,
+        "imageTitleEn": null,
+        "isActive": true,
+        "flagNews": 0,
+        "image": null,
+        "videoUrl": null,
+        "albumId": null,
+        "countReader": 0,
+        "getImage": [
+          {
+            "id": 1404,
+            "titleAr": null,
+            "titleEn": null,
+            "isVideo": false,
+            "image": "Ltra/tyzuu2kr.5tn195.jpg",
+            "insertImage": null
+          }
+        ],
+        "id": 1109,
+        "titleAr": "Licensing Green Valley for electric vehicle services",
+        "titleEn": "w",
+        "descriptionAr": "شهد الفريق مهندس/ كامل الوزير نائب رئيس مجلس الوزراء للتنمية الصناعية وزير الصناعة والنقل توقيع عقد ترخيص شركة جرين فالي لخدمات السيارات الكهربائية (Green Valley) للعمل في مجال نقل الركاب باستخدام نظام تكنولوجيا المعلومات حيث قام بالتوقيع كل من المهندس / ضياء الدين مصطفي الرئيس التنفيذي لجهاز تنظيم النقل البري الداخلي والدولي والسيد/ رياض سالم على احمد ادريس رئيس مجلس إدارة شركة جرين فالي لخدمات السيارات الكهربائية",
+        "descriptionEn": "w",
+        "managerStatus": null
+      }
+    ],
+    "count": 5
+  },
+  "/api/News/GetAllImages": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      "2021\\8\\23\\640.png",
+      "2021\\8\\25\\brt.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\25\\Group 266.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\25\\Event2.png",
+      "2021\\8\\25\\Event1.png",
+      "2021\\8\\25\\Event3.png",
+      "E:\\WebLtra-Publish\\wwwroot\\2021\\6\\28\\image1.png",
+      "2021\\8\\18\\Image 2.png",
+      "2021\\8\\25\\Event2.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021/8/16/Profile_avatar_placeholder_large.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021/8/17/contactbg.1efa8e8ca60d81f4b655.jpg",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\23\\640.png",
+      "2021\\8\\25\\electrec-bus.png",
+      "2021/8/23/images (1).jfif",
+      "2021/8/23/images.jfif",
+      "2021/8/23/Sayed metwaly.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/photo5897686591235798161.jpg",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/Sayed metwaly.png",
+      "2021/8/23/people.png",
+      "2021\\9\\12\\ieee-itss-social.jpg",
+      "2021/8/23/people.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/23/Image 2.png",
+      "2021/8/31/Sayed metwaly.png",
+      "2021/8/31/Sayed metwaly.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/8/31/placeholder-images-image_large.png",
+      "2021/9/9/ENR Logo_gif.gif",
+      "2021/9/9/vintage-ship-illustration_53876-81324.jpg",
+      "2021/10/10/project2.jpg",
+      "2021/10/10/electrec-bus.png",
+      "2021/10/10/image3.png.jpg",
+      "2021/10/10/WhatsApp Image 2021-10-06 at 9.23.47 PM.jpeg",
+      "2021/10/10/WhatsApp Image 2021-10-06 at 9.23.47 PM.jpeg",
+      "2021/10/10/WhatsApp Image 2021-10-06 at 9.23.47 PM.jpeg",
+      "2021/10/11/4b67d458-d1f3-4890-a65b-f3cc7b3d9e21.png",
+      "2021/10/20/Carol-Hammal.png",
+      "2021/10/20/Carol-Hammal.png",
+      "2021/11/2/892.jpg",
+      "2021/11/3/889.jpg",
+      "2021/11/3/887.jpg",
+      "2021/11/3/25m-Concrete-Boom-Pump-Truck-for-Sales.jpg",
+      "2021/11/3/894.jpg",
+      "2021/11/3/1.jpg",
+      "2021/11/17/man.jpg",
+      "2021/11/17/Carol-Hammal.png",
+      "2021/11/17/Farida-Ihab.png",
+      "2021/12/5/20211107100910910.jpg",
+      "2021/12/5/20211107100910910.jpg",
+      "2021/12/15/image_404.png",
+      "2022/1/10/aboutus.jpg",
+      "2022/1/18/Screenshot 2022-01-18 121628.jpg",
+      "2022/1/18/Screenshot 2022-01-18 121628.jpg",
+      "2022/1/18/b.jpg",
+      "2022/1/18/b.jpg",
+      "2022/1/18/yyyy.jpg",
+      "2022/2/8/astronautegypt.png",
+      "2022/2/8/astronautegypt.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/10/Image 2.png",
+      "2022/2/14/Image 2.png",
+      "2022/2/14/Image 2.png",
+      "2022/3/1/الوزير.jpg",
+      "2022/5/10/20211010185459635.jpg",
+      "2022/5/10/10578155651579423978.jpg",
+      "2022/5/10/10578155651579423978.jpg",
+      "2022/6/5/Cover (18).jpg",
+      "2022/6/5/Cover (18).jpg",
+      "2022/6/5/Ermas1.png",
+      "2022/6/5/Ermas1.png",
+      "2022/6/5/Ermas1.png",
+      "2022/6/6/Cover (18).jpg",
+      "2022/6/7/KC-IMAGE-2SKYLINE1111.jpg",
+      "2022/6/12/2022Meetings_SMOP_900x277_v212.jpg",
+      "2022/6/12/Spokane-river-falls-1-13333.png",
+      "2022/6/12/Screenshot 2022-06-12 1356345555.jpg",
+      "2022/6/12/Screenshot 2022-06-12 140114444444.jpg",
+      "2022/6/12/Screenshot 2022-06-12 140438303030.jpg",
+      "2022/6/12/Screenshot 2022-06-12 14073636363.jpg",
+      "2022/6/12/Screenshot 2022-06-12 14101919199.jpg",
+      "2022/6/12/Screenshot 2022-06-12 141810101010.jpg",
+      "2022/6/12/Screenshot 2022-06-12 1356345555.jpg",
+      "2022/6/12/20211010185459635.jpg",
+      "2022/6/12/Screenshot 2022-06-12 14101919199.jpg",
+      "2022/6/12/Screenshot 2022-06-12 14101919199.jpg",
+      "2022/6/12/Screenshot 2022-06-12 14101919199.jpg",
+      "2022/6/15/Screenshot 2022-06-15 092056777777.jpg",
+      "2022/6/15/Screenshot 2022-06-15 0924421212121.jpg",
+      "2022/6/15/Screenshot 2022-06-15 0924421212121.jpg",
+      "2022/6/15/Screenshot 2022-06-15 093219999999.jpg",
+      "2022/6/15/Screenshot 2022-06-15 094357282828.jpg",
+      "2022/6/15/Screenshot 2022-06-15 094736787878.jpg",
+      "2022/6/15/Screenshot 2022-06-15 103254141414.jpg",
+      "2022/6/15/Screenshot 2022-06-15 105243272727.jpg",
+      "2022/6/15/Screenshot 2022-06-15 110244090909099.jpg",
+      "2022/6/15/Screenshot 2022-06-15 1106329292929.jpg",
+      "2022/6/15/181018101810.jpg",
+      "2022/6/15/Screenshot 2022-06-15 1113322522525210.jpg",
+      "2022/6/15/Screenshot 2022-06-15 11170011141114.jpg",
+      "2022/6/15/Screenshot 2022-06-15 111926111911191111.jpg",
+      "2022/6/15/Screenshot 2022-06-15 112226212212212.jpg",
+      "2022/6/15/912912912.jpg",
+      "2022/6/15/Screenshot 2022-06-15 11270116121612.jpg",
+      "2022/7/3/Screenshot 2022-07-03 114445.jpg",
+      "2022/7/3/test 02.jpg",
+      "2022/7/3/test 003.jpg",
+      "2022/7/3/Screenshot 2022-06-15 111926111911191111.jpg",
+      "2022/7/3/Screenshot 2022-06-15 11170011141114.jpg",
+      "2022/7/3/Screenshot 2022-06-15 1113322522525210.jpg",
+      "2022/7/3/181018101810.jpg",
+      "2022/7/3/Screenshot 2022-06-15 105243272727.jpg",
+      "2022/7/3/KC-IMAGE-2SKYLINE1111.jpg",
+      "2022/7/31/LTRA-logo2.png",
+      "2022/8/4/10578155651579423978.jpg",
+      "2022/8/4/10578155651579423978.jpg",
+      "2022/8/4/10578155651579423978.jpg",
+      "2022/8/5/logo try 3 وزارة النقل.jpg",
+      "2023/9/7/1343-12.jpg",
+      "qweqwqw",
+      "gdgdgdg",
+      "Ltra/sxfs2qyr.1zs282.jpg",
+      "Ltra/pzuuzjt3.fwa33.jpg",
+      "Ltra/vaiexcru.zzd33.jpg",
+      "Ltra/310b2d3h.szc33.jpg",
+      "Ltra/nrs3nalk.ypy33.jpg",
+      "Ltra/idrtz343.gdz33.jpg",
+      "",
+      "Ltra/152c1xc5.mkk33.jpg",
+      "Ltra/vz4lecwt.cfv33.jpg",
+      "Ltra/y3xqcbnw.3i333.jpg",
+      "Ltra/2mx5xlg1.kr233.jpg",
+      "Ltra/rjjiozc4.0rx33.jpg",
+      "Ltra/egnvm23l.a5l33.jpg",
+      "Ltra/pgx0tqxh.54t33.jpg",
+      "",
+      "Ltra/2gaoe500.ywb53.jpg",
+      "Ltra/vfwfexp5.gig53.jpg",
+      "",
+      "",
+      "Ltra/0ak1vvcu.svt53.jpg",
+      "Ltra/0ak1vvcu.svt53.jpg",
+      "Ltra/0ak1vvcu.svt53.jpg",
+      "Ltra/wkh3pp5z.q0l53.jpg",
+      "Ltra/ojwcdr3u.xsj53.jpg",
+      "Ltra/jp3eyyjz.2bx53.jpg",
+      "Ltra/4akyz4xa.5kk63.png",
+      "Ltra/vamqkiz2.ujr195.png",
+      "Ltra/n3hughhr.zqj195.jpg",
+      "Ltra/qtclnjgz.01m195.jpg",
+      "",
+      "Ltra/1n3upfdi.5ag195.jpg",
+      "Ltra/y1amw1ug.zb4195.jpeg",
+      "Ltra/tyzuu2kr.5tn195.jpg",
+      "Ltra/g00hjyfv.pow195.jpeg",
+      "Ltra/tv2osice.fjz2610.png",
+      "",
+      "",
+      "Ltra/cczypkgy.f0l285.jpg",
+      "Ltra/cczypkgy.f0l285.jpg",
+      "Ltra/cczypkgy.f0l285.jpg",
+      "Ltra/cczypkgy.f0l285.jpg",
+      "",
+      "",
+      "",
+      "Ltra/clzd22w4.5qq285.jpg",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "count": 0
+  },
+  "/api/PhotoGallery/GetAllAlbumImageGallery": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [],
+    "count": 0
+  },
+  "/api/EBooks/GetAllEBooks": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "id": 2,
+        "url": "https://books-library.net/t-2425-download-96",
+        "image": "2022/9/6/cat-205.png",
+        "titleEn": "Highway Engineering (book)",
+        "titleAr": "Highway Engineering (book)",
+        "uploadimage": null
+      }
+    ],
+    "count": 0
+  },
+  "/api/Research/GetAllResearch": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [],
+    "count": 0
+  },
+  "/api/Tenders/GetAllActiveTenders": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [],
+    "count": 0
+  },
+  "/api/Tenders/GetAllFinishedTenders": {
+    "code": 200,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "isFinish": true,
+        "price": 0,
+        "albumId": "b8dc90be-a188-4ab7-b03e-7455bbaa59b1",
+        "tenderBook": null,
+        "companyOwnTender": null,
+        "url": "aaa",
+        "startDate": "2022-05-18T00:00:00",
+        "endDate": "2022-06-10T00:00:00",
+        "inquiryDate": "2022-04-14T00:00:00",
+        "examinationDate": "2022-04-26T00:00:00",
+        "tenderCompanies": [
+          {
+            "id": 76,
+            "tenderId": 62,
+            "companyName": "شركة الانجليزية",
+            "attributionDate": "2022-06-10T00:00:00",
+            "createdBy": "System",
+            "createdAt": "2022-08-10T07:55:53.2021652",
+            "updatedBy": null,
+            "updatedAt": null,
+            "tender": null
+          },
+          {
+            "id": 77,
+            "tenderId": 62,
+            "companyName": "شركة الرواد",
+            "attributionDate": "2022-06-10T00:00:00",
+            "createdBy": "System",
+            "createdAt": "2022-08-10T07:55:53.2021717",
+            "updatedBy": null,
+            "updatedAt": null,
+            "tender": null
+          }
+        ],
+        "id": 62,
+        "titleAr": "عملية طرح خطوط ربط مدينة 15 مايو",
+        "titleEn": "The process of launching the lines connecting the city of May 15th",
+        "descriptionAr": "-\tاسم العملية طرح خطوط ربط مدينة 15 مايو \r\n-\tالإعلان في الجريدة بتاريخ 6/4/2022\r\n-\tكراسة شروط ومواصفات المزايدة بالمظاريف المغلقة رقم (1) لسنة 2022 لمنح ترخيص بالتشغيل لتأدية خدمة النقل الجماعي للركاب لمدينة 15 مايو\r\n-\tتاريخ جلسة الاستفسارات: يوم الخميس الموافق 14/4/2022\r\n-\tتاريخ جلسة فتح المظاريف الفنية: الثلاثاء الموافق 26/4/2022\r\n-\tتاريخ فتح المظاريف المالية : يوم الثلاثاء الموافق 18/5/2022\r\n-\tتاريخ جلسة الترسية: الموافق 10/6/2022\r\n-\tمدة العقد : 8 سنوات\r\n-\tالتأمين الابتدائي: 200000 جنية\r\n",
+        "descriptionEn": "The process of launching the lines connecting the city of May 15th",
+        "isDeleted": false,
+        "managerStatus": null,
+        "createdBy": "System",
+        "createdAt": "2022-08-07T11:57:20.8961598",
+        "updatedBy": "admin",
+        "updatedAt": "2022-08-10T07:55:53.493257"
+      },
+      {
+        "isFinish": true,
+        "price": 0,
+        "albumId": "a1b42988-5051-45ff-8391-70d107a9ce3e",
+        "tenderBook": null,
+        "companyOwnTender": null,
+        "url": "ltra",
+        "startDate": "2022-02-28T00:00:00",
+        "endDate": "2022-03-08T00:00:00",
+        "inquiryDate": "2022-01-15T00:00:00",
+        "examinationDate": "2022-02-16T00:00:00",
+        "tenderCompanies": [
+          {
+            "id": 80,
+            "tenderId": 63,
+            "companyName": "شركة الفاطمية للنقل الجماعي ",
+            "attributionDate": "2022-03-08T00:00:00",
+            "createdBy": "System",
+            "createdAt": "2022-08-10T10:49:06.1106006",
+            "updatedBy": null,
+            "updatedAt": null,
+            "tender": null
+          }
+        ],
+        "id": 63,
+        "titleAr": "خطوط ربط الفيوم ",
+        "titleEn": "Faiyum Connecting Lines",
+        "descriptionAr": "-\tاسم العملية طرح خطوط ربط الفيوم بمراكزها وكذا ربطها بعضها ببعض وبعض محافظات الجمهورية\r\n-\tالإعلان في الجريدة بتاريخ 16/12/2021\r\n-\tكراسة شروط ومواصفات المزايدة بالمظاريف المغلقة رقم (1) لسنة 2022 لمنح ترخيص بالتشغيل لتأدية خدمة النقل الجماعي للركاب للربط محافظة الفيوم بمراكزهها وكذا ربطها بعضها ببعض وبعض محافظات الجمهورية.\r\n-\tمدة العقد : 8 سنوات\r\n-\tالتأمين الابتدائي: 100000 جنية\r\n",
+        "descriptionEn": "- The name of the operation is the introduction of lines linking Fayoum with its centers, as well as linking them to each other and some governorates of the Republic\r\n- Advertising in the newspaper on 16/12/2021\r\n- Bidding terms and specifications in closed envelopes No. (1) for the year 2022 to grant an operating license to perform the mass transportation service for passengers to link Fayoum Governorate with its centers, as well as linking them to each other and some governorates of the Republic.\r\nContract duration: 8 years\r\nPrimary insurance: 100,000 pounds",
+        "isDeleted": false,
+        "managerStatus": null,
+        "createdBy": "System",
+        "createdAt": "2022-08-10T10:42:08.7692849",
+        "updatedBy": "admin",
+        "updatedAt": "2022-08-10T10:47:47.6873854"
+      }
+    ],
+    "count": 0
+  },
+  "/api/Events/GetAll/1": {
+    "code": 0,
+    "nameAr": "صحيح",
+    "nameEn": "Done",
+    "goToRegister": false,
+    "data": [
+      {
+        "url": "https://www.nado.org/events/2022-national-regional-transportation-conference/",
+        "fileUrl": null,
+        "image": {
+          "id": 263,
+          "titleAr": "صوره",
+          "titleEn": "photo",
+          "isVideo": false,
+          "image": "2022/6/7/KC-IMAGE-2SKYLINE1111.jpg",
+          "insertImage": null
+        },
+        "id": 28,
+        "titleAr": "مؤتمر النقل الإقليمي الوطني 2022",
+        "titleEn": "National Regional Transportation Conference",
+        "descriptionAr": "يوفر هذا الحدث التعلم من نظير إلى نظير لمخططي النقل الإقليميين وممثلي وزارة النقل بالولاية وشركائهم من القطاعين المحلي والخاص الذين يعملون في أوضاع نقل متعددة.",
+        "descriptionEn": "This event provides peer-to-peer learning for regional transportation planners, state DOT representatives, and their local and private sector partners working in multiple transportation modes.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://www.apta.com/conferences-events/transit-initiatives-and-communities-workshop/",
+        "fileUrl": null,
+        "image": {
+          "id": 270,
+          "titleAr": "ورشة عمل مبادرات العبور والمجتمعات",
+          "titleEn": "Transit Initiatives and Communities Workshop",
+          "isVideo": false,
+          "image": "2022/6/12/Screenshot 2022-06-12 14073636363.jpg",
+          "insertImage": null
+        },
+        "id": 33,
+        "titleAr": "ورشة عمل مبادرات العبور والمجتمعات",
+        "titleEn": "Transit Initiatives and Communities Workshop",
+        "descriptionAr": "تستمر تدابير الاقتراع العابر في النمو كمصدر لإيرادات الاستثمار المجتمعي ، مكملة لمصادر التمويل الأخرى التي تدعم الاستثمار العابر. توفر تجربة حملات العبور الأخيرة ثروة من المعرفة والدروس المستفادة يمكن نقلها إلى انتخابات أخرى. ستستكشف ورشة العمل الرسائل والاستراتيجيات والتكتيكات التي تحدث فرقًا في استفتاءات العبور وكذلك المبادرات التشريعية الحكومية والمحلية.",
+        "descriptionEn": "Transit ballot measures continue to grow as a source of revenue for community investment, complementing other funding sources supporting transit investment. The experience of recent transit campaigns provides a wealth of knowledge and lessons-learned transferable to other elections. The workshop will explore the messages, strategies and tactics that make the difference in transit referenda as well as state and local legislative initiatives.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://cts.tti.tamu.edu/traffic-safety-conference/",
+        "fileUrl": null,
+        "image": {
+          "id": 277,
+          "titleAr": "مؤتمر السلامة المرورية",
+          "titleEn": "Traffic Safety Conference ",
+          "isVideo": false,
+          "image": "2022/6/12/Screenshot 2022-06-12 14101919199.jpg",
+          "insertImage": null
+        },
+        "id": 34,
+        "titleAr": "مؤتمر السلامة المرورية",
+        "titleEn": "Traffic Safety Conference ",
+        "descriptionAr": "يجذب مؤتمر السلامة المرورية صانعي السياسات العامة وممارسي السلامة المرورية وإنفاذ القانون ومهندسي المرور ومسؤولي الصحة العامة والعديد من المتحمسين للسلامة المرورية معًا في منتدى مدته ثلاثة أيام.",
+        "descriptionEn": "the Traffic Safety Conference draws public policy makers, traffic safety practitioners, law enforcement, traffic engineers, public health officials and many others who are passionate about traffic safety together for a three-day forum.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://conferenceindex.org/event/international-conference-on-road-rail-vehicles-and-safety-icrrvs-2022-june-copenhagen-dk-1",
+        "fileUrl": null,
+        "image": {
+          "id": 280,
+          "titleAr": "المؤتمر الدولي حول مركبات السكك الحديدية على الطرق والسلامة ICRRVS في 09-10 يونيو 2022 في كوبنهاغن ، الدنمارك",
+          "titleEn": "International Conference on Road-Rail Vehicles and Safety",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 0924421212121.jpg",
+          "insertImage": null
+        },
+        "id": 35,
+        "titleAr": "المؤتمر المؤتمر الدولي المعني بالسلامة المرورية على الطرق الدولي حول مركبات السكك الحديدية على الطرق والسلامة ICRRVS في 09-10 يونيو 2022 في كوبنهاغن ، الدنمارك",
+        "titleEn": "International Conference on Road Traffic Safety ",
+        "descriptionAr": "المؤتمر الدولي حول السلامة المرورية على الطرق ومعايير المركبات ICRTSVS في 21-22 يوليو 2022 في طوكيو ، اليابان",
+        "descriptionEn": "International Conference on Road Traffic Safety and Vehicle Standards ICRTSVS on July 21-22, 2022 in Tokyo, Japan",
+        "managerStatus": null
+      },
+      {
+        "url": "https://www.nado.org/events/2022-national-regional-transportation-conference/",
+        "fileUrl": null,
+        "image": {
+          "id": 303,
+          "titleAr": "المؤتمر الوطني الإقليمي للنقل",
+          "titleEn": "National Regional Transportation Conference",
+          "isVideo": false,
+          "image": "2022/7/3/KC-IMAGE-2SKYLINE1111.jpg",
+          "insertImage": null
+        },
+        "id": 38,
+        "titleAr": "المؤتمر الوطني الإقليمي للنقل",
+        "titleEn": "National Regional Transportation Conference",
+        "descriptionAr": "مع استمرار جائحة COVID-19 العالمية ، فإن NADO متفائلة بحذر ومستعدة لإدارة هذا المؤتمر الشخصي في كانساس سيتي مع صحة وسلامة ورفاهية موظفينا والمشاركين في المؤتمر كأولوية قصوى لدينا. تلتزم NADO بتوفير بيئة آمنة ومنتجة ومرحبة للمؤتمر الوطني للنقل الإقليمي لعام 2022 القادم.",
+        "descriptionEn": "As the COVID-19 Global Pandemic continues, NADO is both cautiously optimistic and prepared to manage this in-person conference in Kansas City with the health, safety, and well-being of our staff and conference participants as our top priority. NADO is committed to providing a safe, productive, and welcoming environment for the upcoming 2022 National Regional Transportation Conference.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://conferenceindex.org/event/international-conference-on-road-rail-vehicles-and-safety-icrrvs-2022-june-copenhagen-dk-1",
+        "fileUrl": null,
+        "image": {
+          "id": 281,
+          "titleAr": "المؤتمر الدولي المعني بمركبات الطرق والسكك الحديدية والسلامة ",
+          "titleEn": "International Conference on Road-Rail Vehicles and Safety ",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 093219999999.jpg",
+          "insertImage": null
+        },
+        "id": 39,
+        "titleAr": "المؤتمر الدولي المعني بمركبات الطرق والسكك الحديدية والسلامة ",
+        "titleEn": "International Conference on Road-Rail Vehicles and Safety ",
+        "descriptionAr": "المؤتمر الدولي حول مركبات السكك الحديدية على الطرق والسلامة ICRRVS في 09-10 يونيو 2022 في كوبنهاغن ، الدنمارك",
+        "descriptionEn": "International Conference on Road-Rail Vehicles and Safety ICRRVS on June 09-10, 2022 in Copenhagen, Denmark",
+        "managerStatus": null
+      },
+      {
+        "url": "https://www.apta.com/conferences-events/transit-board-members-board-administrators-seminars/",
+        "fileUrl": null,
+        "image": {
+          "id": 282,
+          "titleAr": "التطوير المهني في حوكمة مجلس الإدارة وتطوير السياسات",
+          "titleEn": "professional development on board governance and policy development",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 094357282828.jpg",
+          "insertImage": null
+        },
+        "id": 40,
+        "titleAr": "التطوير المهني بشأن حوكمة مجلس الإدارة وتطوير السياسات لوكالات النقل العام. ",
+        "titleEn": "professional development on board governance and policy development",
+        "descriptionAr": "يجتمع أعضاء مجلس النقل ومديرو مجلس الإدارة لتبادل الأقران والتطوير المهني بشأن حوكمة مجلس الإدارة وتطوير السياسات لوكالات النقل العام. وستغطي الجلسات القضايا التشريعية الوطنية والإقليمية، والدعوة، وإعادة بناء الركاب، والمجتمعات الموجهة نحو العبور، وتطوير القوى العاملة، والسلامة والأمن، وسياسات الأسعار، والابتكار وإدارة التنقل، وكل ذلك بهدف تحقيق نتائج الإنصاف.",
+        "descriptionEn": "Transit board members and board administrators come together for peer exchange and professional development on board governance and policy development for public transportation agencies. Sessions will cover national and regional legislative issues, advocacy, rebuilding ridership, transit-oriented communities, workforce development, safety and security, fare policies, innovation and mobility management, all with a view to equity outcomes.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://www.apta.com/conferences-events/sustainability-operations-planning-and-scheduling-workshop/",
+        "fileUrl": null,
+        "image": {
+          "id": 283,
+          "titleAr": "ورشة عمل الاستدامة / تخطيط العمليات وجدولتها",
+          "titleEn": "Sustainability/Operations Planning and Scheduling Workshop",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 094736787878.jpg",
+          "insertImage": null
+        },
+        "id": 41,
+        "titleAr": "ورشة عمل الاستدامة / تخطيط العمليات وجدولتها",
+        "titleEn": "Sustainability/Operations Planning and Scheduling Workshop",
+        "descriptionAr": "تعلم تقنيات لتعزيز كفاءة الطاقة والمرونة وتكامل الخدمات في ورشة عمل الاستدامة / تخطيط العمليات وجدولتها لعام 2022",
+        "descriptionEn": "Learn techniques to enhance energy efficiency, resiliency, and service integration at the 2022 Sustainability / Operations Planning and Scheduling Workshop",
+        "managerStatus": null
+      },
+      {
+        "url": "https://www.apta.com/conferences-events/aptatech/",
+        "fileUrl": null,
+        "image": {
+          "id": 284,
+          "titleAr": "مؤتمر تكنولوجيا النقل",
+          "titleEn": "transportation technology conference",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 103254141414.jpg",
+          "insertImage": null
+        },
+        "id": 42,
+        "titleAr": " مؤتمر تكنولوجيا النقل مؤتمر APTAtech",
+        "titleEn": "transportation technology conference",
+        "descriptionAr": "من المقرر أن تقام APTAtech في الفترة من 14 إلى 17 أغسطس في دنفر ، كولورادو. وباعتبارها مؤتمر تكنولوجيا النقل البارز في APTA، تستكشف APTAtech كيف يمكن للجمهور استخدام التقنيات المبتكرة للتنقل بشكل أفضل في مجال النقل بما في ذلك التقنيات الناشئة في أنظمة دفع الأجرة، والمركبات المستقلة والخالية من الانبعاثات، والإنصاف، واستعداد الأمن السيبراني، وقدرة القوى العاملة، وخدمات البيانات المفتوحة في الوقت الفعلي، وتحديات الركاب.",
+        "descriptionEn": "APTAtech is scheduled for August 14 through 17 in Denver, CO. As APTA’s preeminent transportation technology conference, APTAtech explores how the public can use innovative technologies to better navigate transit including emerging technologies in fare payment systems, autonomous, and zero-emission vehicles, equity, cybersecurity readiness, workforce capacity, real-time open data services, and ridership challenges.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://watransit.com/publictransportationconference",
+        "fileUrl": null,
+        "image": {
+          "id": 302,
+          "titleAr": "المؤتمر السنوي السادس والأربعين للمواصلات العامة لولاية واشنطن",
+          "titleEn": "The 46th Annual Washington State Public Transportation Conference",
+          "isVideo": false,
+          "image": "2022/7/3/Screenshot 2022-06-15 105243272727.jpg",
+          "insertImage": null
+        },
+        "id": 43,
+        "titleAr": "المؤتمر السنوي السادس والأربعين للمواصلات العامة لولاية واشنطن",
+        "titleEn": "The 46th Annual Washington State Public Transportation Conference",
+        "descriptionAr": "مرحبًا بكم في المؤتمر السنوي السادس والأربعين للمواصلات العامة لولاية واشنطن ، ومعرض البائعين ، وولاية روديو. ستكون قد مرت ثلاث سنوات كاملة منذ آخر مرة اجتمعنا فيها شخصيًا في هذا الحدث متعدد الوسائط في شمال غرب المحيط الهادئ. نحن متحمسون للمشاركة في استضافة مؤتمر شراكات النقل العام بالولاية ، وهو مؤتمر بالشراكة مع APTA و CTAA و AASHTO. ستجمع شراكات الدولة بين رابطة الولاية وقسم قادة النقل من جميع أنحاء البلاد لتوسيع تجربة المؤتمر.",
+        "descriptionEn": "Welcome to the 46th Annual Washington State Public Transportation Conference, Vendor Expo, and State Roadeo. It will have been three full years since we last gathered in-person for this Pacific Northwest multimodal event. We are excited to co-host State Public Transportation Partnerships Conference, a conference in partnership with APTA, CTAA, and AASHTO. State Partnerships will bring together State Association and Dept. of Transportation leaders from across the country to expand the conference experience.",
+        "managerStatus": null
+      },
+      {
+        "url": "https://conferenceindex.org/event/international-conference-on-road-traffic-simulation-models-and-safety-icrtsms-2022-september-singapore-sg",
+        "fileUrl": null,
+        "image": {
+          "id": 286,
+          "titleAr": "المؤتمر الدولي حول نماذج محاكاة حركة المرور على الطرق والسلامة ",
+          "titleEn": "International Conference on Road Traffic Simulation Models and Safety",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 110244090909099.jpg",
+          "insertImage": null
+        },
+        "id": 44,
+        "titleAr": "المؤتمر الدولي حول نماذج محاكاة حركة المرور على الطرق والسلامة ",
+        "titleEn": "International Conference on Road Traffic Simulation Models and Safety",
+        "descriptionAr": "المؤتمر الدولي حول نماذج محاكاة حركة المرور على الطرق والسلامة ICRTSMS في 09-10 سبتمبر 2022 في سنغافورة ، سنغافورة",
+        "descriptionEn": "International Conference on Road Traffic Simulation Models and Safety ICRTSMS on September 09-10, 2022 in Singapore, Singapore",
+        "managerStatus": null
+      },
+      {
+        "url": "https://conferenceindex.org/event/international-conference-on-road-traffic-safety-management-icrtsm-2022-september-dubai-ae",
+        "fileUrl": null,
+        "image": {
+          "id": 287,
+          "titleAr": "المؤتمر الدولي المعني بإدارة السلامة المرورية على الطرق ICRTSM ",
+          "titleEn": "International Conference on Road Traffic Safety Management ICRTSM ",
+          "isVideo": false,
+          "image": "2022/6/15/Screenshot 2022-06-15 1106329292929.jpg",
+          "insertImage": null
+        },
+        "id": 45,
+        "titleAr": "المؤتمر الدولي المعني بإدارة السلامة المرورية على الطرق ICRTSM ",
+        "titleEn": "International Conference on Road Traffic Safety Management ICRTSM ",
+        "descriptionAr": "المؤتمر الدولي حول إدارة السلامة المرورية على الطرق ICRTSM في 29-30 سبتمبر 2022 في دبي ، الإمارات العربية المتحدة",
+        "descriptionEn": "International Conference on Road Traffic Safety Management ICRTSM on September 29-30, 2022 in Dubai, United Arab Emirates",
+        "managerStatus": null
+      }
+    ],
+    "count": 19
+  }
+}
