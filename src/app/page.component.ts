@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { LangTextDirective } from './lang-text.directive';
-import { isEnglish, langPath, t } from './lang';
+import { isEnglish, langLink, langPath, t } from './lang';
 
 type AnyRecord = Record<string, any>;
 @Component({
@@ -24,7 +24,7 @@ type AnyRecord = Record<string, any>;
                 <div class="hero-copy">
                   <span class="eyebrow" appT>آخر أخبار الجهاز</span>
                   <h1>{{x.titleAr}}</h1>
-                  <div class="actions"><a class="btn light" [routerLink]="['/news', x.id]" (click)="$event.stopPropagation()" appT>قراءة الخبر</a></div>
+                  <div class="actions"><a class="btn light" [routerLink]="langLinkArr(['/news', x.id])" (click)="$event.stopPropagation()" appT>قراءة الخبر</a></div>
                 </div>
               </div>
             </div>
@@ -48,7 +48,7 @@ type AnyRecord = Record<string, any>;
               <ng-container *ngTemplateOutlet="newsCard; context: {$implicit: x}"></ng-container>
             }
           </div>
-          <a class="all-news-link" routerLink="/news" appT>عرض كل الأخبار ←</a>
+          <a class="all-news-link" [routerLink]="langLink('/news')" appT>عرض كل الأخبار ←</a>
         </div>
       </section>
       <section class="authority-history-section">
@@ -65,28 +65,28 @@ type AnyRecord = Record<string, any>;
               <span class="history-date" appT>القانون رقم 73 لسنة 2019</span>
               <h3 appT>جهاز تنظيم النقل البري الداخلي والدولي</h3>
               <p appT>أنشئت جمهورية مصر العربية جهاز تنظيم النقل البري بموجب القانون رقم 73 لسنة 2019، ليكون جهة التنظيم والإشراف على خدمات النقل البري للركاب والبضائع داخل مصر وعلى المستوى الدولي، بما يضمن جودة الخدمة وسلامة المستخدمين وانسيابية حركة النقل والتجارة.</p>
-              <a class="btn" routerLink="/about" appT>المزيد عن الجهاز</a>
+              <a class="btn" [routerLink]="langLink('/about')" appT>المزيد عن الجهاز</a>
             </div>
           </div>
         </div>
       </section>
-      <section class="section"><div class="container split"><div><span class="kicker" appT>عن الجهاز</span><h2 appT>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" routerLink="/about" appT>المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong appT>نحو منظومة نقل أكثر كفاءة</strong><p appT>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
+      <section class="section"><div class="container split"><div><span class="kicker" appT>عن الجهاز</span><h2 appT>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" [routerLink]="langLink('/about')" appT>المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong appT>نحو منظومة نقل أكثر كفاءة</strong><p appT>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
       <section class="section alt"><div class="container">
         <div class="section-head"><span class="kicker" appT>خدمات الجهاز</span><h2 appT>خدمات النقل البري</h2></div>
         <div class="services-grid">
           <article class="service-panel">
             <div class="service-panel-head"><span class="card-icon">🚌</span><h3 appT>خدمات النقل البري للركاب</h3></div>
             <ul>
-              @for (s of passengerDetails; track s.title; let i = $index) { <li><a [routerLink]="['/passengers']" [fragment]="'s' + i">{{s.title}}</a></li> }
+              @for (s of passengerDetails; track s.title; let i = $index) { <li><a [routerLink]="langLinkArr(['/passengers'])" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
-            <a class="more" routerLink="/passengers" appT>جميع خدمات الركاب ←</a>
+            <a class="more" [routerLink]="langLink('/passengers')" appT>جميع خدمات الركاب ←</a>
           </article>
           <article class="service-panel">
             <div class="service-panel-head"><span class="card-icon">🚛</span><h3 appT>خدمات النقل البري للبضائع</h3></div>
             <ul>
-              @for (s of cargoDetails; track s.title; let i = $index) { <li><a [routerLink]="['/cargo']" [fragment]="'s' + i">{{s.title}}</a></li> }
+              @for (s of cargoDetails; track s.title; let i = $index) { <li><a [routerLink]="langLinkArr(['/cargo'])" [fragment]="'s' + i">{{s.title}}</a></li> }
             </ul>
-            <a class="more" routerLink="/cargo" appT>جميع خدمات البضائع ←</a>
+            <a class="more" [routerLink]="langLink('/cargo')" appT>جميع خدمات البضائع ←</a>
           </article>
         </div>
         <div class="service-access">
@@ -119,12 +119,12 @@ type AnyRecord = Record<string, any>;
                   <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                   <h3>{{x.titleAr}}</h3>
                   <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                  <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
+                  <a class="read-more-link" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
                 </div>
               </article>
             }
           </div>
-          <a class="all-news-link" routerLink="/achievements" appT>عرض جميع المشروعات والإنجازات ←</a>
+          <a class="all-news-link" [routerLink]="langLink('/achievements')" appT>عرض جميع المشروعات والإنجازات ←</a>
         </div>
       </section>
       <section class="section officials-section">
@@ -136,14 +136,14 @@ type AnyRecord = Record<string, any>;
               <h3 appT>معالي الفريق مهندس / كامل الوزير</h3>
               <span class="official-role" appT>وزير النقل</span>
               <p>{{ceoItems[0]?.descriptionAr | slice:0:260}}{{ceoItems[0]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
-              <a class="official-more" routerLink="/about" fragment="minister-speech" appT>قراءة المزيد ←</a>
+              <a class="official-more" [routerLink]="langLink('/about')" fragment="minister-speech" appT>قراءة المزيد ←</a>
             </article>
             <article class="official-card">
               <div class="official-photo"><img src="/images/ceo.jpg" alt="السيد المهندس ضياء الدين مصطفى يوسف"></div>
               <h3 appT>السيد المهندس / ضياء الدين مصطفى يوسف</h3>
               <span class="official-role" appT>الرئيس التنفيذي للجهاز</span>
               <p>{{ceoItems[1]?.descriptionAr | slice:0:260}}{{ceoItems[1]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
-              <a class="official-more" routerLink="/about" fragment="ceo-speech" appT>قراءة المزيد ←</a>
+              <a class="official-more" [routerLink]="langLink('/about')" fragment="ceo-speech" appT>قراءة المزيد ←</a>
             </article>
           </div>
         </div>
@@ -169,7 +169,7 @@ type AnyRecord = Record<string, any>;
             <span class="kicker" appT>المقترحات والشكاوى</span>
             <h2 appT>رأيك يهمنا</h2>
             <p appT>يمكنك إرسال مقترح أو شكوى إلى الجهاز مباشرة، أو تقديم شكوى عبر منظومة الشكاوى الحكومية الموحدة.</p>
-            <a class="btn" routerLink="/suggestions" appT>إرسال مقترح أو شكوى</a>
+            <a class="btn" [routerLink]="langLink('/suggestions')" appT>إرسال مقترح أو شكوى</a>
           </div>
           <div class="visual"><div><div class="visual-arrow">✉</div><strong appT>قناة مباشرة للتواصل</strong><p appT>مقترح · شكوى · استفسار</p></div></div>
         </div>
@@ -177,7 +177,7 @@ type AnyRecord = Record<string, any>;
     } @else if (page === 'news-detail') {
       <main class="container page-container">
         @if (selectedNews; as item) {
-          <div class="page-hero"><div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/news" appT>الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
+          <div class="page-hero"><div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / <a [routerLink]="langLink('/news')" appT>الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
           <article class="news-detail">
             @if (accountSetupVideo(item); as videoUrl) {
               <div class="news-detail-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
@@ -203,16 +203,16 @@ type AnyRecord = Record<string, any>;
               </div>
             }
           </article>
-          <a class="btn news-back" routerLink="/news" appT>العودة إلى الأخبار</a>
+          <a class="btn news-back" [routerLink]="langLink('/news')" appT>العودة إلى الأخبار</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title" appT>الخبر غير موجود</h1><a class="more" routerLink="/news" appT>العودة إلى الأخبار ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>الخبر غير موجود</h1><a class="more" [routerLink]="langLink('/news')" appT>العودة إلى الأخبار ←</a></div>
         }
       </main>
     } @else if (page === 'achievement-detail') {
       <main class="container page-container">
         @if (selectedAchievement; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/achievements" appT>الإنجازات والمشروعات</a></div>
+            <div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / <a [routerLink]="langLink('/achievements')" appT>الإنجازات والمشروعات</a></div>
             <h1 class="page-title">{{item.titleAr}}</h1>
           </div>
           <article class="news-detail">
@@ -226,16 +226,16 @@ type AnyRecord = Record<string, any>;
               }
             </div>
           </article>
-          <a class="btn news-back" routerLink="/achievements" appT>العودة إلى الإنجازات والمشروعات</a>
+          <a class="btn news-back" [routerLink]="langLink('/achievements')" appT>العودة إلى الإنجازات والمشروعات</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title" appT>العنصر غير موجود</h1><a class="more" routerLink="/achievements" appT>العودة إلى الإنجازات والمشروعات ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>العنصر غير موجود</h1><a class="more" [routerLink]="langLink('/achievements')" appT>العودة إلى الإنجازات والمشروعات ←</a></div>
         }
       </main>
     } @else if (page === 'event-detail') {
       <main class="container page-container">
         @if (selectedEvent; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/events" appT>الفعاليات</a></div>
+            <div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / <a [routerLink]="langLink('/events')" appT>الفعاليات</a></div>
             <h1 class="page-title">{{cleanText(item.titleAr)}}</h1>
           </div>
           <article class="news-detail">
@@ -251,14 +251,14 @@ type AnyRecord = Record<string, any>;
           @if (item.url) {
             <a class="btn news-back event-site" [href]="item.url" target="_blank" rel="noopener noreferrer" appT>الموقع المرتبط ↗</a>
           }
-          <a class="btn news-back" routerLink="/events" appT>العودة إلى الفعاليات</a>
+          <a class="btn news-back" [routerLink]="langLink('/events')" appT>العودة إلى الفعاليات</a>
         } @else {
-          <div class="page-hero"><h1 class="page-title" appT>الفعالية غير موجودة</h1><a class="more" routerLink="/events" appT>العودة إلى الفعاليات ←</a></div>
+          <div class="page-hero"><h1 class="page-title" appT>الفعالية غير موجودة</h1><a class="more" [routerLink]="langLink('/events')" appT>العودة إلى الفعاليات ←</a></div>
         }
       </main>
     } @else {
       <main class="container page-container">
-        <div class="page-hero"><div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / {{title}}</div><h1 class="page-title">{{title}}</h1><div class="muted">{{description}}</div></div>
+        <div class="page-hero"><div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / {{title}}</div><h1 class="page-title">{{title}}</h1><div class="muted">{{description}}</div></div>
         @switch (page) {
           @case ('about') {
             @if (introduction) { <article class="list-item"><h3>{{introduction.titleAr}}</h3><p class="content-text">{{introduction.descriptionAr}}</p></article> }
@@ -268,6 +268,7 @@ type AnyRecord = Record<string, any>;
           @case ('specializations') { <div class="list">@for (x of specialists; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('laws') {
             <p class="muted page-note" appT>الملفات أدناه هي نصوص التشريعات كما نُشرت في الجريدة الرسمية أو الوقائع المصرية، ومتاحة للتحميل بصيغة PDF. لكل ملف المصدر الذي رُوجع منه.</p>
+            @if (isEnglish()) { <p class="muted page-note">Each file is the Arabic text of the law as published, and the Arabic text is the authoritative version. The English titles and references above are a translation for the reader; where they differ, the Arabic original governs.</p> }
             <div class="laws-grid">
               @for (x of lawCards; track x.id) {
                 <article class="law-card" [id]="'law-' + x.id">
@@ -295,7 +296,7 @@ type AnyRecord = Record<string, any>;
             <h2 class="subheading" appT>خدمات نقل الركاب</h2>
             <div class="service-index-grid">
               @for (s of passengerDetails; track s.title; let i = $index) {
-                <a class="service-index-card" [routerLink]="['/passengers']" [fragment]="'s' + i">
+                <a class="service-index-card" [routerLink]="langLinkArr(['/passengers'])" [fragment]="'s' + i">
                   <span class="si-icon">🚌</span>
                   <span class="si-text"><b>{{s.title}}</b><small>{{s.summary}}</small></span>
                   <span class="si-go">←</span>
@@ -305,7 +306,7 @@ type AnyRecord = Record<string, any>;
             <h2 class="subheading" appT>خدمات نقل البضائع</h2>
             <div class="service-index-grid">
               @for (s of cargoDetails; track s.title; let i = $index) {
-                <a class="service-index-card" [routerLink]="['/cargo']" [fragment]="'s' + i">
+                <a class="service-index-card" [routerLink]="langLinkArr(['/cargo'])" [fragment]="'s' + i">
                   <span class="si-icon">🚛</span>
                   <span class="si-text"><b>{{s.title}}</b><small>{{s.summary}}</small></span>
                   <span class="si-go">←</span>
@@ -316,7 +317,7 @@ type AnyRecord = Record<string, any>;
           @case ('passengers') {
             <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل الركاب">
-              <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
+              <a class="quicknav-back" [routerLink]="langLink('/services')" appT>كل الخدمات</a>
               @for (s of passengerDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
               }
@@ -341,12 +342,12 @@ type AnyRecord = Record<string, any>;
                 </article>
               }
             </div>
-            <a class="btn news-back" routerLink="/services" appT>العودة إلى كل الخدمات</a>
+            <a class="btn news-back" [routerLink]="langLink('/services')" appT>العودة إلى كل الخدمات</a>
           }
           @case ('cargo') {
             <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل البضائع">
-              <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
+              <a class="quicknav-back" [routerLink]="langLink('/services')" appT>كل الخدمات</a>
               @for (s of cargoDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
               }
@@ -371,7 +372,7 @@ type AnyRecord = Record<string, any>;
                 </article>
               }
             </div>
-            <a class="btn news-back" routerLink="/services" appT>العودة إلى كل الخدمات</a>
+            <a class="btn news-back" [routerLink]="langLink('/services')" appT>العودة إلى كل الخدمات</a>
           }
           @case ('news') {
             <div class="news-filters">
@@ -411,7 +412,7 @@ type AnyRecord = Record<string, any>;
                     <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                     <h3>{{x.titleAr}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
+                    <a class="read-more-link" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
                   </div>
                 </article>
               } @empty {
@@ -427,7 +428,7 @@ type AnyRecord = Record<string, any>;
                   <div class="news-card-content">
                     <h3>{{cleanText(x.titleAr)}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="['/events', x.id]" appT>التفاصيل ←</a>
+                    <a class="read-more-link" [routerLink]="langLinkArr(['/events', x.id])" appT>التفاصيل ←</a>
                   </div>
                 </article>
               } @empty {
@@ -474,7 +475,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('tenders') { <h2 appT>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading" appT>المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || t('بيان مجلس الإدارة')}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || t('عضو مجلس الإدارة')}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b appT>العنوان</b><div>{{contact.address || t('غير متاح')}}</div></div><div class="contact-line"><b appT>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || t('غير متاح')}}</a></div></div><div class="contact-line"><b appT>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || t('غير متاح')}}</a></div></div></div><div><h2 appT>تواصل مع الجهاز</h2><p class="muted">{{t('لإرسال مقترح أو شكوى يمكنك استخدام')}} <a routerLink="/suggestions">{{t('صفحة المقترحات والشكاوى')}}</a>.</p></div></div> }
+          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b appT>العنوان</b><div>{{contact.address || t('غير متاح')}}</div></div><div class="contact-line"><b appT>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || t('غير متاح')}}</a></div></div><div class="contact-line"><b appT>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || t('غير متاح')}}</a></div></div></div><div><h2 appT>تواصل مع الجهاز</h2><p class="muted">{{t('لإرسال مقترح أو شكوى يمكنك استخدام')}} <a [routerLink]="langLink('/suggestions')">{{t('صفحة المقترحات والشكاوى')}}</a>.</p></div></div> }
           @case ('suggestions') {
             <div class="suggest-grid">
               <div class="suggest-form">
@@ -523,7 +524,7 @@ type AnyRecord = Record<string, any>;
           </div>
           <h3 [title]="item.titleAr">{{item.titleAr}}</h3>
           <p>{{newsExcerpt(item.descriptionAr)}}</p>
-          <a class="read-more-link" [routerLink]="['/news', item.id]" appT>قراءة المزيد ←</a>
+          <a class="read-more-link" [routerLink]="langLinkArr(['/news', item.id])" appT>قراءة المزيد ←</a>
         </div>
       </article>
     </ng-template>
@@ -559,6 +560,13 @@ export class PageComponent implements OnInit, OnDestroy {
   data: AnyRecord = {};
   contentData: AnyRecord = {};
   readonly t = t;
+  readonly isEnglish = isEnglish;
+  readonly langLink = langLink;
+  /** Array-style router commands, with the first segment carrying the current language. */
+  langLinkArr(commands: readonly unknown[]): unknown[] {
+    if (!commands.length) return [...commands];
+    return [langLink(String(commands[0])), ...commands.slice(1)];
+  }
   titles: Record<string,[string,string]> = {
     about:['عن الجهاز','المقدمة والرؤية والرسالة والأهداف'],
     structure:['الهيكل التنظيمي','بيانات مجلس الإدارة والهيكل المتاحة في التصدير'],

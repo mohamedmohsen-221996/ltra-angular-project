@@ -5,8 +5,51 @@
  */
 export type Lang = 'ar' | 'en';
 
+/** The language of a URL path: the English site lives under /en. */
+export function langFromUrl(url: string): Lang {
+  return /^\/en(\/|$)/.test(url || '') ? 'en' : 'ar';
+}
+
+let activeLang: Lang | null = null;
+
+type LangListener = (lang: Lang) => void;
+const listeners = new Set<LangListener>();
+
+/** Directives subscribe so text already on screen follows a language change, not only a fresh page load. */
+export function onLangChange(fn: LangListener): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+/** The router sets the active language on every navigation, so a page keeps it while the visitor moves around. */
+export function setLang(lang: Lang): void {
+  if (activeLang === lang) return;
+  activeLang = lang;
+  listeners.forEach(fn => fn(lang));
+}
+
 export function currentLang(): Lang {
-  return /^\/en(\/|$)/.test(typeof location !== 'undefined' ? location.pathname : '') ? 'en' : 'ar';
+  return activeLang ?? langFromUrl(typeof location !== 'undefined' ? location.pathname : '');
+}
+
+/** An internal path in the current language, so navigation never drops back to Arabic. */
+export function langLink(path: string): string {
+  if (!isEnglish() || !path || !path.startsWith('/')) return path;
+  return path === '/' ? '/en' : '/en' + path;
+}
+
+/** The same page in the other language, keeping the query and the fragment. */
+export function otherLangPathFrom(url: string): string {
+  const hashAt = url.indexOf('#');
+  const hash = hashAt >= 0 ? url.slice(hashAt) : '';
+  const beforeHash = hashAt >= 0 ? url.slice(0, hashAt) : url;
+  const queryAt = beforeHash.indexOf('?');
+  const query = queryAt >= 0 ? beforeHash.slice(queryAt) : '';
+  const path = queryAt >= 0 ? beforeHash.slice(0, queryAt) : beforeHash;
+  const english = /^\/en(\/|$)/.test(path);
+  const rest = path.replace(/^\/en(\/|$)/, '/');
+  const other = english ? rest : (rest === '/' ? '/en' : '/en' + rest);
+  return other + query + hash;
 }
 
 export function isEnglish(): boolean {
@@ -28,9 +71,8 @@ export function langPath(path: string): string {
 
 /** The same page in the other language. */
 export function otherLangPath(): string {
-  const path = typeof location !== 'undefined' ? location.pathname : '/';
-  const rest = path.replace(/^\/en(\/|$)/, '/');
-  return isEnglish() ? rest : (rest === '/' ? '/en' : '/en' + rest);
+  const path = typeof location !== 'undefined' ? location.pathname + location.search + location.hash : '/';
+  return otherLangPathFrom(path);
 }
 
 export const EN: Record<string, string> = {

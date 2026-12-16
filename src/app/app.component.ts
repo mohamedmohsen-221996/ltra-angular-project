@@ -1,10 +1,10 @@
 import { Component, NgZone } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { answerGuidance, answerHelp, guidanceOverview, type ChatAnswer, type ChatLink, type ChatStep, type HelpContent, type HelpSite } from './help-search';
 import { LangTextDirective } from './lang-text.directive';
-import { isEnglish, langPath, otherLangPath, t } from './lang';
+import { isEnglish, langFromUrl, langLink, otherLangPathFrom, setLang, t } from './lang';
 import { setHelpLanguage } from './help-search';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
@@ -24,7 +24,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
             <img src="/images/mot-logo.png" alt="وزارة النقل">
           </a>
         </div>
-        <a class="brand authority-brand" routerLink="/" aria-label="الرئيسية">
+        <a class="brand authority-brand" [routerLink]="langLink('/')" aria-label="الرئيسية">
           <img src="/images/ltra-logo.png" alt="جهاز تنظيم النقل البري الداخلي والدولي">
         </a>
       </div>
@@ -34,7 +34,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <button class="nav-toggle" type="button" aria-label="فتح القائمة" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
-            <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{t(item.label)}}</a>
+            <a [routerLink]="langLink(item.path)" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{t(item.label)}}</a>
             @if (item.path === '/services') {
               <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)" appT>المنصة الإلكترونية</a>
             }
@@ -47,7 +47,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
     <footer class="footer">
       <div class="container footer-grid">
         <div><h3 appT>جهاز تنظيم النقل البري الداخلي والدولي</h3><p appT>وزارة النقل · جمهورية مصر العربية</p><p>{{contactAddress}}</p></div>
-        <div><h4 appT>روابط سريعة</h4>@for (item of footerLinks; track item.path) { <a [routerLink]="item.path">{{t(item.label)}}</a> }</div>
+        <div><h4 appT>روابط سريعة</h4>@for (item of footerLinks; track item.path) { <a [routerLink]="langLink(item.path)">{{t(item.label)}}</a> }</div>
         <div><h4 appT>بيانات التواصل</h4><a [href]="'mailto:' + contactEmail">{{contactEmail}}</a><a [href]="'tel:' + contactPhone">{{contactPhone}}</a></div>
       </div>
       <div class="footer-bottom" appT>© جهاز تنظيم النقل البري الداخلي والدولي</div>
@@ -80,7 +80,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
                 <ol class="chat-steps">
                   @for (s of m.steps; track $index) {
                     <li>
-                      @if (s.router) { <a class="chat-step-link" [routerLink]="s.router" [fragment]="s.fragment || undefined" (click)="closeChatLink(s)">{{s.title}}</a> }
+                      @if (s.router) { <a class="chat-step-link" [routerLink]="langLink(s.router)" [fragment]="s.fragment || undefined" (click)="closeChatLink(s)">{{s.title}}</a> }
                       @else { <span class="chat-step-link">{{s.title}}</span> }
                       @if (s.group) { <small>{{s.group}}</small> }
                       <span class="chat-step-why">{{s.why}}</span>
@@ -97,7 +97,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
                 <div class="chat-links">
                   @for (l of m.links; track l.label) {
                     @if (l.heading) { <span class="chat-chip-heading">{{l.heading}}</span> }
-                    @else if (l.router) { <a [routerLink]="l.router" [fragment]="l.fragment || undefined" (click)="closeChatLink(l)">{{l.label}}</a> }
+                    @else if (l.router) { <a [routerLink]="langLink(l.router)" [fragment]="l.fragment || undefined" (click)="closeChatLink(l)">{{l.label}}</a> }
                     @else if (l.ask) { <button type="button" class="chat-chip" (click)="askGuidance(l.ask)">{{l.label}}</button> }
                     @else { <a [href]="l.href">{{l.label}}</a> }
                   }
@@ -144,9 +144,11 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
 })
 export class AppComponent {
   readonly t = t;
-  readonly langHref = otherLangPath();
-  readonly langText = isEnglish() ? 'ع' : 'EN';
-  readonly langLabel = isEnglish() ? 'النسخة العربية' : 'English version';
+  /** The same page in the other language, following the router so the switch never drops the visitor on the home page. */
+  get langHref(): string { return otherLangPathFrom(this.router.url || '/'); }
+  get langText(): string { return isEnglish() ? 'ع' : 'EN'; }
+  get langLabel(): string { return isEnglish() ? 'النسخة العربية' : 'English version'; }
+  readonly langLink = langLink;
   menuOpen = false;
   contactAddress = '';
   contactEmail = '';
@@ -187,6 +189,15 @@ export class AppComponent {
     {path:'/contact',label:'تواصل معنا'}
   ];
   /** The mobile menu is a sheet under the header; anchor it to wherever the header currently is. */
+  /** Page language, direction, title and assistant language, applied on every navigation. */
+  private applyLanguage(): void {
+    const english = isEnglish();
+    document.documentElement.lang = english ? 'en' : 'ar';
+    document.documentElement.dir = english ? 'ltr' : 'rtl';
+    setHelpLanguage(english);
+    document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
+  }
+
   toggleMenu(): void {
     if (this.menuOpen) { this.closeMenu(); return; }
     this.menuOpen = true;
@@ -221,10 +232,14 @@ export class AppComponent {
     this.closeMenu();
   }
   constructor(private router: Router, private zone: NgZone) {
-    document.documentElement.lang = isEnglish() ? 'en' : 'ar';
-    document.documentElement.dir = isEnglish() ? 'ltr' : 'rtl';
-    setHelpLanguage(isEnglish());
-    document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
+    // The browser URL is the source of truth on a fresh load; the router may still report '/' at this point.
+    setLang(langFromUrl(typeof location !== 'undefined' ? location.pathname : '/'));
+    this.applyLanguage();
+    // The language follows every navigation, so an English page never falls back to Arabic content.
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) setLang(langFromUrl(event.url));
+      else if (event instanceof NavigationEnd) this.applyLanguage();
+    });
     const read = (path: string) => fetch(path).then(r => {
       if (!r.ok) throw new Error('Site data unavailable');
       return r.json();
