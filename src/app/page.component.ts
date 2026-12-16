@@ -116,7 +116,7 @@ type AnyRecord = Record<string, any>;
               <article class="project-card">
                 @if (recordImage(x); as image) { <img [src]="image" [alt]="x.titleAr" (error)="useImageFallback($event)"> }
                 <div>
-                  <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
+                  <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                   <h3>{{x.titleAr}}</h3>
                   <p>{{newsExcerpt(x.descriptionAr)}}</p>
                   <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
@@ -199,7 +199,7 @@ type AnyRecord = Record<string, any>;
             @if (item.dateLabel || item.sourceUrl) {
               <div class="news-meta">
                 @if (item.dateLabel) { <span class="news-date">{{item.dateLabel}}</span> }
-                @if (item.sourceUrl) { <a class="news-source" [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر: {{item.sourceLabel}} ↗</a> }
+                @if (item.sourceUrl) { <a class="news-source" [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('المصدر')}}: {{item.sourceLabel}} ↗</a> }
               </div>
             }
           </article>
@@ -220,7 +220,7 @@ type AnyRecord = Record<string, any>;
               <div class="news-detail-media"><img [src]="image" [alt]="item.titleAr" (error)="useImageFallback($event)"></div>
             }
             <div class="news-detail-content">
-              <span class="project-type">{{selectedAchievementKind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
+              <span class="project-type">{{t(selectedAchievementKind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
               @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
                 @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
               }
@@ -314,7 +314,7 @@ type AnyRecord = Record<string, any>;
             </div>
           }
           @case ('passengers') {
-            <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
+            <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل الركاب">
               <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
               @for (s of passengerDetails; track s.title; let i = $index) {
@@ -337,14 +337,14 @@ type AnyRecord = Record<string, any>;
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
                     @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
                   }
-                  <p class="service-basis">الأساس: {{s.basis}}</p>
+                  <p class="service-basis">{{t('الأساس')}}: {{s.basis}}</p>
                 </article>
               }
             </div>
             <a class="btn news-back" routerLink="/services" appT>العودة إلى كل الخدمات</a>
           }
           @case ('cargo') {
-            <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
+            <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل البضائع">
               <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
               @for (s of cargoDetails; track s.title; let i = $index) {
@@ -367,7 +367,7 @@ type AnyRecord = Record<string, any>;
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
                     @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
                   }
-                  <p class="service-basis">الأساس: {{s.basis}}</p>
+                  <p class="service-basis">{{t('الأساس')}}: {{s.basis}}</p>
                 </article>
               }
             </div>
@@ -385,7 +385,7 @@ type AnyRecord = Record<string, any>;
               }
             </div>
             @if (filteredNews.length > 0) {
-              <div class="news-results" aria-live="polite">عرض {{newsPageStart}}–{{newsPageEnd}} من {{filteredNews.length}} خبر</div>
+              <div class="news-results" aria-live="polite">{{t('عرض')}} {{newsPageStart}}–{{newsPageEnd}} {{t('من')}} {{filteredNews.length}} {{t('خبر')}}</div>
             }
             @if (newsPageCount > 1) {
               <nav class="news-pagination" aria-label="صفحات الأخبار">
@@ -408,7 +408,7 @@ type AnyRecord = Record<string, any>;
                     <div class="news-media"><img [src]="image" [alt]="x.titleAr" (error)="useImageFallback($event)"></div>
                   }
                   <div class="news-card-content">
-                    <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
+                    <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                     <h3>{{x.titleAr}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
                     <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
@@ -446,7 +446,7 @@ type AnyRecord = Record<string, any>;
                   <p class="law-ref">{{b.note}}</p>
                   @if (b.link) {
                     <a class="btn law-download" [href]="b.link" target="_blank" rel="noopener noreferrer" appT>فتح الكتاب (نسخة مصورة)</a>
-                    @if (b.source) { <a class="law-source" [href]="b.link" target="_blank" rel="noopener noreferrer">المصدر: {{b.source}} ↗</a> }
+                    @if (b.source) { <a class="law-source" [href]="b.link" target="_blank" rel="noopener noreferrer">{{t('المصدر')}}: {{b.source}} ↗</a> }
                   } @else {
                     <span class="pending-badge" appT>لا يوجد رابط تحميل</span>
                   }
@@ -464,7 +464,7 @@ type AnyRecord = Record<string, any>;
                   <div class="gallery-media"><img [src]="g.src" [alt]="g.caption" loading="lazy" (error)="useImageFallback($event)"></div>
                   <figcaption>
                     <p class="gallery-caption">{{g.caption}}</p>
-                    @if (g.sourceUrl) { <a class="gallery-source" [href]="g.sourceUrl" target="_blank" rel="noopener noreferrer">المصدر: {{g.sourceLabel}} ↗</a> }
+                    @if (g.sourceUrl) { <a class="gallery-source" [href]="g.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('المصدر')}}: {{g.sourceLabel}} ↗</a> }
                   </figcaption>
                 </figure>
               } @empty {
@@ -473,8 +473,8 @@ type AnyRecord = Record<string, any>;
             </div>
           }
           @case ('tenders') { <h2 appT>المناقصات النشطة</h2><div class="list">@for (x of activeTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لا توجد مناقصات نشطة في الاستجابة المسجلة.</p> }</div><h2 class="subheading" appT>المناقصات المنتهية</h2><div class="list">@for (x of finishedTenders; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'بيان مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || 'عضو مجلس الإدارة'}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
-          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b appT>العنوان</b><div>{{contact.address || 'غير متاح'}}</div></div><div class="contact-line"><b appT>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || 'غير متاح'}}</a></div></div><div class="contact-line"><b appT>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || 'غير متاح'}}</a></div></div></div><div><h2 appT>تواصل مع الجهاز</h2><p class="muted" appT>لإرسال مقترح أو شكوى يمكنك استخدام <a routerLink="/suggestions" appT>صفحة المقترحات والشكاوى</a>.</p></div></div> }
+          @case ('structure') { <div class="list">@for (x of boardItems; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || t('بيان مجلس الإدارة')}}</h3><p>{{x.descriptionAr}}</p></article> } @empty { <p class="muted" appT>لم تتضمن الاستجابة المسجلة تفاصيل قابلة للعرض عن الهيكل التنظيمي.</p> } @for (x of boardMembers; track $index) { <article class="list-item"><h3>{{x.titleAr || x.nameAr || t('عضو مجلس الإدارة')}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
+          @case ('contact') { <div class="split"><div class="contact-box"><div class="contact-line"><b appT>العنوان</b><div>{{contact.address || t('غير متاح')}}</div></div><div class="contact-line"><b appT>البريد الإلكتروني</b><div><a [href]="'mailto:' + contact.email">{{contact.email || t('غير متاح')}}</a></div></div><div class="contact-line"><b appT>الهاتف</b><div><a [href]="'tel:' + contact.phone">{{contact.phone || t('غير متاح')}}</a></div></div></div><div><h2 appT>تواصل مع الجهاز</h2><p class="muted">{{t('لإرسال مقترح أو شكوى يمكنك استخدام')}} <a routerLink="/suggestions">{{t('صفحة المقترحات والشكاوى')}}</a>.</p></div></div> }
           @case ('suggestions') {
             <div class="suggest-grid">
               <div class="suggest-form">
@@ -510,7 +510,7 @@ type AnyRecord = Record<string, any>;
         <img src="/images/news/account-setup-video.jpg" alt="" width="800" height="450">
         <span class="news-video-play" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
-          شاهد الفيديو ↗
+          {{t('شاهد الفيديو')}} ↗
         </span>
       </a>
     </ng-template>

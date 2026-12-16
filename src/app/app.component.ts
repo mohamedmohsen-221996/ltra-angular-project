@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { answerGuidance, answerHelp, guidanceOverview, type ChatAnswer, type ChatLink, type ChatStep, type HelpContent, type HelpSite } from './help-search';
 import { LangTextDirective } from './lang-text.directive';
 import { isEnglish, langPath, otherLangPath, t } from './lang';
+import { setHelpLanguage } from './help-search';
 import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type BrowserRecognition } from './help-voice';
 
 @Component({
@@ -104,7 +105,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               }
               @if (m.from === 'bot' && $last && chips.length && !(m.links && m.links.length)) {
                 <div class="chat-links">
-                  <button type="button" class="chat-chip" aria-expanded="{{chipsOpen}}" aria-controls="chatSituationPicker" (click)="toggleChips()">{{chipsOpen ? 'إغلاق قائمة الحالات' : 'اختيار حالة تانية'}}</button>
+                  <button type="button" class="chat-chip" aria-expanded="{{chipsOpen}}" aria-controls="chatSituationPicker" (click)="toggleChips()">{{chipsOpen ? t('إغلاق قائمة الحالات') : t('اختيار حالة تانية')}}</button>
                 </div>
               }
             </div>
@@ -126,7 +127,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         }
         @if (voiceStatus) { <p class="chat-voice-status" id="chatVoiceStatus" role="status" [class.error]="voiceError">{{voiceStatus}}</p> }
         <form class="chat-input" (submit)="sendChat($event)">
-          <input type="text" maxlength="500" name="chatInput" [(ngModel)]="chatInput" placeholder="اكتب سؤالك..." aria-label="اكتب سؤالك">
+          <input type="text" maxlength="500" name="chatInput" [(ngModel)]="chatInput" [attr.placeholder]="t('اكتب سؤالك...')" [attr.aria-label]="t('اكتب سؤالك')">
           @if (voiceSupported) {
             <button type="button" class="chat-mic" [class.listening]="voiceListening" [attr.aria-pressed]="voiceListening" [attr.aria-label]="voiceListening ? 'إيقاف الاستماع' : 'الإدخال بالميكروفون'" [attr.title]="voiceListening ? 'إيقاف الاستماع' : 'تحدث بالعربية المصرية'" [disabled]="voiceStopping" (click)="toggleVoice()">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -135,7 +136,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               </svg>
             </button>
           }
-          <button type="submit" [disabled]="chatLoading" aria-label="إرسال السؤال" appT>إرسال</button>
+          <button type="submit" [disabled]="chatLoading" [attr.aria-label]="t('إرسال السؤال')">{{t('إرسال')}}</button>
         </form>
       </section>
     }
@@ -222,6 +223,8 @@ export class AppComponent {
   constructor(private router: Router, private zone: NgZone) {
     document.documentElement.lang = isEnglish() ? 'en' : 'ar';
     document.documentElement.dir = isEnglish() ? 'ltr' : 'rtl';
+    setHelpLanguage(isEnglish());
+    document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
     const read = (path: string) => fetch(path).then(r => {
       if (!r.ok) throw new Error('Site data unavailable');
       return r.json();
@@ -272,10 +275,10 @@ export class AppComponent {
     this.chatMessages.push(overview
       ? {
         from: 'bot',
-        text: 'اكتب حالتك بكلامك العادي، أو اختار أقرب حالة من اللي تحت. هقولك الخدمة المناسبة والخطوات بالترتيب.',
-        links: overview.links
+        text: this.t('اكتب حالتك بكلامك العادي، أو اختار أقرب حالة من اللي تحت. هقولك الخدمة المناسبة والخطوات بالترتيب.'),
+        links: this.localizeLinks(overview.links)
       }
-      : { from: 'bot', text: 'أهلاً بك في مساعد الخدمات. جارٍ تحميل بيانات الموقع…' });
+      : { from: 'bot', text: this.t('أهلاً بك في مساعد الخدمات. جارٍ تحميل بيانات الموقع…') });
     this.greeted = true;
   }
 
@@ -378,17 +381,31 @@ export class AppComponent {
     if (!question || this.chatLoading) return;
     this.chatInput = '';
     const answer: ChatAnswer = this.chatDataAvailable ? answerHelp(question, this.helpContent, this.helpSite, this.chatContext) : {
-      text: 'تعذّر تحميل بيانات الموقع الآن. يمكنك فتح صفحة الخدمات أو التواصل مع الجهاز.',
+      text: this.t('تعذّر تحميل بيانات الموقع الآن. يمكنك فتح صفحة الخدمات أو التواصل مع الجهاز.'),
       links: [{ label: 'الخدمات', router: '/services' }, { label: 'تواصل مع الجهاز', router: '/contact' }]
     };
     this.addChatAnswer(question, answer);
+  }
+
+  /** Chat link labels are Arabic by default; on /en they are translated where a translation exists. */
+  private localizeLinks(links?: ChatLink[]): ChatLink[] | undefined {
+    if (!links || !isEnglish()) return links;
+    return links.map(l => ({ ...l, label: this.linkLabel(l.label) }));
+  }
+
+  private linkLabel(label: string): string {
+    const direct = this.t(label);
+    if (direct !== label) return direct;
+    if (label.startsWith('اتصال: ')) return 'Call: ' + label.slice('اتصال: '.length);
+    if (label.startsWith('بريد: ')) return 'Email: ' + label.slice('بريد: '.length);
+    return label;
   }
 
   private addChatAnswer(question: string, answer: ChatAnswer): void {
     this.cancelVoice();
     this.chatMessages.push({ from: 'user', text: question });
     this.chatContext = answer.nextService;
-    this.chatMessages.push({ from: 'bot', text: answer.text, links: answer.links, steps: answer.steps, outro: answer.outro, legal: answer.legal });
+    this.chatMessages.push({ from: 'bot', text: answer.text, links: this.localizeLinks(answer.links), steps: answer.steps, outro: answer.outro, legal: answer.legal });
     setTimeout(() => {
       const body = document.querySelector('.chat-body');
       const last = body?.querySelector('.chat-msg.me:nth-last-child(2)');
