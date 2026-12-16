@@ -117,7 +117,9 @@ for (const situation of situations) {
   assert.deepEqual(answer.links, [], situation.id);
   assert.ok(!answer.text.includes('الأساس المنشور'), situation.id);
   assert.ok(!answer.text.includes(content.lawGuidance.note), situation.id);
-  assert.equal(answer.outro ?? undefined, situation.extra ?? undefined, situation.id);
+  if (situation.extra) assert.ok((answer.outro ?? '').includes(situation.extra), situation.id);
+  if (situation.questions?.length) assert.ok((answer.outro ?? '').includes('أسئلة توضيحية'), situation.id);
+  if (situation.fees?.length) assert.ok((answer.outro ?? '').includes(situation.fees[0]), situation.id);
   for (const step of situation.steps ?? []) assert.ok(answer.legal.includes(record(step.service).basis), situation.id);
   assert.ok(answer.legal.includes(content.lawGuidance.note), situation.id);
   for (const id of situation.lawIds ?? []) {
@@ -125,6 +127,30 @@ for (const situation of situations) {
     assert.ok(answer.legal.includes(law.title), situation.id);
   }
 }
+// Every situation carries the clarifying questions the bot asks before it settles on an answer.
+for (const situation of situations) assert.ok((situation.questions ?? []).length >= 2, 'no clarifying questions: ' + situation.id);
+
+// Real-world phrasings of the added cases still land on the right situation.
+const phrasings = [
+  ['طلع لي محضر مخالفه واتغرمت', 'violation-notice'],
+  ['مفتشين الجهاز عايزين يشوفوا حسابات الشركه', 'inspection-visit'],
+  ['الرخصه انتهت ومجدتهاش', 'expired-license'],
+  ['بعت الشاحنه بتاعتي وعايز انقل الملكيه', 'transfer-vehicle-ownership'],
+  ['عايز ألغي الترخيص', 'cancel-operating-license'],
+  ['غيّرت عنوان الشركة', 'company-data-change'],
+  ['عايز اغير سواق العربيه', 'change-driver'],
+  ['الجهاز رفض طلبي', 'rejected-request'],
+  ['عايز اعرف تعريفه الاجره', 'fare-tariff'],
+  ['عندي عربيه وعايز اأجرها لشركه', 'lease-vehicle-to-carrier'],
+  ['مقابل الاشراف على الخط كام', 'line-supervision-fee'],
+  ['الجهاز طلب مني استكمال مستندات الطلب', 'complete-missing-documents'],
+  ['وصلني انذار بوقف الترخيص', 'suspend-or-cancel-notice']
+];
+for (const [question, expected] of phrasings) {
+  const matched = matchGuidance(question, content);
+  assert.equal(matched && matched.id, expected, question);
+}
+
 assert.equal(answerGuidance('nope', content), undefined);
 
 // Free-text descriptions in the user's own words route to the right situation.

@@ -14,6 +14,8 @@ export type GuidanceStep = { service: string; because: string };
 export type GuidanceSituation = {
   id: string; ask: string; keywords: string[]; group?: string; text?: string;
   steps?: GuidanceStep[]; extra?: string; lawIds?: number[];
+  questions?: string[]; data?: string[]; documents?: string[]; fees?: string[];
+  alternatives?: { when: string; then: string }[];
 };
 export type Guidance = { intro?: string; note?: string; groups?: string[]; situations?: GuidanceSituation[] };
 export type HelpContent = {
@@ -156,10 +158,27 @@ function guidanceAnswerFor(situation: GuidanceSituation, content: HelpContent): 
   if (laws.length) legal.push('القوانين المنشورة على الموقع:\n' + items(laws.map(l => [l.instrument ?? l.title, l.title, l.reference].filter(Boolean).join(' — '))));
   if (content.lawGuidance?.note) legal.push(content.lawGuidance.note);
 
+  const details: string[] = [];
+  if (situation.extra) details.push(situation.extra);
+  if (situation.questions?.length) details.push('أسئلة توضيحية:\n' + items(situation.questions));
+  if (situation.alternatives?.length) {
+    details.push('مسارات بديلة:\n' + items(situation.alternatives.map(a => a.when + ' ← ' + a.then)));
+  }
+  const documents = situation.documents?.length ? situation.documents : (resolved[0]?.entry?.requirements ?? []);
+  if (documents.length) details.push('المستندات والاشتراطات:\n' + items(documents));
+  if (situation.data?.length) details.push('البيانات المطلوبة:\n' + items(situation.data));
+  const feeLines = situation.fees?.length ? situation.fees
+    : resolved.flatMap(({ entry }) => {
+      const options = (entry?.fees ?? []).map(f => f.label + ': ' + f.amount);
+      return options.length ? [(entry as Entry).title + ' — ' + options.join(' · ')] : [];
+    });
+  if (feeLines.length) details.push('الرسوم المنشورة:\n' + items(feeLines));
+  else if (resolved.length) details.push('الرسوم: غير مذكورة في بيانات الخدمة على الموقع.');
+
   return {
     text: lines.join('\n\n'),
     steps,
-    outro: situation.extra,
+    outro: details.join('\n\n'),
     legal: legal.join('\n\n'),
     links: []
   };
