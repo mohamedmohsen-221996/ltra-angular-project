@@ -70,7 +70,7 @@ type AnyRecord = Record<string, any>;
           </div>
         </div>
       </section>
-      <section class="section"><div class="container split"><div><span class="kicker">عن الجهاز</span><h2 appT>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" routerLink="/about">المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong appT>نحو منظومة نقل أكثر كفاءة</strong><p appT>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
+      <section class="section"><div class="container split"><div><span class="kicker" appT>عن الجهاز</span><h2 appT>تنظيم وتطوير منظومة النقل البري</h2><p class="content-text">{{introText | slice:0:900}}</p><a class="btn" routerLink="/about" appT>المزيد عن الجهاز</a></div><div class="visual"><div><div class="visual-arrow">↗</div><strong appT>نحو منظومة نقل أكثر كفاءة</strong><p appT>تنظيم · تطوير · سلامة · استدامة</p></div></div></div></section>
       <section class="section alt"><div class="container">
         <div class="section-head"><span class="kicker" appT>خدمات الجهاز</span><h2 appT>خدمات النقل البري</h2></div>
         <div class="services-grid">
@@ -136,14 +136,14 @@ type AnyRecord = Record<string, any>;
               <h3 appT>معالي الفريق مهندس / كامل الوزير</h3>
               <span class="official-role" appT>وزير النقل</span>
               <p>{{ceoItems[0]?.descriptionAr | slice:0:260}}{{ceoItems[0]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
-              <a class="official-more" routerLink="/about" fragment="minister-speech">قراءة المزيد ←</a>
+              <a class="official-more" routerLink="/about" fragment="minister-speech" appT>قراءة المزيد ←</a>
             </article>
             <article class="official-card">
               <div class="official-photo"><img src="/images/ceo.jpg" alt="السيد المهندس ضياء الدين مصطفى يوسف"></div>
               <h3 appT>السيد المهندس / ضياء الدين مصطفى يوسف</h3>
               <span class="official-role" appT>الرئيس التنفيذي للجهاز</span>
               <p>{{ceoItems[1]?.descriptionAr | slice:0:260}}{{ceoItems[1]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
-              <a class="official-more" routerLink="/about" fragment="ceo-speech">قراءة المزيد ←</a>
+              <a class="official-more" routerLink="/about" fragment="ceo-speech" appT>قراءة المزيد ←</a>
             </article>
           </div>
         </div>
@@ -212,7 +212,7 @@ type AnyRecord = Record<string, any>;
       <main class="container page-container">
         @if (selectedAchievement; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/achievements" appT>الإنجازات والمشروعات</a></div>
+            <div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/achievements" appT>الإنجازات والمشروعات</a></div>
             <h1 class="page-title">{{item.titleAr}}</h1>
           </div>
           <article class="news-detail">
@@ -235,7 +235,7 @@ type AnyRecord = Record<string, any>;
       <main class="container page-container">
         @if (selectedEvent; as item) {
           <div class="page-hero">
-            <div class="breadcrumb"><a routerLink="/">الرئيسية</a> / <a routerLink="/events" appT>الفعاليات</a></div>
+            <div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / <a routerLink="/events" appT>الفعاليات</a></div>
             <h1 class="page-title">{{cleanText(item.titleAr)}}</h1>
           </div>
           <article class="news-detail">
@@ -258,12 +258,12 @@ type AnyRecord = Record<string, any>;
       </main>
     } @else {
       <main class="container page-container">
-        <div class="page-hero"><div class="breadcrumb"><a routerLink="/">الرئيسية</a> / {{title}}</div><h1 class="page-title">{{title}}</h1><div class="muted">{{description}}</div></div>
+        <div class="page-hero"><div class="breadcrumb"><a routerLink="/" appT>الرئيسية</a> / {{title}}</div><h1 class="page-title">{{title}}</h1><div class="muted">{{description}}</div></div>
         @switch (page) {
           @case ('about') {
             @if (introduction) { <article class="list-item"><h3>{{introduction.titleAr}}</h3><p class="content-text">{{introduction.descriptionAr}}</p></article> }
             <div class="grid section-gap">@for (x of aboutItems; track $index) { <article class="card"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div>
-            <section class="section"><h2>كلمات المسؤولين</h2><div class="list">@for (x of ceoItems; track $index) { <article class="list-item" [id]="$index === 0 ? 'minister-speech' : 'ceo-speech'"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div></section>
+            <section class="section"><h2 appT>كلمات المسؤولين</h2><div class="list">@for (x of ceoItems; track $index) { <article class="list-item" [id]="$index === 0 ? 'minister-speech' : 'ceo-speech'"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div></section>
           }
           @case ('specializations') { <div class="list">@for (x of specialists; track $index) { <article class="list-item"><h3>{{x.titleAr}}</h3><p>{{x.descriptionAr}}</p></article> }</div> }
           @case ('laws') {
@@ -332,7 +332,7 @@ type AnyRecord = Record<string, any>;
                   }
                   <h4 appT>المقابل المالي</h4>
                   @if (s.feePending) {
-                    <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
+                    <p class="pending-line"><b appT>قيد التحديث</b> — {{s.feeNote}}</p>
                   } @else {
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
                     @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
@@ -346,7 +346,7 @@ type AnyRecord = Record<string, any>;
           @case ('cargo') {
             <p class="muted page-note">الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021). {{feeSourceText}}</p>
             <nav class="service-quicknav" aria-label="خدمات نقل البضائع">
-              <a class="quicknav-back" routerLink="/services">كل الخدمات</a>
+              <a class="quicknav-back" routerLink="/services" appT>كل الخدمات</a>
               @for (s of cargoDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
               }
@@ -357,12 +357,12 @@ type AnyRecord = Record<string, any>;
                   <h3>{{s.title}}</h3>
                   <p class="service-summary">{{s.summary}}</p>
                   @if (s.requirements?.length) {
-                    <h4>المستندات والاشتراطات</h4>
+                    <h4 appT>المستندات والاشتراطات</h4>
                     <ul class="req-list">@for (r of s.requirements; track $index) { <li>{{r}}</li> }</ul>
                   }
-                  <h4>المقابل المالي</h4>
+                  <h4 appT>المقابل المالي</h4>
                   @if (s.feePending) {
-                    <p class="pending-line"><b>قيد التحديث</b> — {{s.feeNote}}</p>
+                    <p class="pending-line"><b appT>قيد التحديث</b> — {{s.feeNote}}</p>
                   } @else {
                     <ul class="fee-list">@for (f of s.fees; track $index) { <li><span>{{f.label}}</span><b>{{f.amount}}</b></li> }</ul>
                     @if (s.feeNote) { <p class="fee-note">{{s.feeNote}}</p> }
@@ -371,7 +371,7 @@ type AnyRecord = Record<string, any>;
                 </article>
               }
             </div>
-            <a class="btn news-back" routerLink="/services">العودة إلى كل الخدمات</a>
+            <a class="btn news-back" routerLink="/services" appT>العودة إلى كل الخدمات</a>
           }
           @case ('news') {
             <div class="news-filters">
@@ -411,7 +411,7 @@ type AnyRecord = Record<string, any>;
                     <span class="project-type">{{x.kind === 'project' ? 'مشروع' : 'إنجاز'}}</span>
                     <h3>{{x.titleAr}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]">قراءة المزيد ←</a>
+                    <a class="read-more-link" [routerLink]="['/achievements', x.kind, x.id]" appT>قراءة المزيد ←</a>
                   </div>
                 </article>
               } @empty {
@@ -478,7 +478,7 @@ type AnyRecord = Record<string, any>;
           @case ('suggestions') {
             <div class="suggest-grid">
               <div class="suggest-form">
-                <h2>إرسال مقترح أو شكوى</h2>
+                <h2 appT>إرسال مقترح أو شكوى</h2>
                 <p class="muted small" appT>اكتب بياناتك ورسالتك، ثم اضغط زر الإرسال لفتح برنامج البريد على جهازك وإرسال الرسالة إلى البريد الرسمي للجهاز. لا يُرسل النموذج أي بيانات إلى خادم.</p>
                 <label class="field"><span appT>نوع الرسالة</span>
                   <select [(ngModel)]="suggestionKind"><option value="مقترح" appT>مقترح</option><option value="شكوى" appT>شكوى</option><option value="استفسار" appT>استفسار</option></select>
@@ -523,7 +523,7 @@ type AnyRecord = Record<string, any>;
           </div>
           <h3 [title]="item.titleAr">{{item.titleAr}}</h3>
           <p>{{newsExcerpt(item.descriptionAr)}}</p>
-          <a class="read-more-link" [routerLink]="['/news', item.id]">قراءة المزيد ←</a>
+          <a class="read-more-link" [routerLink]="['/news', item.id]" appT>قراءة المزيد ←</a>
         </div>
       </article>
     </ng-template>
@@ -536,7 +536,7 @@ type AnyRecord = Record<string, any>;
           @if (newsVideoOriginalUrl(item); as originalUrl) { <a class="news-video-link media-external-link" [href]="originalUrl" target="_blank" rel="noopener noreferrer" appT>فتح الفيديو ↗</a> }
         </div>
       } @else if (directVideoUrl(item); as videoUrl) {
-        <div class="news-media"><video controls [src]="videoUrl">المتصفح لا يدعم تشغيل الفيديو.</video></div>
+        <div class="news-media"><video controls [src]="videoUrl" appT>المتصفح لا يدعم تشغيل الفيديو.</video></div>
       } @else if (newsImage(item); as image) {
         <div class="news-media"><img [src]="image" [alt]="item.titleAr" [attr.data-icon]="newsIcon(item)" (error)="useImageFallback($event)"></div>
       } @else {
