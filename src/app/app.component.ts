@@ -50,7 +50,12 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
     </footer>
     @if (!chatOpen && !menuOpen) {
       <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الخدمات" (click)="toggleChat()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 1.9.8 3.7 2.1 5.1-.2 1.2-.8 2.3-1.7 3.1 1.6.1 3.1-.4 4.3-1.2 1.3.5 2.8.8 4.3.8 5 0 9-3.6 9-8s-4-7.8-9-7.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.6 11.4c0 4.4-3.8 8-8.4 8a9.2 9.2 0 0 1-3.2-.6L4.4 20.6l1.5-4.1a7.7 7.7 0 0 1-1.9-5.1c0-4.4 3.8-8 8.2-8s8.4 3.6 8.4 7.9Z"/>
+          <circle cx="8.7" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
+          <circle cx="12.2" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
+          <circle cx="15.7" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
+        </svg>
         <span>مساعد الخدمات</span>
       </button>
     }
