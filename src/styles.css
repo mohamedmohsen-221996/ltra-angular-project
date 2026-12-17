@@ -234,7 +234,7 @@ button,input{font:inherit}
 .law-source:hover{color:var(--navy)}
 .pending-badge{align-self:flex-start;margin-top:4px;font-size:12px;font-weight:800;color:#8a6d1f;background:#fdf6e3;border:1px solid #f0e0b0;border-radius:4px;padding:6px 12px}
 
-.service-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.service-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .service-detail{border:1px solid var(--line);border-radius:6px;background:#fff;padding:22px 24px;box-shadow:0 5px 18px rgba(45,80,43,.05)}
 .service-detail h3{margin:0 0 8px;font-size:18px;line-height:1.6;color:var(--navy)}
 .service-detail h4{margin:16px 0 8px;font-size:13.5px;color:var(--green-ink);border-bottom:1px solid var(--line);padding-bottom:5px}
@@ -512,3 +512,15 @@ html[dir="ltr"] .page-hero{border-right:0;border-left:5px solid var(--blue)}
 /* The service card accent and its arrow follow the reading direction. */
 html[dir="ltr"] .service-index-card{border-right:0;border-left:4px solid var(--green)}
 html[dir="ltr"] .service-index-card .si-go{transform:rotate(180deg)}
+
+/* Service detail panels: on the wide layout, one height per row, with the documents list absorbing
+   the slack so the fee table and the legal basis line up across the row. Nothing is clipped, and the
+   single-column phone layout he has already approved is left exactly as it was. */
+@media (min-width: 851px) {
+  .service-detail{display:flex;flex-direction:column;height:100%}
+  .service-detail > .req-list{flex:1 1 auto}
+  .service-detail > .service-basis{margin-top:auto}
+  .service-detail > .fee-list,
+  .service-detail > .fee-note,
+  .service-detail > .pending-line{flex:0 0 auto}
+}
