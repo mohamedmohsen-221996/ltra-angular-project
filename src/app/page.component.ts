@@ -119,7 +119,7 @@ type AnyRecord = Record<string, any>;
                   <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                   <h3>{{x.titleAr}}</h3>
                   <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                  <a class="read-more-link" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
+                  <a class="read-more-link stretched" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
                 </div>
               </article>
             }
@@ -412,7 +412,7 @@ type AnyRecord = Record<string, any>;
                     <span class="project-type">{{t(x.kind === 'project' ? 'مشروع' : 'إنجاز')}}</span>
                     <h3>{{x.titleAr}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
+                    <a class="read-more-link stretched" [routerLink]="langLinkArr(['/achievements', x.kind, x.id])" appT>قراءة المزيد ←</a>
                   </div>
                 </article>
               } @empty {
@@ -428,7 +428,7 @@ type AnyRecord = Record<string, any>;
                   <div class="news-card-content">
                     <h3>{{cleanText(x.titleAr)}}</h3>
                     <p>{{newsExcerpt(x.descriptionAr)}}</p>
-                    <a class="read-more-link" [routerLink]="langLinkArr(['/events', x.id])" appT>التفاصيل ←</a>
+                    <a class="read-more-link stretched" [routerLink]="langLinkArr(['/events', x.id])" appT>التفاصيل ←</a>
                   </div>
                 </article>
               } @empty {
@@ -524,7 +524,7 @@ type AnyRecord = Record<string, any>;
           </div>
           <h3 [title]="item.titleAr">{{item.titleAr}}</h3>
           <p>{{newsExcerpt(item.descriptionAr)}}</p>
-          <a class="read-more-link" [routerLink]="langLinkArr(['/news', item.id])" appT>قراءة المزيد ←</a>
+          <a class="read-more-link stretched" [routerLink]="langLinkArr(['/news', item.id])" appT>قراءة المزيد ←</a>
         </div>
       </article>
     </ng-template>
