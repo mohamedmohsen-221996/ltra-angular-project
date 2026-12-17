@@ -20,18 +20,18 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
             <strong appT>جمهورية مصر العربية</strong>
             <span appT>وزارة النقل</span>
           </div>
-          <a class="brand ministry-brand" href="https://mot.gov.eg/" target="_blank" rel="noopener" aria-label="وزارة النقل">
-            <img src="/images/mot-logo.png" alt="وزارة النقل">
+          <a class="brand ministry-brand" href="https://mot.gov.eg/" target="_blank" rel="noopener" [attr.aria-label]="t('وزارة النقل')">
+            <img src="/images/mot-logo.png" [attr.alt]="t('وزارة النقل')">
           </a>
         </div>
-        <a class="brand authority-brand" [routerLink]="langLink('/')" aria-label="الرئيسية">
-          <img src="/images/ltra-logo.png" alt="جهاز تنظيم النقل البري الداخلي والدولي">
+        <a class="brand authority-brand" [routerLink]="langLink('/')" [attr.aria-label]="t('الرئيسية')">
+          <img src="/images/ltra-logo.png" [attr.alt]="t('جهاز تنظيم النقل البري الداخلي والدولي')">
         </a>
       </div>
     </div>
     <header class="header">
       <div class="container headrow">
-        <button class="nav-toggle" type="button" aria-label="فتح القائمة" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
+        <button class="nav-toggle" type="button" [attr.aria-label]="t('فتح القائمة')" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">☰</button>
         <nav class="nav" [class.open]="menuOpen">
           @for (item of nav; track item.path) {
             <a [routerLink]="langLink(item.path)" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}" (click)="closeMenu()">{{t(item.label)}}</a>
@@ -39,7 +39,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
               <a href="https://ltra.gov.eg/Services/" target="_blank" rel="noopener noreferrer" (click)="openPlatform($event)" appT>المنصة الإلكترونية</a>
             }
           }
-          <a class="lang-switch" [href]="langHref" [attr.aria-label]="langLabel" [attr.title]="langLabel">{{langText}}</a>
+          <a class="lang-switch" [href]="langHref" [attr.aria-label]="langLabel" [attr.title]="langLabel">@if (isEnglish()) { <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ce1126"/><rect y="13.33" width="30" height="6.67" fill="#000"/><path d="M15 7.3c.9 0 1.6.6 1.9 1.3l1.7-1-.7 1.7 1.2.6-2.1.2c-.3.7-1.1 1.2-2 1.2s-1.7-.5-2-1.2l-2.1-.2 1.2-.6-.7-1.7 1.7 1c.3-.7 1-1.3 1.9-1.3z" fill="#c09300"/></svg> } @else { <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><rect x="12" width="6" height="20" fill="#ce1124"/><rect y="7" width="30" height="6" fill="#ce1124"/></svg> }<span>{{langText}}</span></a>
         </nav>
       </div>
     </header>
@@ -53,7 +53,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
       <div class="footer-bottom" appT>© جهاز تنظيم النقل البري الداخلي والدولي</div>
     </footer>
     @if (!chatOpen && !menuOpen) {
-      <button class="chat-fab" type="button" aria-controls="helpChat" aria-label="مساعد الخدمات" (click)="toggleChat()">
+      <button class="chat-fab" type="button" aria-controls="helpChat" [attr.aria-label]="t('مساعد الخدمات')" (click)="toggleChat()">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20.6 11.4c0 4.4-3.8 8-8.4 8a9.2 9.2 0 0 1-3.2-.6L4.4 20.6l1.5-4.1a7.7 7.7 0 0 1-1.9-5.1c0-4.4 3.8-8 8.2-8s8.4 3.6 8.4 7.9Z"/>
           <circle cx="8.7" cy="11.3" r="1.05" fill="currentColor" stroke="none"/>
@@ -64,13 +64,13 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
       </button>
     }
     @if (chatOpen) {
-      <section class="chat-panel" id="helpChat" aria-label="مساعد الخدمات">
+      <section class="chat-panel" id="helpChat" [attr.aria-label]="t('مساعد الخدمات')">
         <header class="chat-head">
           <div>
             <strong appT>مساعد الخدمات</strong>
             <small appT>إجابات من البيانات المنشورة على الموقع فقط</small>
           </div>
-          <button type="button" aria-label="إغلاق مساعد الخدمات" (click)="toggleChat()">✕</button>
+          <button type="button" [attr.aria-label]="t('إغلاق مساعد الخدمات')" (click)="toggleChat()">✕</button>
         </header>
         <div class="chat-body" role="log" aria-live="polite">
           @for (m of chatMessages; track $index) {
@@ -112,10 +112,10 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
           }
         </div>
         @if (chipsOpen) {
-          <div class="chat-chip-drawer" id="chatSituationPicker" role="group" aria-label="اختيار حالة تانية">
+          <div class="chat-chip-drawer" id="chatSituationPicker" role="group" [attr.aria-label]="t('اختيار حالة تانية')">
             <div class="chat-chip-drawer-head">
               <strong appT>اختار حالة تانية</strong>
-              <button type="button" aria-label="إغلاق قائمة الحالات" (click)="chipsOpen = false">✕</button>
+              <button type="button" [attr.aria-label]="t('إغلاق قائمة الحالات')" (click)="chipsOpen = false">✕</button>
             </div>
             <div class="chat-links chat-chip-scroll">
               @for (l of chips; track l.label) {
@@ -129,7 +129,7 @@ import { getSpeechRecognition, noSpeechMessage, speechErrorMessage, type Browser
         <form class="chat-input" (submit)="sendChat($event)">
           <input type="text" maxlength="500" name="chatInput" [(ngModel)]="chatInput" [attr.placeholder]="t('اكتب سؤالك...')" [attr.aria-label]="t('اكتب سؤالك')">
           @if (voiceSupported) {
-            <button type="button" class="chat-mic" [class.listening]="voiceListening" [attr.aria-pressed]="voiceListening" [attr.aria-label]="voiceListening ? 'إيقاف الاستماع' : 'الإدخال بالميكروفون'" [attr.title]="voiceListening ? 'إيقاف الاستماع' : 'تحدث بالعربية المصرية'" [disabled]="voiceStopping" (click)="toggleVoice()">
+            <button type="button" class="chat-mic" [class.listening]="voiceListening" [attr.aria-pressed]="voiceListening" [attr.aria-label]="voiceListening ? t('إيقاف الاستماع') : t('الإدخال بالميكروفون')" [attr.title]="voiceListening ? t('إيقاف الاستماع') : t('تحدث بالعربية المصرية')" [disabled]="voiceStopping" (click)="toggleVoice()">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 @if (voiceListening) { <rect x="6" y="6" width="12" height="12" rx="2" /> }
                 @else { <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6" /> }
@@ -147,8 +147,9 @@ export class AppComponent {
   /** The same page in the other language, following the router so the switch never drops the visitor on the home page. */
   get langHref(): string { return otherLangPathFrom(this.router.url || '/'); }
   get langText(): string { return isEnglish() ? 'ع' : 'EN'; }
-  get langLabel(): string { return isEnglish() ? 'النسخة العربية' : 'English version'; }
+  get langLabel(): string { return isEnglish() ? 'Arabic version' : 'النسخة الإنجليزية'; }
   readonly langLink = langLink;
+  readonly isEnglish = isEnglish;
   menuOpen = false;
   contactAddress = '';
   contactEmail = '';
@@ -196,6 +197,8 @@ export class AppComponent {
     document.documentElement.dir = english ? 'ltr' : 'rtl';
     setHelpLanguage(english);
     document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t('جهاز تنظيم النقل البري الداخلي والدولي - جمهورية مصر العربية'));
   }
 
   toggleMenu(): void {

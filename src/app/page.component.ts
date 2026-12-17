@@ -31,11 +31,11 @@ type AnyRecord = Record<string, any>;
           }
         }
         @if (sliderNews.length) {
-          <button class="slider-arrow slider-prev" type="button" aria-label="السابق" (click)="manualPrevious()">‹</button>
-          <button class="slider-arrow slider-next" type="button" aria-label="التالي" (click)="manualNext()">›</button>
+          <button class="slider-arrow slider-prev" type="button" [attr.aria-label]="t('السابق')" (click)="manualPrevious()">‹</button>
+          <button class="slider-arrow slider-next" type="button" [attr.aria-label]="t('التالي')" (click)="manualNext()">›</button>
           <div class="slider-dots">
             @for (x of sliderNews; track x.id ?? $index) {
-              <button type="button" [class.active]="$index === activeNewsIndex" [attr.aria-label]="'شريحة ' + ($index + 1)" (click)="setNewsSlide($index)"></button>
+              <button type="button" [class.active]="$index === activeNewsIndex" [attr.aria-label]="t('شريحة ') + ($index + 1)" (click)="setNewsSlide($index)"></button>
             }
           </div>
         }
@@ -59,7 +59,7 @@ type AnyRecord = Record<string, any>;
           </div>
           <div class="history-grid">
             <div class="history-image">
-              <img src="/images/President.jpg" alt="صورة الرئيس عند تأسيس جهاز تنظيم النقل البري">
+              <img src="/images/President.jpg" [attr.alt]="t('صورة الرئيس عند تأسيس جهاز تنظيم النقل البري')">
             </div>
             <div class="history-content">
               <span class="history-date" appT>القانون رقم 73 لسنة 2019</span>
@@ -132,14 +132,14 @@ type AnyRecord = Record<string, any>;
           <div class="section-head"><span class="kicker" appT>قيادات الجهاز</span><h2 appT>كلمات المسؤولين</h2></div>
           <div class="officials-grid">
             <article class="official-card">
-              <div class="official-photo"><img src="/images/minister.jpg" alt="معالي الفريق مهندس كامل الوزير"></div>
+              <div class="official-photo"><img src="/images/minister.jpg" [attr.alt]="t('معالي الفريق مهندس كامل الوزير')"></div>
               <h3 appT>معالي الفريق مهندس / كامل الوزير</h3>
               <span class="official-role" appT>وزير النقل</span>
               <p>{{ceoItems[0]?.descriptionAr | slice:0:260}}{{ceoItems[0]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
               <a class="official-more" [routerLink]="langLink('/about')" fragment="minister-speech" appT>قراءة المزيد ←</a>
             </article>
             <article class="official-card">
-              <div class="official-photo"><img src="/images/ceo.jpg" alt="السيد المهندس ضياء الدين مصطفى يوسف"></div>
+              <div class="official-photo"><img src="/images/ceo.jpg" [attr.alt]="t('السيد المهندس ضياء الدين مصطفى يوسف')"></div>
               <h3 appT>السيد المهندس / ضياء الدين مصطفى يوسف</h3>
               <span class="official-role" appT>الرئيس التنفيذي للجهاز</span>
               <p>{{ceoItems[1]?.descriptionAr | slice:0:260}}{{ceoItems[1]?.descriptionAr?.length > 260 ? '…' : ''}}</p>
@@ -288,7 +288,7 @@ type AnyRecord = Record<string, any>;
             </div>
           }
           @case ('faq') {
-            <input class="search" placeholder="ابحث في الأسئلة الشائعة..." [(ngModel)]="searchText">
+            <input class="search" [attr.placeholder]="t('ابحث في الأسئلة الشائعة...')" [(ngModel)]="searchText">
             <div class="list">@for (x of filteredFaqs; track $index) { <div class="faq-item"><button class="faq-q" (click)="x.open = !x.open" [attr.aria-expanded]="!!x.open">{{x.titleAr}}</button>@if (x.open) { <div class="faq-a">{{x.descriptionAr}}</div> }</div> }</div>
           }
           @case ('services') {
@@ -316,7 +316,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('passengers') {
             <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
-            <nav class="service-quicknav" aria-label="خدمات نقل الركاب">
+            <nav class="service-quicknav" [attr.aria-label]="t('خدمات نقل الركاب')">
               <a class="quicknav-back" [routerLink]="langLink('/services')" appT>كل الخدمات</a>
               @for (s of passengerDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
@@ -346,7 +346,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('cargo') {
             <p class="muted page-note">{{t('الوصف والاشتراطات مأخوذة من اللائحة التنفيذية لقانون الجهاز (قرار وزير النقل رقم 90 لسنة 2021).')}} {{feeSourceText}}</p>
-            <nav class="service-quicknav" aria-label="خدمات نقل البضائع">
+            <nav class="service-quicknav" [attr.aria-label]="t('خدمات نقل البضائع')">
               <a class="quicknav-back" [routerLink]="langLink('/services')" appT>كل الخدمات</a>
               @for (s of cargoDetails; track s.title; let i = $index) {
                 <button type="button" (click)="scrollToService(i)">{{s.title}}</button>
@@ -376,7 +376,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('news') {
             <div class="news-filters">
-              <input class="search" type="search" placeholder="ابحث في الأخبار..." [(ngModel)]="searchText" (ngModelChange)="resetNewsPage()">
+              <input class="search" type="search" [attr.placeholder]="t('ابحث في الأخبار...')" [(ngModel)]="searchText" (ngModelChange)="resetNewsPage()">
             </div>
             <div class="news-cards uniform-news-grid">
               @for (x of paginatedNews; track x.id ?? $index) {
@@ -389,7 +389,7 @@ type AnyRecord = Record<string, any>;
               <div class="news-results" aria-live="polite">{{t('عرض')}} {{newsPageStart}}–{{newsPageEnd}} {{t('من')}} {{filteredNews.length}} {{t('خبر')}}</div>
             }
             @if (newsPageCount > 1) {
-              <nav class="news-pagination" aria-label="صفحات الأخبار">
+              <nav class="news-pagination" [attr.aria-label]="t('صفحات الأخبار')">
                 <button type="button" [disabled]="currentNewsPage === 1" (click)="goToNewsPage(currentNewsPage - 1)" appT>السابق</button>
                 @for (pageNumber of newsPages; track pageNumber) {
                   <button type="button" [class.active]="pageNumber === currentNewsPage" [attr.aria-current]="pageNumber === currentNewsPage ? 'page' : null" (click)="goToNewsPage(pageNumber)">{{pageNumber}}</button>
@@ -400,7 +400,7 @@ type AnyRecord = Record<string, any>;
           }
           @case ('achievements') {
             <div class="news-filters">
-              <input class="search" type="search" placeholder="ابحث في المشروعات والإنجازات..." [(ngModel)]="achievementSearchText">
+              <input class="search" type="search" [attr.placeholder]="t('ابحث في المشروعات والإنجازات...')" [(ngModel)]="achievementSearchText">
             </div>
             <div class="news-cards">
               @for (x of filteredAchievementItems; track x.kind + '-' + (x.id ?? $index)) {
@@ -482,12 +482,12 @@ type AnyRecord = Record<string, any>;
                 <h2 appT>إرسال مقترح أو شكوى</h2>
                 <p class="muted small" appT>اكتب بياناتك ورسالتك، ثم اضغط زر الإرسال لفتح برنامج البريد على جهازك وإرسال الرسالة إلى البريد الرسمي للجهاز. لا يُرسل النموذج أي بيانات إلى خادم.</p>
                 <label class="field"><span appT>نوع الرسالة</span>
-                  <select [(ngModel)]="suggestionKind"><option value="مقترح" appT>مقترح</option><option value="شكوى" appT>شكوى</option><option value="استفسار" appT>استفسار</option></select>
+                  <select [(ngModel)]="suggestionKind"><option [value]="t('مقترح')" appT>مقترح</option><option [value]="t('شكوى')" appT>شكوى</option><option [value]="t('استفسار')" appT>استفسار</option></select>
                 </label>
-                <label class="field"><span appT>الاسم</span><input type="text" [(ngModel)]="suggestionName" placeholder="الاسم بالكامل"></label>
-                <label class="field"><span appT>البريد الإلكتروني أو رقم الهاتف</span><input type="text" [(ngModel)]="suggestionContact" placeholder="للتواصل بشأن الرسالة"></label>
-                <label class="field"><span appT>الموضوع</span><input type="text" [(ngModel)]="suggestionSubject" placeholder="موضوع الرسالة"></label>
-                <label class="field"><span appT>نص الرسالة</span><textarea rows="7" [(ngModel)]="suggestionBody" placeholder="اكتب تفاصيل المقترح أو الشكوى"></textarea></label>
+                <label class="field"><span appT>الاسم</span><input type="text" [(ngModel)]="suggestionName" [attr.placeholder]="t('الاسم بالكامل')"></label>
+                <label class="field"><span appT>البريد الإلكتروني أو رقم الهاتف</span><input type="text" [(ngModel)]="suggestionContact" [attr.placeholder]="t('للتواصل بشأن الرسالة')"></label>
+                <label class="field"><span appT>الموضوع</span><input type="text" [(ngModel)]="suggestionSubject" [attr.placeholder]="t('موضوع الرسالة')"></label>
+                <label class="field"><span appT>نص الرسالة</span><textarea rows="7" [(ngModel)]="suggestionBody" [attr.placeholder]="t('اكتب تفاصيل المقترح أو الشكوى')"></textarea></label>
                 <a class="btn" [href]="suggestionMailto()" appT>إرسال بالبريد</a>
               </div>
               <aside class="suggest-side">
@@ -507,7 +507,7 @@ type AnyRecord = Record<string, any>;
       </main>
     }
     <ng-template #accountSetupPoster let-url>
-      <a class="news-video-poster" [href]="url" target="_blank" rel="noopener noreferrer" aria-label="شاهد فيديو طريقة عمل حساب على المنصة على Google Drive (يفتح في نافذة جديدة)">
+      <a class="news-video-poster" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="t('شاهد فيديو طريقة عمل حساب على المنصة على Google Drive (يفتح في نافذة جديدة)')">
         <img src="/images/news/account-setup-video.jpg" alt="" width="800" height="450">
         <span class="news-video-play" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
@@ -972,18 +972,19 @@ get events(): AnyRecord[] { return this.arr('/api/Events/GetAll/1'); }
     const file = typeof item['file'] === 'string' ? item['file'].trim() : '';
     return file ? `/files/${encodeURIComponent(file)}` : null;
   }
-  suggestionKind = 'مقترح';
+  suggestionKind = t('مقترح');
   suggestionName = '';
   suggestionContact = '';
   suggestionSubject = '';
   suggestionBody = '';
   suggestionMailto(): string {
     const to = typeof this.suggestions['email'] === 'string' ? this.suggestions['email'] : '';
-    const subject = `${this.suggestionKind}: ${this.suggestionSubject || 'بدون موضوع'}`;
+    const kind = t(this.suggestionKind);
+    const subject = `${kind}: ${this.suggestionSubject || t('بدون موضوع')}`;
     const body = [
-      `نوع الرسالة: ${this.suggestionKind}`,
-      `الاسم: ${this.suggestionName}`,
-      `بيانات التواصل: ${this.suggestionContact}`,
+      `${t('نوع الرسالة')}: ${kind}`,
+      `${t('الاسم')}: ${this.suggestionName}`,
+      `${t('بيانات التواصل')}: ${this.suggestionContact}`,
       '',
       this.suggestionBody
     ].join('\n');
