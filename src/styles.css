@@ -518,7 +518,6 @@ html[dir="ltr"] .service-index-card .si-go{transform:rotate(180deg)}
    single-column phone layout he has already approved is left exactly as it was. */
 @media (min-width: 851px) {
   .service-detail{display:flex;flex-direction:column;height:100%}
-  .service-detail > .req-list{flex:1 1 auto}
   .service-detail > .service-basis{margin-top:auto}
   .service-detail > .fee-list,
   .service-detail > .fee-note,
