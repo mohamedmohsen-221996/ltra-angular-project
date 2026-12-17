@@ -196,7 +196,10 @@ export class AppComponent {
     document.documentElement.lang = english ? 'en' : 'ar';
     document.documentElement.dir = english ? 'ltr' : 'rtl';
     setHelpLanguage(english);
-    document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
+    // The page component sets the full tab title; this only covers the moment before it loads.
+    if (typeof document !== 'undefined' && !document.title.includes(t('جهاز تنظيم النقل البري الداخلي والدولي'))) {
+      document.title = t('جهاز تنظيم النقل البري الداخلي والدولي');
+    }
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', t('جهاز تنظيم النقل البري الداخلي والدولي - جمهورية مصر العربية'));
   }
@@ -240,7 +243,11 @@ export class AppComponent {
     this.applyLanguage();
     // The language follows every navigation, so an English page never falls back to Arabic content.
     this.router.events.subscribe(event => {
-      if (event instanceof NavigationStart) setLang(langFromUrl(event.url));
+      if (event instanceof NavigationStart) {
+        // The first navigation can report "/" before the URL is resolved; the browser URL is the truth then.
+        const url = event.url && event.url !== '/' ? event.url : (typeof location !== 'undefined' ? location.pathname : '/');
+        setLang(langFromUrl(url));
+      }
       else if (event instanceof NavigationEnd) this.applyLanguage();
     });
     const read = (path: string) => fetch(path).then(r => {

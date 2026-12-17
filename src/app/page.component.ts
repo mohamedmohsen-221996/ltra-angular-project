@@ -590,6 +590,7 @@ export class PageComponent implements OnInit, OnDestroy {
   constructor() {}
   ngOnInit(): void {
     this.page = this.route.snapshot.data['page'] ?? 'home';
+    this.applyTabTitle();
     this.http.get<AnyRecord>(isEnglish() ? '/data/content.en.json' : '/data/content.json').subscribe({
       next: c => { this.contentData = c ?? {}; },
       error: () => { this.contentData = {}; }
@@ -599,6 +600,7 @@ export class PageComponent implements OnInit, OnDestroy {
         this.data = d;
         this.faqItems = this.arr('/api/FAQ/GetAllFAQ').map(x => ({ ...x, open: false }));
         this.loading = false;
+        this.applyTabTitle();
         if (this.page === 'home') this.startNewsSlider();
         const fragment = this.route.snapshot.fragment;
         if (fragment) setTimeout(() => document.getElementById(fragment)?.scrollIntoView({behavior:'smooth'}), 100);
@@ -807,6 +809,17 @@ export class PageComponent implements OnInit, OnDestroy {
     return mapped ?? null;
   }
   get title(): string { return t(this.titles[this.page]?.[0] ?? ''); }
+  /** The browser tab: the Authority name in the displayed language, then the page's own name. */
+  private applyTabTitle(): void {
+    if (typeof document === 'undefined') return;
+    const authority = t('جهاز تنظيم النقل البري الداخلي والدولي');
+    const record = this.page === 'news-detail' ? this.selectedNews
+      : this.page === 'event-detail' ? this.selectedEvent
+      : this.page === 'achievement-detail' ? this.selectedAchievement
+      : undefined;
+    const own = String(record?.['titleAr'] ?? '').trim() || this.title;
+    document.title = own && own !== authority ? `${own} — ${authority}` : authority;
+  }
   get description(): string { return t(this.titles[this.page]?.[1] ?? ''); }
 get introText(): string {
   return this.introduction?.['descriptionAr'] ?? '';
