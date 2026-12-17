@@ -440,3 +440,37 @@ html{overflow-x:clip}
 @media(max-width:900px){.nav .lang-switch{margin:8px 12px 12px;align-self:stretch;text-align:center}}
 
 .lang-switch .flag{width:20px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px #00000026}
+
+/* The English site reads left to right: nothing keeps the Arabic right alignment there. */
+html[dir="ltr"] .identity-inner,
+html[dir="ltr"] .identity-copy,
+html[dir="ltr"] .authority-brand,
+html[dir="ltr"] .news-head,
+html[dir="ltr"] .history-header,
+html[dir="ltr"] .faq-q,
+html[dir="ltr"] .faq-a,
+html[dir="ltr"] .list-item,
+html[dir="ltr"] .card,
+html[dir="ltr"] .law-card,
+html[dir="ltr"] .chat-msg,
+html[dir="ltr"] .chat-outro,
+html[dir="ltr"] .chat-legal,
+html[dir="ltr"] .page-note,
+html[dir="ltr"] .page-head,
+html[dir="ltr"] .breadcrumb,
+html[dir="ltr"] .field,
+html[dir="ltr"] .contact-line,
+html[dir="ltr"] td,
+html[dir="ltr"] th,
+html[dir="ltr"] p,
+html[dir="ltr"] li,
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4 { direction: ltr; text-align: left; }
+html[dir="ltr"] .center,
+html[dir="ltr"] .hero,
+html[dir="ltr"] .identity-copy { text-align: left; }
+
+/* The accent bar follows the reading direction. */
+html[dir="ltr"] .page-hero{border-right:0;border-left:5px solid var(--blue)}
