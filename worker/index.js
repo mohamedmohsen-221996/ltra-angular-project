@@ -139,7 +139,11 @@ function rewriteHead(html, opts) {
 async function serveAudio(request, env) {
   const response = await env.ASSETS.fetch(request);
   const type = response.headers.get('content-type') || '';
-  if (!type.startsWith('audio/')) return response;
+  // The site falls back to index.html for anything missing; an audio address must not answer with a page.
+  if (!type.startsWith('audio/') && !type.includes('application/json')) {
+    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
+  if (type.includes('application/json')) return response;
   const buffer = await response.arrayBuffer();
   const total = buffer.byteLength;
   const headers = new Headers(response.headers);
