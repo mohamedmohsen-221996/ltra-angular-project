@@ -31,8 +31,8 @@ type AnyRecord = Record<string, any>;
           }
         }
         @if (sliderNews.length) {
-          <button class="slider-arrow slider-prev" type="button" [attr.aria-label]="t('السابق')" (click)="manualPrevious()">‹</button>
-          <button class="slider-arrow slider-next" type="button" [attr.aria-label]="t('التالي')" (click)="manualNext()">›</button>
+          <button class="slider-arrow slider-prev" type="button" [attr.aria-label]="t('السابق')" (click)="manualPrevious()">{{t('‹')}}</button>
+          <button class="slider-arrow slider-next" type="button" [attr.aria-label]="t('التالي')" (click)="manualNext()">{{t('›')}}</button>
           <div class="slider-dots">
             @for (x of sliderNews; track x.id ?? $index) {
               <button type="button" [class.active]="$index === activeNewsIndex" [attr.aria-label]="t('شريحة ') + ($index + 1)" (click)="setNewsSlide($index)"></button>

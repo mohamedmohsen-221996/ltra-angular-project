@@ -295,4 +295,6 @@ export const EN: Record<string, string> = {
   "وزير النقل": "Minister of Transport",
   "جهاز تنظيم النقل البري الداخلي والدولي - جمهورية مصر العربية": "Land Transport Regulatory Authority - Arab Republic of Egypt",
   "النسخة الإنجليزية": "English version",
+  "‹": "›",
+  "›": "‹",
 };
