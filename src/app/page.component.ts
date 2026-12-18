@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, inject } from '@angular/core';
+import { Component, ElementRef, OnInit, OnDestroy, HostListener, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -225,6 +225,10 @@ interface SpeechData {
                 @if (copiedLink) { <span class="copy-note" role="status" appT>تم نسخ الرابط</span> }
               </div>
             </div>
+            @if (audioUrl) {
+              <audio #articleAudio class="article-audio" [src]="audioUrl" preload="metadata"
+                     (timeupdate)="onAudioTime()" (ended)="onAudioEnded()" (loadedmetadata)="onAudioMeta()"></audio>
+            }
             @if (speechState !== 'idle') {
               <div class="listen-player">
                 <button type="button" class="player-btn" (click)="seekSentence(-1)" [attr.aria-label]="t('الجملة السابقة')" [title]="t('الجملة السابقة')"><svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 5v14M18.5 5.2 9.4 12l9.1 6.8z"/></svg></button>
@@ -663,6 +667,7 @@ export class PageComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.applyTabTitle();
         if (this.page === 'home') this.startNewsSlider();
+        if (this.page === 'news-detail') this.loadArticleAudio();
         const fragment = this.route.snapshot.fragment;
         if (fragment) setTimeout(() => document.getElementById(fragment)?.scrollIntoView({behavior:'smooth'}), 100);
       },
@@ -730,6 +735,13 @@ export class PageComponent implements OnInit, OnDestroy {
   private sentenceIndex = 0;
   private spokenIndex = -1;
   private sentenceRange = { start: 0, end: 0 };
+  /** The stored narration for this article, when one has been generated. */
+  audioUrl: string | null = null;
+  private audioWords: { w: string; s: number; e: number }[] = [];
+  private audioSentences: { start: number; end: number }[] = [];
+  private audioDurationMs = 0;
+  private audioMode = false;
+  @ViewChild('articleAudio') private audioEl?: ElementRef<HTMLAudioElement>;
   /** Word highlight only once the voice has actually reported a word boundary for this sentence. */
   private exactWord = false;
   progressPct = 0;
@@ -765,6 +777,10 @@ export class PageComponent implements OnInit, OnDestroy {
   isSpokenActive(block: number, index: number): boolean {
     const data = this.activeSpeech;
     if (!data || this.speechState === 'idle') return false;
+    if (this.audioMode) {
+      const flatIndex = block < 0 ? index : data.blockStart[block] + index;
+      return flatIndex === this.spokenIndex;
+    }
     const flatIndex = block < 0 ? index : data.blockStart[block] + index;
     if (this.exactWord) return flatIndex === this.spokenIndex;
     return flatIndex >= this.sentenceRange.start && flatIndex < this.sentenceRange.end;
@@ -794,7 +810,71 @@ export class PageComponent implements OnInit, OnDestroy {
     if (this.noteTimer) clearTimeout(this.noteTimer);
     this.noteTimer = setTimeout(() => { this.speechNote = ''; }, 6000);
   }
+  /** Looks for a generated narration for this article; when there is none the device voice is used. */
+  private loadArticleAudio(): void {
+    const item = this.selectedNews;
+    if (!item) return;
+    const lang = isEnglish() ? 'en' : 'ar';
+    const id = encodeURIComponent(String(item['id'] ?? ''));
+    if (!id) return;
+    fetch(`/audio/${lang}/${id}.json`)
+      .then(response => (response.ok ? response.json() : null))
+      .then(meta => {
+        if (!meta || !Array.isArray(meta.words) || !meta.words.length) return;
+        this.audioWords = meta.words;
+        this.audioSentences = Array.isArray(meta.sentences) ? meta.sentences : [];
+        this.audioDurationMs = Number(meta.durationMs) || 0;
+        this.audioUrl = `/audio/${lang}/${id}.mp3`;
+      })
+      .catch(() => { /* no stored audio for this article */ });
+  }
+  private get audio(): HTMLAudioElement | null {
+    return this.audioEl?.nativeElement ?? null;
+  }
+  /** The word being spoken, from the stored timings. */
+  onAudioTime(): void {
+    const el = this.audio;
+    if (!el || !this.audioWords.length) return;
+    const now = el.currentTime * 1000;
+    const duration = this.audioDurationMs || el.duration * 1000 || 1;
+    this.progressPct = Math.min(100, Math.round((now / duration) * 100));
+    let index = 0;
+    for (let i = 0; i < this.audioWords.length; i++) {
+      if (this.audioWords[i].s <= now) index = i; else break;
+    }
+    this.spokenIndex = index;
+    this.exactWord = true;
+  }
+  onAudioMeta(): void {
+    const el = this.audio;
+    if (el && !this.audioDurationMs) this.audioDurationMs = el.duration * 1000;
+  }
+  onAudioEnded(): void {
+    this.stopListen();
+  }
+  private audioSentenceIndex(nowMs: number): number {
+    let index = 0;
+    for (let i = 0; i < this.audioSentences.length; i++) {
+      if (this.audioSentences[i].start <= nowMs) index = i; else break;
+    }
+    return index;
+  }
   toggleListen(item: AnyRecord): void {
+    if (this.audioUrl) {
+      const el = this.audio;
+      if (!el) return;
+      if (this.speechState === 'playing') { el.pause(); this.speechState = 'paused'; return; }
+      if (this.speechState === 'paused') { el.play().catch(() => this.stopListen()); this.speechState = 'playing'; return; }
+      this.audioMode = true;
+      this.activeSpeech = this.speechData(item);
+      this.speechNote = '';
+      el.currentTime = 0;
+      this.spokenIndex = 0;
+      this.progressPct = 0;
+      this.exactWord = true;
+      el.play().then(() => { this.speechState = 'playing'; }).catch(() => { this.audioMode = false; this.stopListen(); this.showSpeechNote(t('تعذر تشغيل الصوت. تحقق من الاتصال ثم أعد المحاولة.')); });
+      return;
+    }
     if (!this.synth) { this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز')); return; }
     if (this.speechState === 'playing') { this.synth.pause(); this.speechState = 'paused'; return; }
     if (this.speechState === 'paused') { this.synth.resume(); this.speechState = 'playing'; return; }
@@ -814,6 +894,11 @@ export class PageComponent implements OnInit, OnDestroy {
     this.startSentence(0, this.speechToken);
   }
   stopListen(): void {
+    if (this.audioMode) {
+      const el = this.audio;
+      if (el) { el.pause(); el.currentTime = 0; }
+      this.audioMode = false;
+    }
     this.speechToken++;
     this.speechState = 'idle';
     this.spokenIndex = -1;
@@ -826,6 +911,17 @@ export class PageComponent implements OnInit, OnDestroy {
   }
   /** Jump a sentence back or forward and carry on from there, like a video player. */
   seekSentence(step: number): void {
+    if (this.audioMode && this.audioUrl) {
+      const el = this.audio;
+      if (!el || !this.audioSentences.length) return;
+      const now = el.currentTime * 1000;
+      const next = Math.max(0, Math.min(this.audioSentences.length - 1, this.audioSentenceIndex(now) + step));
+      el.currentTime = Math.max(0, this.audioSentences[next].start) / 1000;
+      el.play().catch(() => { /* keep the paused state */ });
+      this.speechState = 'playing';
+      this.onAudioTime();
+      return;
+    }
     const data = this.activeSpeech;
     if (!data || !this.synth) return;
     const next = Math.max(0, Math.min(data.sentences.length - 1, this.sentenceIndex + step));
@@ -836,6 +932,21 @@ export class PageComponent implements OnInit, OnDestroy {
   }
   /** Click anywhere on the progress bar to jump to that part of the article. */
   seekToPosition(event: MouseEvent): void {
+    if (this.audioMode && this.audioUrl) {
+      const el = this.audio;
+      if (!el) return;
+      const bar = event.currentTarget as HTMLElement;
+      const rect = bar.getBoundingClientRect();
+      if (!rect.width) return;
+      let ratio = (event.clientX - rect.left) / rect.width;
+      if (getComputedStyle(bar).direction === 'rtl') ratio = 1 - ratio;
+      const duration = this.audioDurationMs || el.duration * 1000 || 0;
+      el.currentTime = Math.max(0, Math.min(duration, ratio * duration)) / 1000;
+      el.play().catch(() => { /* keep the paused state */ });
+      this.speechState = 'playing';
+      this.onAudioTime();
+      return;
+    }
     const data = this.activeSpeech;
     if (!data || !data.sentences.length) return;
     const bar = event.currentTarget as HTMLElement;

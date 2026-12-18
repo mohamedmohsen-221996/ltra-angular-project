@@ -548,3 +548,5 @@ html[dir="ltr"] .service-index-card .si-go{transform:rotate(180deg)}
 .spoken-word.spoken-active{background:#e4efe0}
 .spoken-word.spoken-active.spoken-exact{background:#d5e8d2;box-shadow:0 0 0 2px #d5e8d2}
 @media(max-width:560px){.listen-player{padding:8px 16px;gap:6px}.player-btn{width:28px;height:28px}}
+
+.article-audio{display:none}
