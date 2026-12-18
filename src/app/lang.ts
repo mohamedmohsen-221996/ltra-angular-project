@@ -7,7 +7,10 @@ export type Lang = 'ar' | 'en';
 
 /** The language of a URL path: the English site lives under /en. */
 export function langFromUrl(url: string): Lang {
-  return /^\/en(\/|$)/.test(url || '') ? 'en' : 'ar';
+  // A query string or fragment must not hide the /en prefix, or an English link with tracking
+  // parameters would open the Arabic page.
+  const path = (url || '').split('#')[0].split('?')[0];
+  return /^\/en(\/|$)/.test(path) ? 'en' : 'ar';
 }
 
 let activeLang: Lang | null = null;
@@ -307,4 +310,8 @@ export const EN: Record<string, string> = {
   'متابعة القراءة': 'Resume reading',
   'القراءة متوقفة مؤقتًا': 'Reading paused',
   'جارٍ قراءة الخبر…': 'Reading the article…',
+  'القراءة الصوتية غير متاحة على هذا الجهاز': 'Reading aloud is not available on this device',
+  'الجملة السابقة': 'Previous sentence',
+  'الجملة التالية': 'Next sentence',
+  'تقدم القراءة': 'Reading progress',
 };

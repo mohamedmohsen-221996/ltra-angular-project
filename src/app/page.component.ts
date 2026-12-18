@@ -8,6 +8,13 @@ import { LangTextDirective } from './lang-text.directive';
 import { isEnglish, langLink, langPath, t } from './lang';
 
 type AnyRecord = Record<string, any>;
+interface SpeechData {
+  titleWords: string[];
+  blocks: { bullet: boolean; words: string[] }[];
+  flat: string[];
+  blockStart: number[];
+  sentences: { start: number; end: number }[];
+}
 @Component({
   standalone: true,
   selector: 'app-page',
@@ -177,7 +184,7 @@ type AnyRecord = Record<string, any>;
     } @else if (page === 'news-detail') {
       <main class="container page-container">
         @if (selectedNews; as item) {
-          <div class="page-hero"><div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / <a [routerLink]="langLink('/news')" appT>الأخبار</a></div><h1 class="page-title">{{item.titleAr}}</h1></div>
+          <div class="page-hero"><div class="breadcrumb"><a [routerLink]="langLink('/')" appT>الرئيسية</a> / <a [routerLink]="langLink('/news')" appT>الأخبار</a></div><h1 class="page-title">@for (w of speechTitle(item); track $index; let wi = $index) {<span class="spoken-word" [class.spoken-active]="isSpokenActive(-1, wi)" [class.spoken-exact]="wordHighlight">{{w}}</span>{{ ' ' }}}</h1></div>
           <article class="news-detail">
             @if (accountSetupVideo(item); as videoUrl) {
               <div class="news-detail-media"><ng-container *ngTemplateOutlet="accountSetupPoster; context: {$implicit: videoUrl}"></ng-container></div>
@@ -191,9 +198,47 @@ type AnyRecord = Record<string, any>;
             } @else if (newsIcon(item); as icon) {
               <div class="news-detail-media news-media-empty"><img class="news-icon" [src]="'/images/news-icons/' + icon + '.svg'" [alt]="item.titleAr"></div>
             }
+            <div class="article-tools">
+              @if (speechCapable) {
+                <div class="article-listen">
+                  <button type="button" class="btn listen-btn" [class.playing]="speechState === 'playing'" (click)="toggleListen(item)" [attr.aria-label]="listenLabel">
+                    <span class="listen-mark" aria-hidden="true">{{speechState === 'playing' ? '❙❙' : '▶'}}</span>
+                    <span>{{listenLabel}}</span>
+                  </button>
+                  @if (speechState === 'paused') { <span class="listen-status" role="status" appT>القراءة متوقفة مؤقتًا</span> }
+                  @if (speechNote) { <span class="listen-note" role="status">{{speechNote}}</span> }
+                </div>
+              }
+              <div class="article-share">
+                <span class="share-label" appT>مشاركة الخبر</span>
+                <div class="share-buttons">
+                  @if (nativeShareAvailable) {
+                    <button type="button" class="share-btn share-native" (click)="nativeShare(item)" [attr.aria-label]="t('مشاركة')" [title]="t('مشاركة')"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a3 3 0 1 0-2.8-4H15a3 3 0 0 0 .1 1.1L8.9 8.6a3 3 0 1 0 0 6.8l6.2 3.5A3 3 0 1 0 16 17l-6.2-3.5a3 3 0 0 0 0-3L16 7a3 3 0 0 0 2 1z"/></svg></button>
+                  }
+                  <a class="share-btn" [href]="shareHref('facebook', item)" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+                  <a class="share-btn" [href]="shareHref('x', item)" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+                  <a class="share-btn" [href]="shareHref('whatsapp', item)" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                  <a class="share-btn" [href]="shareHref('telegram', item)" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+                  <a class="share-btn" [href]="shareHref('linkedin', item)" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                  <button type="button" class="share-btn share-copy" (click)="copyArticleLink(item)" [attr.aria-label]="t('نسخ الرابط')" [title]="t('نسخ الرابط')"><svg class="share-icon copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button>
+                </div>
+                @if (copiedLink) { <span class="copy-note" role="status" appT>تم نسخ الرابط</span> }
+              </div>
+            </div>
+            @if (speechState !== 'idle') {
+              <div class="listen-player">
+                <button type="button" class="player-btn" (click)="seekSentence(-1)" [attr.aria-label]="t('الجملة السابقة')" [title]="t('الجملة السابقة')"><svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 5v14M18.5 5.2 9.4 12l9.1 6.8z"/></svg></button>
+                <button type="button" class="player-btn player-main" (click)="toggleListen(item)" [attr.aria-label]="listenLabel" [title]="listenLabel">@if (speechState === 'playing') { <svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13.5 5h3v14h-3z"/></svg> } @else { <svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.8 19 12 8 19.2z"/></svg> }</button>
+                <button type="button" class="player-btn" (click)="seekSentence(1)" [attr.aria-label]="t('الجملة التالية')" [title]="t('الجملة التالية')"><svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 5v14M5.5 5.2 14.6 12l-9.1 6.8z"/></svg></button>
+                <button type="button" class="player-btn player-stop" (click)="stopListen()" [attr.aria-label]="t('إيقاف القراءة')" [title]="t('إيقاف القراءة')"><svg class="player-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button>
+                <div class="player-bar" (click)="seekToPosition($event)" role="progressbar" [attr.aria-valuenow]="progressPct" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="t('تقدم القراءة')">
+                  <div class="player-fill" [style.width.%]="progressPct"></div>
+                </div>
+              </div>
+            }
             <div class="news-detail-content">
-              @for (block of formatBody(item.descriptionAr || item.titleAr); track $index) {
-                @if (block.bullet) { <p class="body-bullet">• {{block.text}}</p> } @else { <p>{{block.text}}</p> }
+              @for (block of speechBody(item); track $index; let bi = $index) {
+                <p [class.body-bullet]="block.bullet">@if (block.bullet) { <span>• </span> }@for (w of block.words; track $index; let wi = $index) {<span class="spoken-word" [class.spoken-active]="isSpokenActive(bi, wi)" [class.spoken-exact]="wordHighlight">{{w}}</span>{{ ' ' }}}</p>
               }
             </div>
             @if (item.dateLabel || item.sourceUrl) {
@@ -202,35 +247,6 @@ type AnyRecord = Record<string, any>;
                 @if (item.sourceUrl) { <a class="news-source" [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('المصدر')}}: {{item.sourceLabel}} ↗</a> }
               </div>
             }
-            <div class="article-tools">
-              @if (speechSupported) {
-                <div class="article-listen">
-                  <button type="button" class="btn listen-btn" [class.playing]="speechState === 'playing'" (click)="toggleListen(item)" [attr.aria-label]="listenLabel">
-                    <span class="listen-mark" aria-hidden="true">{{speechState === 'playing' ? '❙❙' : '▶'}}</span>
-                    <span>{{listenLabel}}</span>
-                  </button>
-                  @if (speechState !== 'idle') {
-                    <button type="button" class="listen-stop" (click)="stopListen()" [attr.aria-label]="t('إيقاف القراءة')" [title]="t('إيقاف القراءة')">■</button>
-                    <span class="listen-status" role="status">{{speechState === 'paused' ? t('القراءة متوقفة مؤقتًا') : t('جارٍ قراءة الخبر…')}}</span>
-                  }
-                </div>
-              }
-              <div class="article-share">
-                <span class="share-label" appT>مشاركة الخبر</span>
-                <div class="share-buttons">
-                  @if (nativeShareAvailable) {
-                    <button type="button" class="share-btn share-native" (click)="nativeShare(item)" [attr.aria-label]="t('مشاركة')" [title]="t('مشاركة')">↗</button>
-                  }
-                  <a class="share-btn" [href]="shareHref('facebook', item)" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
-                  <a class="share-btn" [href]="shareHref('x', item)" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">𝕏</a>
-                  <a class="share-btn" [href]="shareHref('whatsapp', item)" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">WA</a>
-                  <a class="share-btn" [href]="shareHref('telegram', item)" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">TG</a>
-                  <a class="share-btn" [href]="shareHref('linkedin', item)" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
-                  <button type="button" class="share-btn share-copy" (click)="copyArticleLink(item)" [attr.aria-label]="t('نسخ الرابط')" [title]="t('نسخ الرابط')">⧉</button>
-                </div>
-                @if (copiedLink) { <span class="copy-note" role="status" appT>تم نسخ الرابط</span> }
-              </div>
-            </div>
           </article>
           <a class="btn news-back" [routerLink]="langLink('/news')" appT>العودة إلى الأخبار</a>
         } @else {
@@ -621,11 +637,14 @@ export class PageComponent implements OnInit, OnDestroy {
   private speechChunks: string[] = [];
   private speechIndex = 0;
   private speechToken = 0;
-  private speechVoice: SpeechSynthesisVoice | null = null;
   private voiceTimer: any = null;
+  private startGuard: any = null;
+  private noteTimer: any = null;
   private copyTimer: any = null;
-  speechSupported = false;
+  /** The browser can speak at all. The button is always offered; the voice is chosen when it is pressed. */
+  readonly speechCapable = typeof window !== 'undefined' && 'speechSynthesis' in window;
   speechState: 'idle' | 'playing' | 'paused' = 'idle';
+  speechNote = '';
   copiedLink = false;
   constructor() {}
   ngOnInit(): void {
@@ -653,6 +672,8 @@ export class PageComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
     if (this.voiceTimer) clearTimeout(this.voiceTimer);
+    if (this.startGuard) clearTimeout(this.startGuard);
+    if (this.noteTimer) clearTimeout(this.noteTimer);
     if (this.copyTimer) clearTimeout(this.copyTimer);
     this.stopListen();
   }
@@ -703,90 +724,195 @@ export class PageComponent implements OnInit, OnDestroy {
     else fallback();
   }
 
-  // ---- Listen to the article, with the browser's own speech synthesis ----
-  private initSpeech(): void {
-    if (!this.synth) { this.speechSupported = false; return; }
-    const check = () => {
-      const lang = isEnglish() ? 'en' : 'ar';
-      const voices = this.synth ? this.synth.getVoices() || [] : [];
-      this.speechVoice = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)) ?? null;
-      // An empty list means the browser has not loaded its voices yet: keep the button and let the
-      // browser pick, then hide it if speaking turns out to be impossible.
-      this.speechSupported = !!this.speechVoice || voices.length === 0;
-    };
-    check();
-    if (typeof this.synth.addEventListener === 'function') this.synth.addEventListener('voiceschanged', check);
-    else (this.synth as any).onvoiceschanged = check;
-    this.voiceTimer = setTimeout(check, 1500);
+  // ---- Listen to the article: a video-style reader with a word highlight and sentence seeking ----
+  private speechCache = new Map<string, SpeechData>();
+  private activeSpeech: SpeechData | null = null;
+  private sentenceIndex = 0;
+  private spokenIndex = -1;
+  private sentenceRange = { start: 0, end: 0 };
+  /** Word highlight only once the voice has actually reported a word boundary for this sentence. */
+  private exactWord = false;
+  progressPct = 0;
+
+  /** The title and the body split into words, with the sentences the reader speaks one at a time. */
+  private speechData(item: AnyRecord): SpeechData {
+    const key = String(item?.['id'] ?? '') + '|' + (isEnglish() ? 'en' : 'ar');
+    const cached = this.speechCache.get(key);
+    if (cached) return cached;
+    const titleWords = this.cleanText(item?.['titleAr'] ?? '').split(/\s+/).filter(Boolean);
+    const blocks = this.formatBody(item?.['descriptionAr'] || item?.['titleAr'])
+      .map(block => ({ bullet: block.bullet, words: block.text.split(/\s+/).filter(Boolean) }));
+    const flat: string[] = [...titleWords];
+    const blockStart: number[] = [];
+    blocks.forEach(block => {
+      blockStart.push(flat.length);
+      flat.push(...block.words);
+    });
+    const sentences: { start: number; end: number }[] = [];
+    let start = 0;
+    for (let i = 0; i < flat.length; i++) {
+      const word = flat[i] ?? '';
+      const closes = /[.!?؟]$/.test(word) || (i - start >= 34);
+      if (closes || i === flat.length - 1) { sentences.push({ start, end: i + 1 }); start = i + 1; }
+    }
+    const data: SpeechData = { titleWords, blocks, flat, blockStart, sentences };
+    this.speechCache.set(key, data);
+    return data;
   }
+  speechTitle(item: AnyRecord): string[] { return this.speechData(item).titleWords; }
+  speechBody(item: AnyRecord): { bullet: boolean; words: string[] }[] { return this.speechData(item).blocks; }
+  /** True for the word the reader is on right now; block -1 means the article title. */
+  isSpokenActive(block: number, index: number): boolean {
+    const data = this.activeSpeech;
+    if (!data || this.speechState === 'idle') return false;
+    const flatIndex = block < 0 ? index : data.blockStart[block] + index;
+    if (this.exactWord) return flatIndex === this.spokenIndex;
+    return flatIndex >= this.sentenceRange.start && flatIndex < this.sentenceRange.end;
+  }
+  /** True when the voice is reporting word boundaries, so the wash sits on one word instead of a sentence. */
+  get wordHighlight(): boolean { return this.exactWord; }
   get listenLabel(): string {
     if (this.speechState === 'playing') return t('إيقاف مؤقت');
     if (this.speechState === 'paused') return t('متابعة القراءة');
     return t('استمع للخبر');
   }
-  /** The published text only: the title and the article body, never the labels or the share row. */
-  articleSpeechText(item: AnyRecord): string {
-    const title = this.cleanText(item?.['titleAr'] ?? '');
-    const body = this.formatBody(item?.['descriptionAr'] || item?.['titleAr']).map(block => block.text).join('. ');
-    return [title, body].filter(Boolean).join('. ');
+  private initSpeech(): void {
+    if (!this.synth) return;
+    const refresh = () => { /* voices arrive late on Android; the list is read again on every press */ };
+    if (typeof this.synth.addEventListener === 'function') this.synth.addEventListener('voiceschanged', refresh);
+    else (this.synth as any).onvoiceschanged = refresh;
+  }
+  /** A voice for the page's language if the device has one; otherwise the browser picks its default. */
+  private pickVoice(): SpeechSynthesisVoice | null {
+    if (!this.synth) return null;
+    const voices = this.synth.getVoices() || [];
+    const lang = isEnglish() ? 'en' : 'ar';
+    return voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)) ?? null;
+  }
+  private showSpeechNote(text: string): void {
+    this.speechNote = text;
+    if (this.noteTimer) clearTimeout(this.noteTimer);
+    this.noteTimer = setTimeout(() => { this.speechNote = ''; }, 6000);
   }
   toggleListen(item: AnyRecord): void {
-    if (!this.synth) return;
+    if (!this.synth) { this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز')); return; }
     if (this.speechState === 'playing') { this.synth.pause(); this.speechState = 'paused'; return; }
     if (this.speechState === 'paused') { this.synth.resume(); this.speechState = 'playing'; return; }
-    const text = this.articleSpeechText(item);
-    if (!text) return;
-    this.speechChunks = this.splitForSpeech(text);
-    this.speechIndex = 0;
+    this.activeSpeech = this.speechData(item);
+    if (!this.activeSpeech.sentences.length) return;
+    this.speechNote = '';
     this.speechToken++;
     this.speechState = 'playing';
-    this.speakNext(this.speechToken);
+    this.startSentence(0, this.speechToken);
   }
   stopListen(): void {
     this.speechToken++;
-    this.speechChunks = [];
-    this.speechIndex = 0;
     this.speechState = 'idle';
+    this.spokenIndex = -1;
+    this.exactWord = false;
+    this.sentenceIndex = 0;
+    this.progressPct = 0;
+    this.activeSpeech = null;
+    if (this.startGuard) { clearTimeout(this.startGuard); this.startGuard = null; }
     try { this.synth?.cancel(); } catch { /* nothing to cancel */ }
   }
-  /** Long texts are spoken sentence by sentence: browsers cut off a single very long utterance. */
-  private splitForSpeech(text: string): string[] {
-    const parts = text.split(/(?<=[.!?؟।])\s+/).map(part => part.trim()).filter(Boolean);
-    const chunks: string[] = [];
-    let current = '';
-    for (const part of parts) {
-      if (current && (current.length + part.length) > 220) { chunks.push(current); current = part; }
-      else current = current ? current + ' ' + part : part;
-    }
-    if (current) chunks.push(current);
-    return chunks;
+  /** Jump a sentence back or forward and carry on from there, like a video player. */
+  seekSentence(step: number): void {
+    const data = this.activeSpeech;
+    if (!data || !this.synth) return;
+    const next = Math.max(0, Math.min(data.sentences.length - 1, this.sentenceIndex + step));
+    this.speechToken++;
+    try { this.synth.cancel(); } catch { /* nothing to cancel */ }
+    this.speechState = 'playing';
+    this.startSentence(next, this.speechToken);
   }
-  private speakNext(token: number): void {
-    if (!this.synth || token !== this.speechToken) return;
-    const chunk = this.speechChunks[this.speechIndex];
-    if (!chunk) { this.speechState = 'idle'; return; }
-    const utterance = new SpeechSynthesisUtterance(chunk);
-    if (this.speechVoice) { utterance.voice = this.speechVoice; utterance.lang = this.speechVoice.lang; }
+  /** Click anywhere on the progress bar to jump to that part of the article. */
+  seekToPosition(event: MouseEvent): void {
+    const data = this.activeSpeech;
+    if (!data || !data.sentences.length) return;
+    const bar = event.currentTarget as HTMLElement;
+    const rect = bar.getBoundingClientRect();
+    if (!rect.width) return;
+    let ratio = (event.clientX - rect.left) / rect.width;
+    if (getComputedStyle(bar).direction === 'rtl') ratio = 1 - ratio;
+    const index = Math.max(0, Math.min(data.sentences.length - 1, Math.floor(ratio * data.sentences.length)));
+    this.speechToken++;
+    try { this.synth?.cancel(); } catch { /* nothing to cancel */ }
+    this.speechState = 'playing';
+    this.startSentence(index, this.speechToken);
+  }
+  /** Progress moves a sentence at a time; the word only refines it where boundaries are real. */
+  private updateProgress(): void {
+    const data = this.activeSpeech;
+    if (!data || !data.sentences.length) { this.progressPct = 0; return; }
+    const sentence = data.sentences[this.sentenceIndex];
+    let fraction = 0;
+    if (this.exactWord && sentence) {
+      const count = Math.max(1, sentence.end - sentence.start);
+      fraction = Math.max(0, Math.min(1, (this.spokenIndex - sentence.start + 1) / count));
+    }
+    this.progressPct = Math.min(100, Math.round(((this.sentenceIndex + fraction) / data.sentences.length) * 100));
+  }
+  private startSentence(index: number, token: number): void {
+    const data = this.activeSpeech;
+    if (!this.synth || !data || token !== this.speechToken) return;
+    const sentence = data.sentences[index];
+    if (!sentence) { this.stopListen(); return; }
+    this.sentenceIndex = index;
+    this.sentenceRange = { start: sentence.start, end: sentence.end };
+    this.spokenIndex = sentence.start;
+    this.exactWord = false;
+    this.updateProgress();
+    const words = data.flat.slice(sentence.start, sentence.end);
+    const utterance = new SpeechSynthesisUtterance(words.join(' '));
+    const voice = this.pickVoice();
+    if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
     else utterance.lang = isEnglish() ? 'en-US' : 'ar-EG';
     utterance.rate = 1;
     utterance.pitch = 1;
+    let started = false;
+    utterance.onstart = () => {
+      started = true;
+      if (this.startGuard) { clearTimeout(this.startGuard); this.startGuard = null; }
+    };
+    utterance.onboundary = (event: SpeechSynthesisEvent) => {
+      if (token !== this.speechToken) return;
+      const charIndex = typeof event?.charIndex === 'number' ? event.charIndex : 0;
+      const text = words.join(' ');
+      let count = 0;
+      let position = 0;
+      for (const word of words) {
+        if (position >= charIndex) break;
+        position += word.length + 1;
+        count++;
+      }
+      this.exactWord = true;
+      this.spokenIndex = Math.min(sentence.end - 1, sentence.start + count);
+      this.updateProgress();
+    };
     utterance.onend = () => {
       if (token !== this.speechToken) return;
-      this.speechIndex++;
-      if (this.speechIndex < this.speechChunks.length) this.speakNext(token);
-      else this.speechState = 'idle';
+      if (index + 1 < data.sentences.length) this.startSentence(index + 1, token);
+      else this.stopListen();
     };
     utterance.onerror = (event: SpeechSynthesisErrorEvent) => {
       if (token !== this.speechToken) return;
-      // The device cannot read this language: hide the button instead of leaving a dead one.
-      if (event?.error === 'language-unavailable' || event?.error === 'voice-unavailable' || event?.error === 'synthesis-failed') {
-        this.speechSupported = false;
-      }
-      this.speechState = 'idle';
+      const reason = event?.error ?? '';
+      if (reason === 'canceled' || reason === 'interrupted') return;
+      this.stopListen();
+      this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز'));
     };
-    this.synth.speak(utterance);
+    try { this.synth.speak(utterance); }
+    catch { this.stopListen(); this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز')); return; }
+    // A browser that silently refuses to speak never fires onstart: say so instead of staying mute.
+    if (this.startGuard) clearTimeout(this.startGuard);
+    this.startGuard = setTimeout(() => {
+      if (token === this.speechToken && !started && this.speechState === 'playing') {
+        this.stopListen();
+        this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز'));
+      }
+    }, 2500);
   }
-
   startNewsSlider(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
     this.newsTimer = setInterval(() => this.nextNews(), 5500);

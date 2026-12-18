@@ -514,7 +514,7 @@ html[dir="ltr"] .service-index-card .si-go{transform:rotate(180deg)}
 }
 
 /* Article tools: listen to the article and share it, inside the existing news article card */
-.article-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px 18px;border-top:1px solid var(--line)}
+.article-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);background:#fff}
 .article-listen{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .listen-btn{gap:8px;padding:9px 16px}
 .listen-btn.playing{background:var(--green-ink)}
@@ -522,11 +522,29 @@ html[dir="ltr"] .service-index-card .si-go{transform:rotate(180deg)}
 .listen-stop{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green-ink);font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .listen-stop:hover{background:var(--mint)}
 .listen-status{font-size:12px;font-weight:700;color:var(--green-ink)}
+.listen-note{font-size:12px;font-weight:700;color:#a3311f}
 .article-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .share-label{font-size:12px;font-weight:700;color:var(--muted)}
 .share-buttons{display:flex;align-items:center;gap:6px}
 .share-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green-ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;line-height:1;font-family:inherit}
 .share-btn:hover{background:var(--green);border-color:var(--green);color:#fff}
-.share-copy{font-size:14px}
+.share-icon{width:16px;height:16px;fill:currentColor;display:block}
+.share-copy .copy-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
 .copy-note{font-size:12px;font-weight:700;color:var(--green-ink)}
-@media(max-width:560px){.article-tools{padding:12px 16px 16px;gap:12px}.article-share{width:100%}.share-buttons{flex-wrap:wrap}}
+@media(max-width:560px){.article-tools{padding:10px 16px;gap:10px}.article-share{width:100%}.share-buttons{flex-wrap:wrap}}
+
+/* The reader: a video-style row with a progress bar, and the word being spoken */
+.listen-player{display:flex;align-items:center;gap:8px;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--mint);flex-wrap:nowrap}
+.player-btn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.player-btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+.player-main{background:var(--green);border-color:var(--green);color:#fff}
+.player-main:hover{background:var(--green-ink);border-color:var(--green-ink)}
+.player-stop{color:#a3311f}
+.player-stop:hover{background:#a3311f;border-color:#a3311f;color:#fff}
+.player-icon{width:14px;height:14px;fill:currentColor;display:block}
+.player-bar{flex:1 1 auto;min-width:80px;height:8px;border-radius:99px;background:#dbe7da;overflow:hidden;cursor:pointer}
+.player-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s linear}
+.spoken-word{border-radius:3px}
+.spoken-word.spoken-active{background:#e4efe0}
+.spoken-word.spoken-active.spoken-exact{background:#d5e8d2;box-shadow:0 0 0 2px #d5e8d2}
+@media(max-width:560px){.listen-player{padding:8px 16px;gap:6px}.player-btn{width:28px;height:28px}}
