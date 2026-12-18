@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, HostListener, inject } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { LangTextDirective } from './lang-text.directive';
 import { isEnglish, langLink, langPath, t } from './lang';
@@ -202,6 +202,35 @@ type AnyRecord = Record<string, any>;
                 @if (item.sourceUrl) { <a class="news-source" [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer">{{t('المصدر')}}: {{item.sourceLabel}} ↗</a> }
               </div>
             }
+            <div class="article-tools">
+              @if (speechSupported) {
+                <div class="article-listen">
+                  <button type="button" class="btn listen-btn" [class.playing]="speechState === 'playing'" (click)="toggleListen(item)" [attr.aria-label]="listenLabel">
+                    <span class="listen-mark" aria-hidden="true">{{speechState === 'playing' ? '❙❙' : '▶'}}</span>
+                    <span>{{listenLabel}}</span>
+                  </button>
+                  @if (speechState !== 'idle') {
+                    <button type="button" class="listen-stop" (click)="stopListen()" [attr.aria-label]="t('إيقاف القراءة')" [title]="t('إيقاف القراءة')">■</button>
+                    <span class="listen-status" role="status">{{speechState === 'paused' ? t('القراءة متوقفة مؤقتًا') : t('جارٍ قراءة الخبر…')}}</span>
+                  }
+                </div>
+              }
+              <div class="article-share">
+                <span class="share-label" appT>مشاركة الخبر</span>
+                <div class="share-buttons">
+                  @if (nativeShareAvailable) {
+                    <button type="button" class="share-btn share-native" (click)="nativeShare(item)" [attr.aria-label]="t('مشاركة')" [title]="t('مشاركة')">↗</button>
+                  }
+                  <a class="share-btn" [href]="shareHref('facebook', item)" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
+                  <a class="share-btn" [href]="shareHref('x', item)" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">𝕏</a>
+                  <a class="share-btn" [href]="shareHref('whatsapp', item)" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">WA</a>
+                  <a class="share-btn" [href]="shareHref('telegram', item)" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">TG</a>
+                  <a class="share-btn" [href]="shareHref('linkedin', item)" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+                  <button type="button" class="share-btn share-copy" (click)="copyArticleLink(item)" [attr.aria-label]="t('نسخ الرابط')" [title]="t('نسخ الرابط')">⧉</button>
+                </div>
+                @if (copiedLink) { <span class="copy-note" role="status" appT>تم نسخ الرابط</span> }
+              </div>
+            </div>
           </article>
           <a class="btn news-back" [routerLink]="langLink('/news')" appT>العودة إلى الأخبار</a>
         } @else {
@@ -587,8 +616,21 @@ export class PageComponent implements OnInit, OnDestroy {
     contact:['تواصل معنا','بيانات الاتصال المنشورة'],
     suggestions:['المقترحات والشكاوى','إرسال مقترح أو شكوى إلى الجهاز']
   };
+  private readonly router = inject(Router);
+  private readonly synth: SpeechSynthesis | null = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+  private speechChunks: string[] = [];
+  private speechIndex = 0;
+  private speechToken = 0;
+  private speechVoice: SpeechSynthesisVoice | null = null;
+  private voiceTimer: any = null;
+  private copyTimer: any = null;
+  speechSupported = false;
+  speechState: 'idle' | 'playing' | 'paused' = 'idle';
+  copiedLink = false;
   constructor() {}
   ngOnInit(): void {
+    this.initSpeech();
+    this.router.events.subscribe(event => { if (event instanceof NavigationStart) this.stopListen(); });
     this.page = this.route.snapshot.data['page'] ?? 'home';
     this.applyTabTitle();
     this.http.get<AnyRecord>(isEnglish() ? '/data/content.en.json' : '/data/content.json').subscribe({
@@ -610,7 +652,141 @@ export class PageComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
+    if (this.voiceTimer) clearTimeout(this.voiceTimer);
+    if (this.copyTimer) clearTimeout(this.copyTimer);
+    this.stopListen();
   }
+  // ---- Share the article ----
+  /** The article's own absolute address, in the language being read. */
+  articleUrl(item: AnyRecord): string {
+    const origin = typeof location !== 'undefined' ? location.origin : '';
+    return origin + langLink('/news/' + encodeURIComponent(String(item?.['id'] ?? '')));
+  }
+  shareHref(network: 'facebook' | 'x' | 'whatsapp' | 'telegram' | 'linkedin', item: AnyRecord): string {
+    const url = encodeURIComponent(this.articleUrl(item));
+    const title = encodeURIComponent(this.cleanText(item?.['titleAr'] ?? ''));
+    switch (network) {
+      case 'facebook': return 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      case 'x': return 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title;
+      case 'whatsapp': return 'https://wa.me/?text=' + encodeURIComponent(this.articleUrl(item) + ' ' + this.cleanText(item?.['titleAr'] ?? ''));
+      case 'telegram': return 'https://t.me/share/url?url=' + url + '&text=' + title;
+      case 'linkedin': return 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+      default: return this.articleUrl(item);
+    }
+  }
+  get nativeShareAvailable(): boolean {
+    return typeof navigator !== 'undefined' && typeof (navigator as any).share === 'function';
+  }
+  nativeShare(item: AnyRecord): void {
+    const data = { title: this.cleanText(item?.['titleAr'] ?? ''), text: this.cleanText(item?.['titleAr'] ?? ''), url: this.articleUrl(item) };
+    (navigator as any).share(data).catch(() => { /* the visitor closed the sheet */ });
+  }
+  copyArticleLink(item: AnyRecord): void {
+    const url = this.articleUrl(item);
+    const done = () => {
+      this.copiedLink = true;
+      if (this.copyTimer) clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => { this.copiedLink = false; }, 2500);
+    };
+    const fallback = () => {
+      const area = document.createElement('textarea');
+      area.value = url;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch { /* nothing copied */ }
+      document.body.removeChild(area);
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  }
+
+  // ---- Listen to the article, with the browser's own speech synthesis ----
+  private initSpeech(): void {
+    if (!this.synth) { this.speechSupported = false; return; }
+    const check = () => {
+      const lang = isEnglish() ? 'en' : 'ar';
+      const voices = this.synth ? this.synth.getVoices() || [] : [];
+      this.speechVoice = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)) ?? null;
+      // An empty list means the browser has not loaded its voices yet: keep the button and let the
+      // browser pick, then hide it if speaking turns out to be impossible.
+      this.speechSupported = !!this.speechVoice || voices.length === 0;
+    };
+    check();
+    if (typeof this.synth.addEventListener === 'function') this.synth.addEventListener('voiceschanged', check);
+    else (this.synth as any).onvoiceschanged = check;
+    this.voiceTimer = setTimeout(check, 1500);
+  }
+  get listenLabel(): string {
+    if (this.speechState === 'playing') return t('إيقاف مؤقت');
+    if (this.speechState === 'paused') return t('متابعة القراءة');
+    return t('استمع للخبر');
+  }
+  /** The published text only: the title and the article body, never the labels or the share row. */
+  articleSpeechText(item: AnyRecord): string {
+    const title = this.cleanText(item?.['titleAr'] ?? '');
+    const body = this.formatBody(item?.['descriptionAr'] || item?.['titleAr']).map(block => block.text).join('. ');
+    return [title, body].filter(Boolean).join('. ');
+  }
+  toggleListen(item: AnyRecord): void {
+    if (!this.synth) return;
+    if (this.speechState === 'playing') { this.synth.pause(); this.speechState = 'paused'; return; }
+    if (this.speechState === 'paused') { this.synth.resume(); this.speechState = 'playing'; return; }
+    const text = this.articleSpeechText(item);
+    if (!text) return;
+    this.speechChunks = this.splitForSpeech(text);
+    this.speechIndex = 0;
+    this.speechToken++;
+    this.speechState = 'playing';
+    this.speakNext(this.speechToken);
+  }
+  stopListen(): void {
+    this.speechToken++;
+    this.speechChunks = [];
+    this.speechIndex = 0;
+    this.speechState = 'idle';
+    try { this.synth?.cancel(); } catch { /* nothing to cancel */ }
+  }
+  /** Long texts are spoken sentence by sentence: browsers cut off a single very long utterance. */
+  private splitForSpeech(text: string): string[] {
+    const parts = text.split(/(?<=[.!?؟।])\s+/).map(part => part.trim()).filter(Boolean);
+    const chunks: string[] = [];
+    let current = '';
+    for (const part of parts) {
+      if (current && (current.length + part.length) > 220) { chunks.push(current); current = part; }
+      else current = current ? current + ' ' + part : part;
+    }
+    if (current) chunks.push(current);
+    return chunks;
+  }
+  private speakNext(token: number): void {
+    if (!this.synth || token !== this.speechToken) return;
+    const chunk = this.speechChunks[this.speechIndex];
+    if (!chunk) { this.speechState = 'idle'; return; }
+    const utterance = new SpeechSynthesisUtterance(chunk);
+    if (this.speechVoice) { utterance.voice = this.speechVoice; utterance.lang = this.speechVoice.lang; }
+    else utterance.lang = isEnglish() ? 'en-US' : 'ar-EG';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.onend = () => {
+      if (token !== this.speechToken) return;
+      this.speechIndex++;
+      if (this.speechIndex < this.speechChunks.length) this.speakNext(token);
+      else this.speechState = 'idle';
+    };
+    utterance.onerror = (event: SpeechSynthesisErrorEvent) => {
+      if (token !== this.speechToken) return;
+      // The device cannot read this language: hide the button instead of leaving a dead one.
+      if (event?.error === 'language-unavailable' || event?.error === 'voice-unavailable' || event?.error === 'synthesis-failed') {
+        this.speechSupported = false;
+      }
+      this.speechState = 'idle';
+    };
+    this.synth.speak(utterance);
+  }
+
   startNewsSlider(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
     this.newsTimer = setInterval(() => this.nextNews(), 5500);
