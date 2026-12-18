@@ -638,7 +638,7 @@ export class PageComponent implements OnInit, OnDestroy {
   private speechIndex = 0;
   private speechToken = 0;
   private voiceTimer: any = null;
-  private startGuard: any = null;
+  private speechWatch: any = null;
   private noteTimer: any = null;
   private copyTimer: any = null;
   /** The browser can speak at all. The button is always offered; the voice is chosen when it is pressed. */
@@ -672,7 +672,7 @@ export class PageComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
     if (this.voiceTimer) clearTimeout(this.voiceTimer);
-    if (this.startGuard) clearTimeout(this.startGuard);
+    if (this.speechWatch) clearInterval(this.speechWatch);
     if (this.noteTimer) clearTimeout(this.noteTimer);
     if (this.copyTimer) clearTimeout(this.copyTimer);
     this.stopListen();
@@ -798,6 +798,14 @@ export class PageComponent implements OnInit, OnDestroy {
     if (!this.synth) { this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز')); return; }
     if (this.speechState === 'playing') { this.synth.pause(); this.speechState = 'paused'; return; }
     if (this.speechState === 'paused') { this.synth.resume(); this.speechState = 'playing'; return; }
+    if (!this.pickVoice()) {
+      // Nothing to read with: say what to install instead of showing a player that cannot play.
+      this.speechState = 'idle';
+      this.showSpeechNote(isEnglish()
+        ? 'This device has no English voice. Install one in the phone text-to-speech settings, then try again.'
+        : t('لا يوجد صوت عربي على هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات الهاتف (تحويل النص إلى كلام) ثم أعد المحاولة.'));
+      return;
+    }
     this.activeSpeech = this.speechData(item);
     if (!this.activeSpeech.sentences.length) return;
     this.speechNote = '';
@@ -813,7 +821,7 @@ export class PageComponent implements OnInit, OnDestroy {
     this.sentenceIndex = 0;
     this.progressPct = 0;
     this.activeSpeech = null;
-    if (this.startGuard) { clearTimeout(this.startGuard); this.startGuard = null; }
+    this.clearSpeechWatch();
     try { this.synth?.cancel(); } catch { /* nothing to cancel */ }
   }
   /** Jump a sentence back or forward and carry on from there, like a video player. */
@@ -842,6 +850,40 @@ export class PageComponent implements OnInit, OnDestroy {
     this.startSentence(index, this.speechToken);
   }
   /** Progress moves a sentence at a time; the word only refines it where boundaries are real. */
+  private clearSpeechWatch(): void {
+    if (this.speechWatch) { clearInterval(this.speechWatch); this.speechWatch = null; }
+  }
+  /**
+   * Android Chrome sometimes never fires the end event, which used to leave the first sentence
+   * highlighted forever. The engine's own speaking flag decides when a sentence is over.
+   */
+  private watchSentence(index: number, token: number, isStarted: () => boolean, markStarted: () => void): void {
+    this.clearSpeechWatch();
+    const began = Date.now();
+    this.speechWatch = setInterval(() => {
+      if (token !== this.speechToken) { this.clearSpeechWatch(); return; }
+      if (this.speechState === 'idle') { this.clearSpeechWatch(); return; }
+      if (this.speechState === 'paused') return;
+      if (this.synth?.speaking) { markStarted(); return; }
+      if (!isStarted()) {
+        if (Date.now() - began > 2500) {
+          this.clearSpeechWatch();
+          this.stopListen();
+          this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز'));
+        }
+        return;
+      }
+      this.clearSpeechWatch();
+      this.finishSentence(index, token);
+    }, 250);
+  }
+  /** Move on from a sentence exactly once, whether the end event, the watchdog or a seek got here. */
+  private finishSentence(index: number, token: number): void {
+    const data = this.activeSpeech;
+    if (!data || token !== this.speechToken || this.sentenceIndex !== index || this.speechState !== 'playing') return;
+    if (index + 1 < data.sentences.length) this.startSentence(index + 1, token);
+    else this.stopListen();
+  }
   private updateProgress(): void {
     const data = this.activeSpeech;
     if (!data || !data.sentences.length) { this.progressPct = 0; return; }
@@ -871,10 +913,7 @@ export class PageComponent implements OnInit, OnDestroy {
     utterance.rate = 1;
     utterance.pitch = 1;
     let started = false;
-    utterance.onstart = () => {
-      started = true;
-      if (this.startGuard) { clearTimeout(this.startGuard); this.startGuard = null; }
-    };
+    utterance.onstart = () => { started = true; };
     utterance.onboundary = (event: SpeechSynthesisEvent) => {
       if (token !== this.speechToken) return;
       const charIndex = typeof event?.charIndex === 'number' ? event.charIndex : 0;
@@ -892,8 +931,8 @@ export class PageComponent implements OnInit, OnDestroy {
     };
     utterance.onend = () => {
       if (token !== this.speechToken) return;
-      if (index + 1 < data.sentences.length) this.startSentence(index + 1, token);
-      else this.stopListen();
+      this.clearSpeechWatch();
+      this.finishSentence(index, token);
     };
     utterance.onerror = (event: SpeechSynthesisErrorEvent) => {
       if (token !== this.speechToken) return;
@@ -904,14 +943,7 @@ export class PageComponent implements OnInit, OnDestroy {
     };
     try { this.synth.speak(utterance); }
     catch { this.stopListen(); this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز')); return; }
-    // A browser that silently refuses to speak never fires onstart: say so instead of staying mute.
-    if (this.startGuard) clearTimeout(this.startGuard);
-    this.startGuard = setTimeout(() => {
-      if (token === this.speechToken && !started && this.speechState === 'playing') {
-        this.stopListen();
-        this.showSpeechNote(t('القراءة الصوتية غير متاحة على هذا الجهاز'));
-      }
-    }, 2500);
+    this.watchSentence(index, token, () => started, () => { started = true; });
   }
   startNewsSlider(): void {
     if (this.newsTimer) clearInterval(this.newsTimer);
