@@ -88,6 +88,8 @@ function metaTags({ title, description, image, url, english, article, sized }) {
     ['og:description', description],
     ['og:url', url],
     ['og:image', image],
+    ['og:image:secure_url', image],
+    ['og:image:type', 'image/jpeg'],
     ['og:image:alt', siteName]
   ];
   // Only the picture we made is a known 1200x630; an article photo keeps its own real size.
@@ -96,7 +98,8 @@ function metaTags({ title, description, image, url, english, article, sized }) {
     ['twitter:card', 'summary_large_image'],
     ['twitter:title', title],
     ['twitter:description', description],
-    ['twitter:image', image]
+    ['twitter:image', image],
+    ['twitter:image:alt', siteName]
   ];
   return [
     ...og.map(([property, content]) => `<meta property="${property}" content="${escapeHtml(content)}">`),
