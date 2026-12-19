@@ -42,8 +42,7 @@ async function articles(env) {
       titleAr: clean(item.titleAr),
       titleEn: clean(twin.titleAr) || clean(item.titleEn),
       descriptionAr: clean(item.descriptionAr),
-      descriptionEn: clean(twin.descriptionAr) || clean(item.descriptionEn),
-      image: pickImage(item) || pickImage(twin)
+      descriptionEn: clean(twin.descriptionAr) || clean(item.descriptionEn)
     });
   }
   articleIndex = map;
@@ -56,18 +55,6 @@ function clean(value) {
     .replace(/[=\u2013\u2014_-]{3,}/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-/** Only real pictures: the app maps a couple of legacy file names to local copies, and skips the rest. */
-function pickImage(item) {
-  const images = Array.isArray(item?.getImage) ? item.getImage : [];
-  const raw = item?.image || images.find(entry => entry && entry.image)?.image;
-  if (typeof raw !== 'string' || !raw.trim()) return '';
-  if (/^https:\/\//i.test(raw)) return raw;
-  if (raw.startsWith('/images/')) return raw;
-  const known = { 'clzd22w4.5qq285.jpg': '/images/news-1.jpg', 'tyzuu2kr.5tn195.jpg': '/images/news-2.jpg' };
-  const fileName = (raw.replace(/\\/g, '/').split('/').pop() || '').trim();
-  return known[fileName] || '';
 }
 
 function escapeHtml(value) {
@@ -154,8 +141,8 @@ export default {
         opts = {
           title,
           description: description || (english ? SITE_NAME_EN : SITE_NAME_AR),
-          image: absolute(url.origin, item.image),
-          sized: !item.image,
+          image: absolute(url.origin, DEFAULT_IMAGE),
+          sized: true,
           url: canonical,
           english,
           article: true
