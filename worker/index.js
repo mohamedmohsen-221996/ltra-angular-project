@@ -132,41 +132,9 @@ function rewriteHead(html, opts) {
   return out;
 }
 
-/**
- * Audio needs byte ranges so a player can seek, and Safari refuses a file that has none.
- * Static assets answer a Range request with the whole file, so the slices are cut here.
- */
-async function serveAudio(request, env) {
-  const response = await env.ASSETS.fetch(request);
-  const type = response.headers.get('content-type') || '';
-  // The site falls back to index.html for anything missing; an audio address must not answer with a page.
-  if (!type.startsWith('audio/') && !type.includes('application/json')) {
-    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  }
-  if (type.includes('application/json')) return response;
-  const buffer = await response.arrayBuffer();
-  const total = buffer.byteLength;
-  const headers = new Headers(response.headers);
-  headers.set('accept-ranges', 'bytes');
-  headers.set('cache-control', 'public, max-age=86400');
-  const range = request.headers.get('range');
-  const parsed = range ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
-  if (!parsed) return new Response(buffer, { status: response.status, headers });
-  const start = parsed[1] ? parseInt(parsed[1], 10) : 0;
-  const end = Math.min(parsed[2] ? parseInt(parsed[2], 10) : total - 1, total - 1);
-  if (Number.isNaN(start) || start > end || start >= total) {
-    return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}` } });
-  }
-  const slice = buffer.slice(start, end + 1);
-  headers.set('content-range', `bytes ${start}-${end}/${total}`);
-  headers.set('content-length', String(slice.byteLength));
-  return new Response(slice, { status: 206, headers });
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/audio/')) return serveAudio(request, env);
     const response = await env.ASSETS.fetch(request);
     const type = response.headers.get('content-type') || '';
     if (!type.includes('text/html')) return response;

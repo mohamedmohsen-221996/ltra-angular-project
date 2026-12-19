@@ -310,8 +310,8 @@ export const EN: Record<string, string> = {
   'متابعة القراءة': 'Resume reading',
   'القراءة متوقفة مؤقتًا': 'Reading paused',
   'جارٍ قراءة الخبر…': 'Reading the article…',
-  'القراءة الصوتية غير متاحة على هذا الجهاز': 'Reading aloud is not available on this device',
   'الجملة السابقة': 'Previous sentence',
   'الجملة التالية': 'Next sentence',
   'تقدم القراءة': 'Reading progress',
+  'القراءة الصوتية غير متاحة لأن جهازك لا يدعم الصوت': 'Reading aloud is not available because your device does not support it',
 };
