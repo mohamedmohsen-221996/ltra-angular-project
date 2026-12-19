@@ -9,6 +9,7 @@ const SITE_NAME_EN = 'Land Transport Regulatory Authority';
 const DEFAULT_IMAGE = '/images/share-default.jpg';
 
 let articleIndex = null; // memoised per isolate
+let shareIndex = null;
 
 async function loadJson(env, path) {
   const res = await env.ASSETS.fetch(new Request('https://assets.local' + path));
@@ -47,6 +48,14 @@ async function articles(env) {
   }
   articleIndex = map;
   return map;
+}
+
+/** Articles that have their own generated card at /images/share/<id>.jpg. */
+async function shareCards(env) {
+  if (shareIndex) return shareIndex;
+  const manifest = await loadJson(env, '/images/share/index.json');
+  shareIndex = new Set(Array.isArray(manifest?.ids) ? manifest.ids.map(String) : []);
+  return shareIndex;
 }
 
 function clean(value) {
@@ -141,10 +150,13 @@ export default {
         const title = (english ? item.titleEn : item.titleAr) || item.titleAr || SITE_NAME_AR;
         const description = truncate((english ? item.descriptionEn : item.descriptionAr) || item.descriptionAr || '', 190);
         const canonical = `${url.origin}${english ? '/en' : ''}/news/${encodeURIComponent(id)}`;
+        const cards = await shareCards(env);
+        // The article's own card leads with its photo; without one the brand card carries the logo.
+        const image = cards.has(id) ? `${url.origin}/images/share/${encodeURIComponent(id)}.jpg` : `${url.origin}${DEFAULT_IMAGE}`;
         opts = {
           title,
           description: description || (english ? SITE_NAME_EN : SITE_NAME_AR),
-          image: absolute(url.origin, DEFAULT_IMAGE),
+          image,
           sized: true,
           url: canonical,
           english,
