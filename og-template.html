@@ -3,32 +3,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:1200px;height:630px}
-  body{background:#468942;font-family:'Cairo',Tahoma,sans-serif;color:#fff;position:relative;overflow:hidden}
-  .wash{position:absolute;inset:0;background:
-     radial-gradient(circle at 90% 8%, rgba(255,255,255,.16), transparent 44%),
-     radial-gradient(circle at 6% 94%, rgba(0,0,0,.20), transparent 56%)}
-  .frame{position:absolute;inset:0;padding:64px 72px 74px;display:flex;flex-direction:column;justify-content:center;gap:34px}
-  .card{background:#fff;border-radius:16px;padding:18px 22px;box-shadow:0 14px 34px rgba(20,40,18,.22);align-self:flex-start}
-  .card img{display:block;width:268px;height:auto}
-  .names{display:flex;flex-direction:column;gap:8px;text-align:right}
-  .ar{font-size:30px;font-weight:700;line-height:1.4}
-  .en{font-size:18px;font-weight:600;opacity:.9;direction:ltr;letter-spacing:.3px;text-align:right}
-  .rule{width:86px;height:5px;background:#d3aa32;border-radius:99px;margin-top:4px;align-self:flex-start}
-  .foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600;opacity:.94}
-  .site{font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 20px;direction:ltr}
-  .gold{position:absolute;left:0;right:0;bottom:0;height:10px;background:#d3aa32}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    font-family:'Cairo',Tahoma,sans-serif;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(158deg,#4d9147 0%,#468942 38%,#3d7d3a 66%,#31652f 100%);
+  }
+  /* restrained geometry: fine diagonal weave + a soft arc echoing the mark's swoosh */
+  .weave{position:absolute;inset:0;
+    background:repeating-linear-gradient(48deg,rgba(255,255,255,.075) 0 1px,transparent 1px 30px),
+               repeating-linear-gradient(48deg,rgba(255,255,255,.035) 0 34px,transparent 34px 68px);}
+  .weave2{position:absolute;inset:0;
+    background:repeating-linear-gradient(-48deg,rgba(0,0,0,.075) 0 1px,transparent 1px 30px);}
+  .arc{position:absolute;right:-180px;top:-240px;width:820px;height:820px;border-radius:50%;
+    background:radial-gradient(circle,transparent 0 300px,rgba(255,255,255,.12) 300px 305px,transparent 305px 380px,rgba(255,255,255,.08) 380px 385px,transparent 385px 460px,rgba(0,0,0,.09) 460px 465px,transparent 465px);}
+  .glow{position:absolute;inset:0;
+    background:radial-gradient(circle at 84% 4%,rgba(255,255,255,.17),transparent 40%),
+               radial-gradient(circle at 46% 44%,rgba(255,255,255,.07),transparent 52%),
+               radial-gradient(circle at 50% 120%,rgba(0,0,0,.22),transparent 62%),
+               linear-gradient(205deg,rgba(255,255,255,.10),transparent 38%);}
+
+  .stage{position:absolute;left:0;right:0;top:0;height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:20px;padding:17px 22px;box-shadow:0 16px 36px rgba(16,38,14,.26)}
+  .card img{display:block;width:210px;height:auto}
+  .ar{font-size:41px;font-weight:800;line-height:1.3;text-align:center;margin-top:28px;letter-spacing:.2px}
+  .en{font-size:19px;font-weight:600;opacity:.94;direction:ltr;letter-spacing:1.4px;text-align:center;margin-top:11px;text-transform:uppercase}
+  .rule{width:112px;height:5px;background:#d3aa32;border-radius:99px;margin-top:20px}
+
+  .band{position:absolute;left:0;right:0;bottom:0;height:130px;
+    background:linear-gradient(180deg,#2b5b2a,#22491f);
+    border-top:5px solid #d3aa32;
+    display:flex;align-items:center;justify-content:space-between;padding:0 72px}
+  .ministry{font-size:19px;font-weight:600;opacity:.95;letter-spacing:.2px}
+  .site{font-size:19px;font-weight:700;direction:ltr;letter-spacing:.4px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.42);border-radius:99px;padding:9px 24px}
+  .frame{position:absolute;left:26px;right:26px;top:26px;bottom:156px;border:1px solid rgba(255,255,255,.16);border-radius:14px;pointer-events:none}
+  .frame:after{content:'';position:absolute;left:8px;right:8px;top:8px;bottom:8px;border:1px solid rgba(255,255,255,.07);border-radius:9px}
 </style></head>
 <body>
-  <div class="wash"></div>
-  <div class="frame">
+  <div class="frame"></div>
+  <div class="weave"></div><div class="weave2"></div><div class="arc"></div><div class="glow"></div>
+
+  <div class="stage">
     <div class="card"><img src="file:///tmp/ltra/public/images/ltra-logo.png" alt=""></div>
-    <div class="names">
-      <div class="ar">جهاز تنظيم النقل البري الداخلي والدولي</div>
-      <div class="en">Land Transport Regulatory Authority</div>
-      <div class="rule"></div>
-    </div>
+    <div class="ar">جهاز تنظيم النقل البري الداخلي والدولي</div>
+    <div class="en">Land Transport Regulatory Authority</div>
+    <div class="rule"></div>
   </div>
-  <div class="foot"><div>وزارة النقل · جمهورية مصر العربية</div><div class="site">ltra.gov.eg</div></div>
-  <div class="gold"></div>
+
+  <div class="band">
+    <div class="ministry">وزارة النقل · جمهورية مصر العربية</div>
+    <div class="site">ltra.gov.eg</div>
+  </div>
 </body></html>
